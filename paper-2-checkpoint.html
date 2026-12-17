@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paper 2 mixed-topic checkpoint | IGCS0478</title><link rel="stylesheet" href="assets/paper2.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="home" href="index.html">IGCS0478 · All topics</a><p class="eyebrow">2026–2028 · Supplementary practice</p><h1>Paper 2 mixed-topic checkpoint</h1><p>Four tasks. One school equipment-loan system.</p></div></header>
+<nav class="wrap tabs" aria-label="Resource navigation"><a href="past-papers.html">Past papers</a><a href="resource-library.html">Resource library</a></nav>
+<main class="wrap" id="main"><section class="panel"><h2>Attempt first, then mark</h2><p>Allow 25 minutes. Total: 20 classroom marks. Answer the algorithm question in Cambridge pseudocode. Record one topic to revisit after marking. This is original classroom practice, not an official Cambridge paper or a substitute for SME/ZNotes.</p></section>
+<article><h2>1. Test a validation rule · Topic 7 · 4 marks</h2><p>The club accepts a loan length from 1 to 14 days inclusive. Give one test input and its expected outcome (accept or reject) for each of these four cases: just below the minimum, exactly the minimum, exactly the maximum, and just above the maximum.</p><details><summary>Show answer and marks</summary><p>0 → reject; 1 → accept; 14 → accept; 15 → reject. One mark for each correct input–outcome pair. The outside values check that the rule does not accept one extra day on either side.</p></details><p><a href="topic-7-algorithm-design/review.html">Revisit test data and validation</a></p></article>
+<article><h2>2. Count overdue loans · Topic 8 · 6 marks</h2><p><code>DaysOut[1:5]</code> and <code>AllowedDays[1:5]</code> are populated integer arrays. An item is overdue if its days out exceed the corresponding allowed days. Write pseudocode to output the number of overdue items. Then give the output for <code>DaysOut = [3,4,2,8,5]</code> and <code>AllowedDays = [3,2,2,7,5]</code>.</p>
+<details><summary>Show answer and marks</summary><pre><code>DECLARE Count, I : INTEGER
+Count ← 0
+FOR I ← 1 TO 5
+    IF DaysOut[I] &gt; AllowedDays[I] THEN
+        Count ← Count + 1
+    ENDIF
+NEXT I
+OUTPUT Count</code></pre><p>Output: <strong>2</strong> (indices 2 and 4). Award one mark each for initializing the count, visiting all five positions, comparing corresponding elements with a strict greater-than test, incrementing only when overdue, outputting the count after the loop, and correctly tracing the output.</p></details><p><a href="topic-8-programming/practice.html">Revisit arrays and loop tracing</a></p></article>
+<article><h2>3. Query an inventory · Topic 9 · 5 marks</h2><p>The <code>Equipment</code> table contains the rows below. Write a syllabus-style SQL query showing the names and conditions of items that are available (<code>Available = TRUE</code>) and have condition at least 3. Sort highest condition first. List the names returned.</p>
+<div class="table-wrap"><table><caption>Equipment</caption><thead><tr><th scope="col">ItemID</th><th scope="col">ItemName</th><th scope="col">ItemCondition</th><th scope="col">Available</th></tr></thead><tbody><tr><td>11</td><td>Tripod</td><td>3</td><td>TRUE</td></tr><tr><td>12</td><td>Sensor</td><td>5</td><td>FALSE</td></tr><tr><td>13</td><td>Timer</td><td>2</td><td>TRUE</td></tr><tr><td>14</td><td>Camera</td><td>4</td><td>TRUE</td></tr></tbody></table></div>
+<details><summary>Show answer and marks</summary><pre><code>SELECT ItemName, ItemCondition
+FROM Equipment
+WHERE Available = TRUE AND ItemCondition &gt;= 3
+ORDER BY ItemCondition DESCENDING;</code></pre><p><strong>Camera, Tripod.</strong> One mark each for the selected fields; the table; both conditions joined correctly; descending sort on the relevant field; and names in the correct order. A real SQLite query would use <code>DESC</code>.</p></details><p><a href="topic-9-databases/review.html">Revisit SELECT, WHERE and ORDER BY</a></p></article>
+<article><h2>4. Control a locker · Topic 10 · 5 marks</h2><p>Let <var>C</var> mean card recognized, <var>R</var> mean reservation valid, and <var>S</var> mean staff override active. The locker opens if the card and reservation are both valid, or if the staff override is active. Write a Boolean expression for output <var>O</var>. Then give the eight output bits for input rows 000, 001, 010, 011, 100, 101, 110, 111 in that order.</p>
+<details><summary>Show answer and marks</summary><p><code>O = (C AND R) OR S</code>. Output bits: <strong>0, 1, 0, 1, 0, 1, 1, 1</strong>. Award one mark for combining C and R with AND and one for OR-ing that result with S. Award one each for rows 000–011 all correct, rows 100–101 both correct, and rows 110–111 both correct. Any row with S = 1 opens, regardless of the other inputs.</p></details><p><a href="topic-10-boolean-logic/practice.html">Revisit gates and truth tables</a></p></article>
+<section class="panel"><h2>Make the result useful</h2><p>Write down one error and its cause. Revisit the linked topic, then redo the missed task with different data before attempting a complete past paper.</p></section>
+</main></body></html>
