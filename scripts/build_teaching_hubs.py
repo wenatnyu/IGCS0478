@@ -297,6 +297,7 @@ def render(ch):
     return use_notices(f'''<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../assets/classroom-access.js"></script>
 <title>{escape(title)} | IGCS0478</title>
 <link rel="stylesheet" href="../assets/topic-overview.css">
 <link rel="stylesheet" href="../assets/teaching-hubs.css">

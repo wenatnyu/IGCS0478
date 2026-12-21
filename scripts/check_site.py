@@ -98,6 +98,10 @@ class SiteCheck:
                 gate = doc.xpath('//head/script[@data-protected]/@src')
                 expected = posixpath.relpath('assets/classroom-access.js', posixpath.dirname(name) or '.')
                 self.check(gate == [expected], f"{name}: missing or invalid classroom prompt")
+            elif doc.xpath('//script[contains(@src, "assets/site.js")]'):
+                expected = posixpath.relpath('assets/classroom-access.js', posixpath.dirname(name) or '.')
+                self.check(doc.xpath('//head/script[@src=$path and not(@defer) and not(@async)]', path=expected),
+                           f"{name}: load the classroom prompt before the document links")
             self.anchors[name] = set(ids) | set(doc.xpath("//a/@name"))
 
     def reference(self, source, raw, kind):

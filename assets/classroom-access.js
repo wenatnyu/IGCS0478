@@ -43,6 +43,10 @@
       open();
     };
     if (remaining()) open();
+    else {
+      gate.hidden = false;
+      document.querySelector('#password').focus();
+    }
   }
 
   let timer;

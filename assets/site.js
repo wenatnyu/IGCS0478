@@ -330,11 +330,7 @@
     update();
     if (dialog.open) loadLookup();
   });
-  if (root.pathname === '/IGCS0478/' && !document.querySelector('script[data-protected]')) {
-    const access = document.createElement('script');
-    access.src = href('assets/classroom-access.js');
-    document.head.append(access);
-  } else if (!lock && root.pathname === '/' && ['127.0.0.1','localhost'].includes(location.hostname)) {
+  if (!lock && root.pathname === '/' && ['127.0.0.1','localhost'].includes(location.hostname)) {
     const session = document.createElement('script');
     session.src = href('assets/classroom-session.js');
     document.head.append(session);

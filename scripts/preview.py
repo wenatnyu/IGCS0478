@@ -78,6 +78,7 @@ class Preview(BaseHTTPRequestHandler):
         form = Path(__file__).with_name("classroom-login.html").read_text(encoding="utf-8")
         form = form.replace("form-action 'none'", "form-action 'self'")
         form = form.replace("../assets/classroom-access.js", "/assets/classroom-session.js")
+        form = form.replace('data-kind="<!-- kind -->" hidden', 'data-kind="<!-- kind -->"')
         error = "Incorrect password. Please try again. 密码不正确，请重试。" if failed else ""
         topic = self.server.topics.get(LEGACY.get(name, name))
         if topic in TOPICS:
