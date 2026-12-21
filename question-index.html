@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><script src="assets/classroom-access.js" data-protected></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Question finder · IGCS0478</title>
+<link rel="stylesheet" href="assets/course.css">
+<link rel="stylesheet" href="assets/question-index.css">
+<link rel="stylesheet" href="assets/analytics.css">
+<script src="assets/analytics-config.js" defer></script><script src="assets/analytics.js" defer></script>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/course-directory.js" defer></script><script src="assets/site.js" defer></script>
+<script src="assets/question-index.js" defer></script>
+</head><body>
+<a href="#filters" class="skip">Skip to filters</a>
+<header><div class="head wrap"><a class="brand" href="index.html">← IGCS0478</a>
+<nav aria-label="Study resources"><a href="resource-library.html">Resources</a><a href="past-papers.html">Past papers</a><a href="command-words.html">Command words</a></nav></div></header>
+<main class="wrap">
+<div class="intro"><div><p class="eyebrow">Paper 1 &amp; 2　/　0478</p><h1>Question finder <span lang="zh">逐题检索</span></h1></div>
+<a class="action" href="past-papers.html#scenario">15-mark scenarios ↗</a></div>
+<p class="description"><span lang="en">Search by bilingual tag, lesson or source. </span><span lang="zh">可搜中英文考点、缩写与题号，不含题干全文。</span></p>
+<form id="filters" hidden>
+<label class="wide search-field">Search · 考点与题号<input type="search" id="find" name="find" placeholder="CPU, 奇偶校验, PMT 7 Q122, 0478/21…" maxlength="100" autocomplete="off"></label>
+<label class="wide">Lesson set · 课时题组<select id="lesson" name="lesson"><option value="">All questions</option></select></label>
+<button id="more-filters" type="button" aria-expanded="false" aria-controls="extra-fields">Filters · 筛选</button>
+<div id="extra-fields">
+<label class="wide">Topic · 章节与考点<select id="topic" name="topic"><option value="">All topics</option>
+<optgroup id="filed" label="Chapter · 原章节或题集"></optgroup>
+<optgroup id="assessed" label="Tested skill · 小问考点"></optgroup></select></label>
+<label>Collection · 题源<select id="source" name="source">
+<option value="">All collections</option><option value="assigned">Lesson picks</option><option value="papers">Past papers</option><option value="pmt">PMT</option>
+<option value="overlap">Matched copies</option><option value="unmatched">PMT · unmatched</option><option value="notes">Source notes</option></select></label>
+<label>Marks · 分值<select id="marks" name="marks"><option value="">All marks</option></select></label>
+<label>Year · 年份<select id="year" name="year"><option value="">All years</option></select></label>
+<label>Session · 考季<select name="session" id="session"><option value="">All sessions</option><option value="m">Feb/Mar</option><option value="s">May/Jun</option><option value="w">Oct/Nov</option><option value="unknown">Unconfirmed</option></select></label>
+<label>Paper · 卷号<select name="paper" id="paper"><option value="">All papers</option><option value="1">Paper 1</option><option value="2">Paper 2</option></select></label>
+<label>Question · 题号<input name="q" id="q" type="text" placeholder="6 or 6(b)" maxlength="24" autocomplete="off"></label>
+</div>
+<div class="form-actions"><button type="submit" class="action main">Apply</button><button type="reset">Clear</button></div>
+</form>
+<div id="tag-choices" role="group" aria-label="Choose a meaning · 选择考点" hidden></div>
+<noscript><p>Enable JavaScript to search this index, or <a href="past-papers.html">browse all papers</a>.</p></noscript>
+<div id="set-info" hidden></div>
+<div class="explain">
+<nav id="question-links" aria-label="Question shortcuts · 题库快捷入口" hidden>
+<a id="recent-picks" href="?source=assigned&amp;year=2026">2026 课时选题</a>
+<a id="mock-papers" href="past-papers.html?season=May%2FJune#latest">5–6 月整卷模拟</a>
+<a id="unconfirmed" href="?session=unknown">出处待核</a>
+</nav>
+<details id="method"><summary>Search guide · 检索、同题与缺失项</summary>
+<p>Use <b>Lesson 7.2</b> for a classroom set or <b>Syllabus 7.4</b> for all sets linked to that objective. Combine a tag with a source, e.g. <b>ARQ 0478/13</b>. Click a tag for an exact match.</p>
+<p>课时题组按课堂顺序编排。输入「课时 7.2」或「考纲 7.4」可查对应选题。考纲检索限定在已映射的课时题组内。点击标签精确查找该考点，其他筛选条件保留。</p>
+<p>2026 课时选题取自 2–3 月 12 卷和 22 卷，按所属课时排列。5–6 月各卷保留作整卷模拟。<br>Lesson picks use the February/March 2026 papers. The May/June 2026 papers are kept out of the lesson sets for full mock exams.</p>
+<p>Try <b>s2611Q2(a)</b> for all parts under (a), or <b>s2611 Q2(a)(ii)</b> for just (ii). 原卷题号与 PMT 题号分开查找。同题副本仍会一起列出。</p>
+<p>Chapter keeps the original index or PMT collection. Tested skill matches the topic shown above the question, including each topic in a combined task.</p>
+<p>「原章节或题集」保留原有分类。「小问考点」按题目上方的章节查找，综合题可从多个考点找到。用 PMT 8.1 Q37 可查到该题集里的布尔逻辑题。</p>
+<p id="counts"></p><p>Each row represents one marked question or part. The main number on a PMT copy is its compilation number. Page numbers refer to that PDF, including its cover. A link to the opening page is included for earlier diagrams or instructions.</p>
+<p>按计分小问列出。整卷与 PMT 同题，以及能确认的 PMT 互重项，合并显示并保留每份来源的页码。题号筛选使用各来源自己的编号。「PMT · unmatched」指没有已知同题副本，「Unconfirmed」指无法确认考季与卷号，两者可以重叠，不能将检索结果数当作独立题量。</p>
+<p>Topic tags are teaching aids. Some older papers follow a different syllabus. PMT page locations and question parts were extracted with OCR and checked against available papers where possible. Unconfirmed origins are labelled. Open the source PDF to verify a part before assigning it.</p>
+<p><a href="past-papers.html#latest">2026 年 2–3 月和 5–6 月的 8 套试卷</a>均附评分标准。Report 跳至考官报告中该大题的点评起始页。2025 年 5–6 月 22 卷第 10 题已撤销。PMT 中已发现的评分页错配会显示提示，并在有整卷时指向原卷。</p></details></div>
+<section id="results" aria-label="Matching questions">
+<div class="result-head"><p id="total" role="status">Loading the local index…</p>
+<div class="pager"><button id="prev" disabled>← Prev</button><output id="position"></output><button id="next" disabled>Next →</button></div></div>
+<div id="rows"></div>
+<div class="bottom" hidden><button id="more" class="action">Next page →</button><a href="#filters">Back to filters ↑</a></div>
+</section>
+<template id="entry"><article class="result"><div class="detail"><div class="result-meta"><p class="label"></p><div class="badges"></div></div><h2></h2><div class="tags"></div></div><div class="refs"></div></article></template>
+</main><footer><div class="wrap"><span>IGCS0478 · Computer Science</span><a href="privacy.html">Privacy &amp; visitor statistics</a></div></footer>
+</body></html>

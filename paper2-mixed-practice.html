@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head><script src="assets/classroom-access.js" data-protected></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper 2 mixed-topic checkpoint | IGCS0478</title>
+<link rel="stylesheet" href="assets/paper2.css">
+<link rel="stylesheet" href="assets/resource-icons.css">
+<link rel="stylesheet" href="assets/analytics.css">
+<script src="assets/analytics-config.js" defer></script>
+<script src="assets/analytics.js" defer></script>
+<style>
+.wrap { max-width: 920px; }
+header { padding: 21px 0 28px; }
+header .eyebrow { margin: 20px 0 8px; }
+header h1 { margin-bottom: 8px; }
+.tabs { align-items: center; }
+.tabs button { margin-left: auto; }
+h2 { margin: 0 0 10px; font-size: clamp(1.22rem,3.3vw,1.52rem); }
+p { margin: .6em 0; }
+small, .muted { color: #536078; }
+.meta { margin: 0 0 5px; font-size: .9rem; font-weight: 650; color: #514ba0; }
+h2 a { color: inherit; }
+article { scroll-margin-top: 118px; }
+.summary { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px;
+  position: sticky; top: 0; z-index: 2; margin: 0 0 20px; padding: 14px 20px; background: #fff;
+  color: #393a84; border: 1px solid #d9deec; border-radius: 12px; box-shadow: 0 5px 18px #2429530d; }
+.summary strong { font-size: 1rem; }
+progress { accent-color: #247867; width: 100%; min-width: 0; height: 14px; }
+.summary output { font-size: 1.1rem; font-weight: 700; }
+.subscores { display: flex; flex-wrap: wrap; gap: 6px 15px; grid-column: 1/-1; font-size: .88rem; }
+.subscores a { text-decoration: none; font-weight: 600; }
+.subscores a:hover { text-decoration: underline; }
+.subscores span { color: #535e76; font-weight: 500; }
+label { display: block; font-size: .96rem; margin: 10px 0 4px; }
+textarea, input[type=text], td select { border: 1px solid #aeb7cf; border-radius: 7px; background: #fcfdff;
+  padding: 8px 10px; font: inherit; color: inherit; width: 100%; display: block; min-width: 0; }
+textarea { resize: vertical; font: 1rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; }
+td select, td input[type=text] { padding: 6px; font-size: 1rem; text-align: center; }
+td input[type=text] { margin: auto; max-width: 108px; }
+th,td { padding: 8px 10px; }
+tbody th { background: #f9faff; font-weight: 500; }
+table { table-layout: fixed; font-size: .95rem; }
+.boundary th:first-child { width: 46%; }
+#q2 th { width: 31%; }
+.logic { max-width: 520px; text-align: center; }
+.logic th { text-align: center; }
+.logic tbody th { font-family: ui-monospace,monospace; letter-spacing: .35em; }
+.equipment th:first-child { width: 16%; }
+.equipment th:nth-child(3) { width: 33%; }
+details { border-top: 1px solid #d4daea; padding-top: 14px; margin-top: 20px; }
+summary { color: #373e90; }
+.score { float: right; margin-left: 6px; padding: 1px 10px; background: #e7f6f2; color: #145e53; border-radius: 8px; font-size: .93rem; }
+fieldset { background: #f5f6fc; border: 0; border-radius: 10px; padding: 6px 14px 12px; margin: 1.2rem 0; }
+fieldset label { display: flex; gap: 10px; align-items: flex-start; line-height: 1.5; }
+input[type=checkbox] { accent-color: #21685d; width: 19px; height: 19px; flex: none; margin: 2px 0; }
+legend { color: #34496c; font-size: .93rem; }
+.revisit { clear: both; margin: 14px 0 0; font-size: .93rem; }
+.entry-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.entry-line button { font-size: .86rem; padding: 5px 12px; }
+.print-only { display: none; }
+.guide { padding: 14px 18px; background: #eff1fc; border-left: 4px solid #6d70c3; font-size: .94rem; margin-bottom: 18px; }
+.guide p { margin: 0; }
+#reflection .controls { margin: 12px 0 0; }
+#reflection button { padding: 7px 14px; font-size: .93rem; }
+pre { font-size: .92rem; line-height: 1.5; }
+@media (max-width: 610px) {
+  .summary { padding: 12px; gap: 8px; }
+  .subscores { gap: 4px 10px; font-size: .78rem; }
+  .tabs { gap: 6px; font-size: .86rem; }
+  .tabs a, .tabs button { padding: 8px 7px; flex: 1 0 auto; }
+  body { font-size: 16px; }
+  article { padding: 16px; }
+  .equipment { font-size: .82rem; }
+  th, td { overflow-wrap: anywhere; padding: 6px 4px; }
+  td select { padding: 6px 0; font-size: .86rem; }
+  .boundary th:first-child { width: 38%; }
+  .boundary th:nth-child(2) { width: 22%; }
+  .boundary th, .boundary td { font-size: .86rem; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 13px; font-size: .84rem; }
+  article code { overflow-wrap: anywhere; }
+  .entry-line { flex-wrap: wrap; }
+  summary { font-size: .92rem; }
+  .revisit { font-size: .86rem; }
+  #q2 table { font-size: .85rem; }
+  #q2 th { width: 36%; }
+  .equipment th:nth-child(3) { width: 29%; }
+  .equipment th:last-child { width: 29%; }
+}
+@page { size: A4; margin: 13mm 15mm; }
+@media print {
+  body { page: assessment; font: 10pt/1.3 Arial,sans-serif; color: black; background: white; }
+  header .eyebrow, .guide, .summary, nav, details, .revisit, input, td input[type=text], td select, textarea, .controls, .muted, .visitor-notice, footer { display: none !important; }
+  .print-only { display: block; }
+  .wrap { max-width: none; width: auto; }
+  header h1 { font-size: 16pt; }
+  .meta, .score, header p { color: black; font-size: 9pt; }
+  h2 { font-size: 12pt; margin-bottom: 2mm; }
+  p, .entry-line, label { margin: 1.5mm 0; font-size: 10pt; }
+  label[for=algorithm], label[for=sql] { margin: 0; }
+  .blank { border: 1px solid #999; height: 8mm; margin: 2mm 0; }
+  .blank.algorithm { height: 72mm; }
+  .blank.sql { height: 32mm; }
+  article, #reflection { box-shadow: none; padding: 0; margin: 4mm 0; }
+  article { border-top: 1px solid #999; padding-top: 3mm; border-radius: 0; }
+  #q3 { break-before: page; border: none; padding-top: 0; }
+  table { font-size: 9pt; margin: 2mm 0; }
+  th,td { height: 7mm; border-color: #999; padding: .6mm 2mm; }
+  .logic { width: 100%; max-width: none; }
+  .boundary td { height: 10mm; }
+  #reflection { display:none; }
+}
+</style>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/course-directory.js" defer></script><script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+  <a class="home" href="index.html">← IGCS0478 · All topics</a>
+  <p class="eyebrow">Original classroom practice · 2026–2028</p>
+  <h1>Paper 2 mixed-topic checkpoint</h1>
+  <p>School equipment loans · 4 tasks · 25 minutes · 20 marks</p>
+  <p class="print-only">Original practice · Name __________________________________________ Date ______________________</p>
+</div></header>
+<nav class="wrap tabs" aria-label="Resource navigation">
+  <a href="past-papers.html#paper-2">Past papers</a>
+  <a href="resource-library.html">Resource library</a>
+  <button type="button" id="print">Print blank copy</button>
+</nav>
+<main class="wrap" id="main">
+<div class="guide">
+  <p>Attempt all four tasks before opening the marking guides. Tick one box for each mark earned. Lesson links open in a new tab. Answers stay on this page until you leave or reload.</p>
+  <p lang="zh-Hans">课堂原创练习，独立于 Cambridge 官方真题。先作答，再按得分点自评。打印版为空白卷。</p>
+</div>
+<form id="attempt" autocomplete="off">
+<div class="summary">
+  <strong>Self-assessment</strong>
+  <progress value="0" max="20" aria-label="Marks earned out of 20"></progress>
+  <output id="total" aria-live="polite">0 / 20</output>
+  <div class="subscores">
+    <a href="#q1">Q1 <span>0 / 4</span></a>
+    <a href="#q2">Q2 <span>0 / 6</span></a>
+    <a href="#q3">Q3 <span>0 / 5</span></a>
+    <a href="#q4">Q4 <span>0 / 5</span></a>
+  </div>
+</div>
+<article id="q1">
+  <p class="meta">Topic 7 · 4 marks</p>
+  <h2>1. Test a validation rule</h2>
+  <p>The club accepts loans of 1 to 14 whole days, inclusive. For each boundary case, enter one integer and say whether the system should accept or reject it.</p>
+  <table class="boundary">
+    <thead><tr><th scope="col">Case</th><th scope="col">Days</th><th scope="col">Expected result</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Just below the minimum</th>
+        <td><input type="text" inputmode="numeric" aria-label="Just below the minimum in days"></td>
+        <td><select aria-label="Just below the minimum expected outcome"><option value="">Choose</option><option>Accept</option><option>Reject</option></select></td></tr>
+      <tr><th scope="row">Exactly the minimum</th>
+        <td><input type="text" inputmode="numeric" aria-label="Exactly the minimum in days"></td>
+        <td><select aria-label="Exactly the minimum expected outcome"><option value="">Choose</option><option>Accept</option><option>Reject</option></select></td></tr>
+      <tr><th scope="row">Exactly the maximum</th>
+        <td><input type="text" inputmode="numeric" aria-label="Exactly the maximum in days"></td>
+        <td><select aria-label="Exactly the maximum expected outcome"><option value="">Choose</option><option>Accept</option><option>Reject</option></select></td></tr>
+      <tr><th scope="row">Just above the maximum</th>
+        <td><input type="text" inputmode="numeric" aria-label="Just above the maximum in days"></td>
+        <td><select aria-label="Just above the maximum expected outcome"><option value="">Choose</option><option>Accept</option><option>Reject</option></select></td></tr>
+    </tbody>
+  </table>
+  <details>
+    <summary>Answer and marks <span class="score" data-score>0 / 4</span></summary>
+    <p>A range check must include both endpoints. Try the closest whole number outside each end to catch a rule that is too permissive.</p>
+    <fieldset><legend>Tick each point earned · 1 mark each</legend>
+      <label><input type="checkbox" data-mark> <span>Just below the minimum — 0 days, reject.</span></label>
+      <label><input type="checkbox" data-mark> <span>At the minimum — 1 day, accept.</span></label>
+      <label><input type="checkbox" data-mark> <span>At the maximum — 14 days, accept.</span></label>
+      <label><input type="checkbox" data-mark> <span>Just above the maximum — 15 days, reject.</span></label>
+    </fieldset>
+  </details>
+  <p class="revisit"><a href="topic-7-algorithm-design/lesson.html#step-22" target="_blank" rel="noopener">Revisit boundary and extreme test data ↗</a></p>
+</article>
+<article id="q2">
+  <p class="meta">Topic 8 · 6 marks</p>
+  <h2>2. Count overdue loans</h2>
+  <p>Two integer arrays <code>DaysOut[1:5]</code> and <code>AllowedDays[1:5]</code> already contain data. Each index refers to one item. A loan is overdue only if its days out exceed its allowed days.</p>
+  <p>Write Cambridge pseudocode to count and output the overdue loans. Then trace your algorithm using these inputs and state the output.</p>
+  <table><tbody>
+    <tr><th scope="row">DaysOut</th><td>3</td><td>4</td><td>2</td><td>8</td><td>5</td></tr>
+    <tr><th scope="row">AllowedDays</th><td>3</td><td>2</td><td>2</td><td>7</td><td>5</td></tr>
+  </tbody></table>
+  <div class="entry-line"><label for="algorithm">Pseudocode</label><button type="button" id="arrow">Insert ←</button></div>
+  <textarea id="algorithm" rows="9" spellcheck="false"></textarea>
+  <div class="print-only blank algorithm"></div>
+  <label for="count">Output</label>
+  <input type="text" inputmode="numeric" id="count">
+  <div class="print-only blank"></div>
+  <details>
+    <summary>Answer and marks <span class="score" data-score>0 / 6</span></summary>
+    <pre><code>DECLARE Count : INTEGER
+DECLARE I : INTEGER
+Count ← 0
+FOR I ← 1 TO 5
+    IF DaysOut[I] &gt; AllowedDays[I] THEN
+        Count ← Count + 1
+    ENDIF
+NEXT I
+OUTPUT Count</code></pre>
+    <p>Only items 2 and 4 are overdue. The running count after each item is <code>0, 1, 1, 2, 2</code>. Items 1, 3 and 5 fall exactly on the due date.</p>
+    <fieldset><legend>Tick each point earned · 1 mark each</legend>
+      <label><input type="checkbox" data-mark> <span>Initialise the count to zero before the loop.</span></label>
+      <label><input type="checkbox" data-mark> <span>Visit all five positions exactly once.</span></label>
+      <label><input type="checkbox" data-mark> <span>Compare matching indices using strict greater than, or an equivalent test.</span></label>
+      <label><input type="checkbox" data-mark> <span>Increment the count exactly once for each overdue item only.</span></label>
+      <label><input type="checkbox" data-mark> <span>Output the final count after the loop.</span></label>
+      <label><input type="checkbox" data-mark> <span>Give the correct output, 2.</span></label>
+    </fieldset>
+  </details>
+  <p class="revisit"><a href="topic-8-programming/lesson.html#step-23" target="_blank" rel="noopener">Revisit arrays and traversal ↗</a></p>
+</article>
+<article id="q3">
+  <p class="meta">Topic 9 · 5 marks</p>
+  <h2>3. Query the inventory</h2>
+  <p>Write a syllabus-style SQL query for <code>Equipment</code>. Show the names and condition ratings of available items with a rating of at least 3. Sort by rating, highest first. Then list the names returned in order.</p>
+  <table class="equipment">
+    <thead><tr><th scope="col">Item<wbr>ID</th><th scope="col">Item<wbr>Name</th><th scope="col">Item<wbr>Condition</th><th scope="col">Available</th></tr></thead>
+    <tbody>
+      <tr><td>11</td><td>Tripod</td><td>3</td><td>TRUE</td></tr>
+      <tr><td>12</td><td>Sensor</td><td>5</td><td>FALSE</td></tr>
+      <tr><td>13</td><td>Timer</td><td>2</td><td>TRUE</td></tr>
+      <tr><td>14</td><td>Camera</td><td>4</td><td>TRUE</td></tr>
+    </tbody>
+  </table>
+  <label for="sql">SQL query</label>
+  <textarea rows="5" id="sql" spellcheck="false"></textarea>
+  <div class="print-only blank sql"></div>
+  <label for="result">Names in order</label>
+  <input type="text" id="result">
+  <div class="print-only blank"></div>
+  <details>
+    <summary>Answer and marks <span class="score" data-score>0 / 5</span></summary>
+    <pre><code>SELECT ItemName, ItemCondition
+FROM Equipment
+WHERE Available = TRUE AND ItemCondition &gt;= 3
+ORDER BY ItemCondition DESCENDING;</code></pre>
+    <p>The Sensor is unavailable and the Timer falls below the threshold. Camera (4) comes before Tripod (3). The <a href="resources/syllabus/0478-2026-2028-v6.pdf#page=30" target="_blank" rel="noopener">syllabus, p. 30</a> uses <code>DESCENDING</code>. When checking in SQLite, use <code>DESC</code>.</p>
+    <fieldset><legend>Tick each point earned · 1 mark each</legend>
+      <label><input type="checkbox" data-mark> <span>Select ItemName and ItemCondition only.</span></label>
+      <label><input type="checkbox" data-mark> <span>Use the Equipment table.</span></label>
+      <label><input type="checkbox" data-mark> <span>Require both Available = TRUE and ItemCondition &gt;= 3.</span></label>
+      <label><input type="checkbox" data-mark> <span>Sort by ItemCondition in descending order.</span></label>
+      <label><input type="checkbox" data-mark> <span>List Camera, then Tripod, with no extra names.</span></label>
+    </fieldset>
+  </details>
+  <p class="revisit"><a href="topic-9-databases/lesson.html#step-12" target="_blank" rel="noopener">Revisit filtered and sorted query results ↗</a></p>
+</article>
+<article id="q4">
+  <p class="meta">Topic 10 · 5 marks</p>
+  <h2>4. Control a locker</h2>
+  <p><var>C</var> means the card is recognised, <var>R</var> means the reservation is valid and <var>S</var> means staff override is active. The locker opens when both card and reservation are valid, or when staff override is active.</p>
+  <p>Write the expression for output <var>O</var> (open = 1). Show an intermediate result in the working column and complete all eight outputs. Only the expression and outputs are marked.</p>
+  <label for="logic">Boolean expression</label>
+  <input id="logic" type="text" spellcheck="false">
+  <div class="print-only blank"></div>
+  <table class="logic">
+    <thead><tr><th scope="col">C R S</th><th scope="col">Working</th><th scope="col">O</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">000</th>
+        <td><input type="text" inputmode="numeric" maxlength="1" pattern="[01]" aria-label="Intermediate result for 000"></td>
+        <td><input type="text" inputmode="numeric" maxlength="1" pattern="[01]" aria-label="Locker output for 000"></td></tr>
+      <tr><th scope="row">001</th>
+        <td><input type="text" inputmode="numeric" maxlength="1" pattern="[01]" aria-label="Intermediate result for 001"></td>
+        <td><input type="text" inputmode="numeric" maxlength="1" pattern="[01]" aria-label="Locker output for 001"></td></tr>
+      <tr><th scope="row">010</th>
+        <td><input type="text" inputmode="numeric" maxlength="1" pattern="[01]" aria-label="Intermediate result for 010"></td>
+        <td><input type="text" inputmode="numeric" maxlength="1" pattern="[01]" aria-label="Locker output for 010"></td></tr>
+      <tr><th scope="row">011</th>
+        <td><input type="text" inputmode="numeric" maxlength="1" pattern="[01]" aria-label="Intermediate result for 011"></td>
+        <td><input type="text" inputmode="numeric" maxlength="1" pattern="[01]" aria-label="Locker output for 011"></td></tr>
+      <tr><th scope="row">100</th>
+        <td><input type="text" inputmode="numeric" maxlength="1" pattern="[01]" aria-label="Intermediate result for 100"></td>
+        <td><input type="text" inputmode="numeric" maxlength="1" pattern="[01]" aria-label="Locker output for 100"></td></tr>
+      <tr><th scope="row">101</th>
+        <td><input type="text" inputmode="numeric" maxlength="1" pattern="[01]" aria-label="Intermediate result for 101"></td>
+        <td><input type="text" inputmode="numeric" maxlength="1" pattern="[01]" aria-label="Locker output for 101"></td></tr>
+      <tr><th scope="row">110</th>
+        <td><input type="text" inputmode="numeric" maxlength="1" pattern="[01]" aria-label="Intermediate result for 110"></td>
+        <td><input type="text" inputmode="numeric" maxlength="1" pattern="[01]" aria-label="Locker output for 110"></td></tr>
+      <tr><th scope="row">111</th>
+        <td><input type="text" inputmode="numeric" maxlength="1" pattern="[01]" aria-label="Intermediate result for 111"></td>
+        <td><input type="text" inputmode="numeric" maxlength="1" pattern="[01]" aria-label="Locker output for 111"></td></tr>
+    </tbody>
+  </table>
+  <details>
+    <summary>Answer and marks <span class="score" data-score>0 / 5</span></summary>
+    <p><code>O = (C AND R) OR S</code></p>
+    <p>In row order from 000 to 111, <code>C AND R</code> is <code>0 0 0 0 0 0 1 1</code>. The final output is <strong>0 1 0 1 0 1 1 1</strong>. A staff override opens the locker for any card and reservation values.</p>
+    <fieldset><legend>Tick each point earned · 1 mark each</legend>
+      <label><input type="checkbox" data-mark> <span>Combine C and R using AND.</span></label>
+      <label><input type="checkbox" data-mark> <span>Use OR to combine the result with S.</span></label>
+      <label><input type="checkbox" data-mark> <span>Outputs for 000–011 are all correct (0, 1, 0, 1).</span></label>
+      <label><input type="checkbox" data-mark> <span>Outputs for 100 and 101 are both correct (0, 1).</span></label>
+      <label><input type="checkbox" data-mark> <span>Outputs for 110 and 111 are both correct (1, 1).</span></label>
+    </fieldset>
+  </details>
+  <p class="revisit"><a href="topic-10-boolean-logic/lesson.html#step-12" target="_blank" rel="noopener">Revisit a complete three-input truth table ↗</a></p>
+</article>
+<section class="panel" id="reflection">
+  <h2>Choose one topic to revisit</h2>
+  <label for="redo">Which mark did you miss, why, and what different example will you try?</label>
+  <textarea id="redo" rows="3"></textarea>
+  <div class="controls"><button type="button" id="clear-attempt" data-icon="reset">Clear attempt</button>
+    <a href="past-papers.html#paper-2">Try a full Paper 2 →</a></div>
+</section>
+</form>
+</main>
+<script>
+(() => {
+  'use strict';
+  const form = document.querySelector('#attempt');
+  const questions = [...form.querySelectorAll('article')];
+  const code = document.querySelector('#algorithm');
+  function update() {
+    let total = 0;
+    for (const question of questions) {
+      const earned = question.querySelectorAll('[data-mark]:checked').length;
+      const max = question.querySelectorAll('[data-mark]').length;
+      const label = earned + ' / ' + max;
+      question.querySelector('[data-score]').textContent = label;
+      form.querySelector('a[href="#' + question.id + '"] span').textContent = label;
+      total += earned;
+    }
+    form.querySelector('progress').value = total;
+    form.querySelector('#total').textContent = total + ' / 20';
+  }
+  form.addEventListener('change', update);
+  form.addEventListener('submit', event => event.preventDefault());
+  window.addEventListener('pageshow', update);
+  document.querySelector('#arrow').addEventListener('click', () => {
+    code.setRangeText('←', code.selectionStart, code.selectionEnd, 'end');
+    code.focus();
+  });
+  document.querySelector('#print').addEventListener('click', () => window.print());
+  document.querySelector('#clear-attempt').addEventListener('click', () => {
+    if (!window.confirm('Clear all your answers and self-assessment marks?')) return;
+    form.reset();
+    form.querySelectorAll('details').forEach(box => box.open = false);
+    update();
+    document.querySelector('#q1 input').focus();
+  });
+  update();
+})();
+</script>
+</body>
+</html>

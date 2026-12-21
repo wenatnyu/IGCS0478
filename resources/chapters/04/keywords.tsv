@@ -22,9 +22,7 @@ security management	the part of an operating system that ensures the integrity, 
 hardware management	the part of an operating system that controls all input and output devices; it is made up of sub-systems such as printer management
 buffer	a memory area used to store data temporarily
 file management	part of an operating system that manages files in a computer (for example, the ability to create, delete, copy, open, close and rename files)
-interrupt	a signal sent from a device or software to a microprocessor requesting its attention; the microprocessor suspends all operations until the interrupt has been serviced In this chapter, you have learnt about: ✔ s y s t e m software ✔ a p p l i c a t i o n software ✔ utility programs ✔ t h e role and the function of an operating system ✔ h o w hardware, firmware and operating systems are used to run application software ✔ t h e role and operation of interrupts
-✔ t y p e s of programming language	high-level and low-level
-✔ t r a n s l a t i o n software	compilers, translators and assemblers ✔ a n Integrated Development Environment (IDE).
+interrupt	A signal from hardware or software requesting the processor’s attention. The processor can pause its current task to run an interrupt service routine.
 multitasking	a function that allows a computer to process more than one task/process at a time
 administrator	a person responsible for the upkeep and maintenance of a computer system that involves multi-user function
 user account	an agreement that allows an individual to use a computer; the user needs a user name and password to enter the user’s area

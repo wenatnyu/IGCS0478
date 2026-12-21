@@ -480,9 +480,9 @@
     },
     {
       "term": "clock cycle",
-      "definition": "clock speeds are measured in terms of GHz; this is the vibrational frequency of the system clock which sends out pulses along the control bus; for example, a",
-      "source_definition": "clock speeds are measured in terms of GHz; this is the vibrational frequency of the system clock which sends out pulses along the control bus; for example, a",
-      "edited": false
+      "definition": "One complete pulse cycle of the system clock. A 3.5 GHz clock runs through 3.5 billion cycles per second.",
+      "source_definition": "clock speeds are measured in terms of GHz; this is the vibrational frequency of the system clock which sends out pulses along the control bus; for example, a 3.5GHZ clock cycle means 3.5 billion clock cycles a second",
+      "edited": true
     },
     {
       "term": "immediate access store (IAS)",
@@ -587,10 +587,10 @@
       "edited": false
     },
     {
-      "term": "Fetch–Execute–Decode",
-      "definition": "a cycle in which instructions and data are fetched from memory, decoded and finally executed",
+      "term": "Fetch–Decode–Execute",
+      "definition": "The CPU fetches an instruction from memory, decodes it and executes it. This cycle repeats for each instruction.",
       "source_definition": "a cycle in which instructions and data are fetched from memory, decoded and finally executed",
-      "edited": false
+      "edited": true
     },
     {
       "term": "Basic Input/Output System (BIOS)",
@@ -659,10 +659,10 @@
       "edited": false
     },
     {
-      "term": "charge couple device (CCD)",
-      "definition": "a light sensitive cell made up of millions of tiny sensors acting as photodiodes",
+      "term": "charge-coupled device (CCD)",
+      "definition": "A light-sensitive image sensor that converts incoming light into electrical charge.",
       "source_definition": "a light sensitive cell made up of millions of tiny sensors acting as photodiodes",
-      "edited": false
+      "edited": true
     },
     {
       "term": "virtual keyboard",
@@ -713,10 +713,10 @@
       "edited": false
     },
     {
-      "term": "computer sided design (CAD)",
-      "definition": "software used to create drawings (for example, to send to a 3D printer or to produce blue-prints of a microprocessor design)",
+      "term": "computer-aided design (CAD)",
+      "definition": "The use of computer software to create and modify drawings or models, such as a design for a 3D printer.",
       "source_definition": "software used to create drawings (for example, to send to a 3D printer or to produce blue-prints of a microprocessor design)",
-      "edited": false
+      "edited": true
     },
     {
       "term": "computed tomographic (CT) scanner",
@@ -785,10 +785,10 @@
       "edited": false
     },
     {
-      "term": "snode",
-      "definition": "a positive electrode",
+      "term": "anode",
+      "definition": "The positive electrode in an OLED display.",
       "source_definition": "a positive electrode",
-      "edited": false
+      "edited": true
     },
     {
       "term": "organic LED (OLED)",
@@ -918,9 +918,9 @@
     },
     {
       "term": "static IP address",
-      "definition": "an IP address that doesn’t change",
+      "definition": "An IP address assigned to stay the same until it is deliberately changed.",
       "source_definition": "an IP address that doesn’t change",
-      "edited": false
+      "edited": true
     },
     {
       "term": "MAC address",
@@ -930,15 +930,15 @@
     },
     {
       "term": "dynamic IP address",
-      "definition": "a temporary IP address assigned to a device each time it logs onto a network",
+      "definition": "An IP address leased to a device for a limited time. A device may keep the same address when it renews the lease or reconnects.",
       "source_definition": "a temporary IP address assigned to a device each time it logs onto a network",
-      "edited": false
+      "edited": true
     },
     {
       "term": "dynamic host configuration protocol (DHCP)",
-      "definition": "a server that automatically provides and assigns an IP address",
+      "definition": "A network protocol that lets a server automatically supply devices with an IP address and other network settings.",
       "source_definition": "a server that automatically provides and assigns an IP address",
-      "edited": false
+      "edited": true
     }
   ],
   "4": [
@@ -1088,21 +1088,9 @@
     },
     {
       "term": "interrupt",
-      "definition": "a signal sent from a device or software to a microprocessor requesting its attention; the microprocessor suspends all operations until the interrupt has been serviced In this chapter, you have learnt about: ✔ s y s t e m software ✔ a p p l i c a t i o n software ✔ utility programs ✔ t h e role and the function of an operating system ✔ h o w hardware, firmware and operating systems are used to run application software ✔ t h e role and operation of interrupts",
-      "source_definition": "a signal sent from a device or software to a microprocessor requesting its attention; the microprocessor suspends all operations until the interrupt has been serviced In this chapter, you have learnt about: ✔ s y s t e m software ✔ a p p l i c a t i o n software ✔ utility programs ✔ t h e role and the function of an operating system ✔ h o w hardware, firmware and operating systems are used to run application software ✔ t h e role and operation of interrupts",
-      "edited": false
-    },
-    {
-      "term": "✔ t y p e s of programming language",
-      "definition": "high-level and low-level",
-      "source_definition": "high-level and low-level",
-      "edited": false
-    },
-    {
-      "term": "✔ t r a n s l a t i o n software",
-      "definition": "compilers, translators and assemblers ✔ a n Integrated Development Environment (IDE).",
-      "source_definition": "compilers, translators and assemblers ✔ a n Integrated Development Environment (IDE).",
-      "edited": false
+      "definition": "A signal from hardware or software requesting the processor’s attention. The processor can pause its current task to run an interrupt service routine.",
+      "source_definition": "a signal sent from a device or software to a microprocessor requesting its attention; the microprocessor suspends all operations until the interrupt has been serviced",
+      "edited": true
     },
     {
       "term": "multitasking",
@@ -1246,9 +1234,9 @@
     },
     {
       "term": "hypertext mark-up language (HTML)",
-      "definition": "the language used to design, display and format web pages, and to write http(s) protocols",
+      "definition": "A markup language that describes the structure and content of a web page, including headings, paragraphs and links.",
       "source_definition": "the language used to design, display and format web pages, and to write http(s) protocols",
-      "edited": false
+      "edited": true
     },
     {
       "term": "uniform resource locator (URL)",
@@ -1354,9 +1342,9 @@
     },
     {
       "term": "data interception",
-      "definition": "an attempt to eavesdrop on a wired or wireless network transmission; cybercriminal often use packet sniffing or access point mapping / wardriving to intercept data",
+      "definition": "Unauthorised access to data as it travels between devices over a wired or wireless network.",
       "source_definition": "an attempt to eavesdrop on a wired or wireless network transmission; cybercriminal often use packet sniffing or access point mapping / wardriving to intercept data",
-      "edited": false
+      "edited": true
     },
     {
       "term": "packet sniffing",
@@ -1366,15 +1354,15 @@
     },
     {
       "term": "wardriving",
-      "definition": "using  a laptop, antenna, GPS device and software to intercept Wi-Fi signals and illegally obtain data; sometimes called Access Point Mapping wired equivalency privacy (WEP) encryption protocol",
-      "source_definition": "using  a laptop, antenna, GPS device and software to intercept Wi-Fi signals and illegally obtain data; sometimes called Access Point Mapping wired equivalency privacy (WEP) encryption protocol",
-      "edited": false
+      "definition": "Detecting and mapping Wi-Fi access points while travelling through an area. This can reveal network locations without reading the data being transmitted.",
+      "source_definition": "using  a laptop, antenna, GPS device and software to intercept Wi-Fi signals and illegally obtain data; sometimes called Access Point Mapping",
+      "edited": true
     },
     {
-      "term": "security",
-      "definition": "an algorithm for wireless networks to protect them against data interception",
+      "term": "Wired Equivalent Privacy (WEP)",
+      "definition": "An obsolete Wi-Fi security protocol. WEP is insecure and should no longer be used.",
       "source_definition": "an algorithm for wireless networks to protect them against data interception",
-      "edited": false
+      "edited": true
     },
     {
       "term": "denial of service (DoS) attack",
@@ -2014,15 +2002,15 @@
     },
     {
       "term": "MOD",
-      "definition": "an arithmetic operator that returns the remainder of a division; different languages use different symbols for this operation",
+      "definition": "MOD(a, b) returns the remainder when a is divided by b. For example, MOD(17, 5) = 2.",
       "source_definition": "an arithmetic operator that returns the remainder of a division; different languages use different symbols for this operation",
-      "edited": false
+      "edited": true
     },
     {
       "term": "DIV",
-      "definition": "an arithmetic operator that returns the quotient (whole number part) of a division; different languages use different symbols for this operation",
+      "definition": "DIV(a, b) returns the quotient (whole number part) when a is divided by b. For example, DIV(17, 5) = 3.",
       "source_definition": "an arithmetic operator that returns the quotient (whole number part) of a division; different languages use different symbols for this operation",
-      "edited": false
+      "edited": true
     },
     {
       "term": "ROUND",

@@ -1,0 +1,90 @@
+/* Shared by the three compact Topic 5 decks and the illustrated dictionary.
+   Icon artwork is embedded in each document, so it also works as a saved file. */
+.lesson-icon { vertical-align: -.14em; flex-shrink: 0; }
+.search-icon { pointer-events:none; }
+.section-icon { flex-shrink:0; }
+.slide-title,.section-title h2 {text-wrap:balance}
+.feature-list { list-style:none; }
+ul.feature-list li::before {
+  top:.52em;
+  width:.52em;
+  height:.31em;
+  border:solid currentColor;
+  border-width:0 0 2px 2px;
+  transform:rotate(-45deg);
+}
+.compact-lesson .url-part span {color:#b5c2d6}
+.compact-lesson button {font-family:inherit}
+.diagram-toggle {display:none}
+.diagram-window {display:contents}
+@media print {
+  .zoomable svg {width:100%!important}
+}
+
+@media screen {
+  .compact-lesson {padding:18px 0;gap:18px}
+  .compact-lesson .slide-container {
+    width:min(1280px,calc(100% - 32px));
+    min-height:min(720px,56.25vw);
+    padding:clamp(28px,4vw,54px);
+    height:auto;
+    overflow-wrap:anywhere;
+    box-shadow:0 2px 8px rgb(0 0 0 / .12);
+    scroll-margin-top:12px;
+  }
+  .slide-container .content-area,
+  .slide-container :is(.two-column,.tiled-grid) {height:auto}
+  .slide-container :is(.two-column,.tiled-grid,.comparison-grid)>* {min-width:0}
+  .compact-lesson .print-btn {font-size:14px;padding:10px 16px;right:18px;bottom:14px;border-radius:9px}
+}
+@media screen and (max-width:1100px) {
+  .slide-container .zoomable {flex-direction:column;max-height:none!important;gap:10px}
+  .diagram-window {display:block;width:100%;max-height:65vh;overflow:auto;overscroll-behavior-inline:contain}
+  .diagram-window svg {display:block;margin:auto}
+  .diagram-toggle {
+    display:block;align-self:flex-end;cursor:pointer;
+    background:#1e293b;color:#bae6fd;font-size:13px;
+    border:1px solid #37526b;border-radius:7px;padding:7px 11px;
+  }
+  .zoomable .diagram-toggle[aria-pressed=true]+.diagram-window svg {max-width:none;max-height:none}
+  .diagram-toggle:focus-visible,.diagram-window:focus-visible {outline:2px solid #7dd3fc;outline-offset:2px}
+  .compact-lesson h1 {font-size:clamp(34px,5.5vw,60px)!important;}
+  .compact-lesson h2.slide-title {font-size:clamp(24px,3.6vw,40px);margin-bottom:22px;padding-left:14px}
+  .compact-lesson h3 {font-size:22px}
+  .compact-lesson p, .compact-lesson li {font-size:17px}
+  .compact-lesson .tile {padding:20px}
+  .compact-lesson :is(.two-column,.tiled-grid,.comparison-grid) {gap:20px}
+  .slide-container :is(.diagram-container,.image-container,.image-wrapper) {padding:12px;height:auto!important}
+  .slide-container :is(.diagram-container,.image-container,.image-wrapper) svg:not(.lesson-icon) {height:auto;width:100%;max-height:420px}
+}
+@media screen and (max-width:780px) {
+  .compact-lesson {padding:12px 0;gap:12px}
+  .compact-lesson .print-btn {position:static;align-self:flex-end;box-shadow:none;margin-right:12px}
+  .compact-lesson .slide-container {width:calc(100% - 20px);padding:20px 16px;border-radius:12px}
+  .compact-lesson .slide-container>.content-area>h2 {font-size:23px!important}
+  .compact-lesson :is(.two-column,.tiled-grid,.comparison-grid) {grid-template-columns:1fr;gap:14px}
+  .compact-lesson :is(.tile,.comparison-item) {padding:16px}
+  .compact-lesson h2.slide-title {margin-bottom:18px}
+  .compact-lesson :is(p,li) {font-size:16px}
+  .compact-lesson .comparison-table :is(th,td) {font-size:15px;padding:9px 6px;vertical-align:top}
+  .compact-lesson .comparison-table :is(th,td):first-child {width:32%}
+  .compact-lesson .currency-comparison :is(th,td):first-child {width:45%}
+  .compact-lesson ul.feature-list li {padding-left:21px}
+  .compact-lesson .url-block {font-size:17px;gap:8px;padding:12px;margin:15px 0}
+  .compact-lesson .url-part {flex-grow:1;text-align:center}
+  .compact-lesson .step-number {font-size:26px}
+  .compact-lesson .timeline-step {margin-bottom:16px}
+  .compact-lesson .diagram-steps {flex-wrap:wrap;gap:10px;text-align:left!important}
+  .diagram-steps>div {flex:1 0 45%;font-size:15px}
+  .compact-lesson .warning-box {padding:12px;font-size:15px}
+  .section-title {gap:10px;margin:30px auto 16px}
+  .section-title h2 {font-size:1.4rem;line-height:1.25}
+  .section-icon {width:40px;height:40px;font-size:1.3rem;border-radius:9px}
+  .grid-container {grid-template-columns:minmax(0,1fr);gap:16px}
+  .term-card {overflow-wrap:anywhere}
+  body:has(.grid-container) {padding:24px 14px}
+  body:has(.grid-container) header {margin-bottom:25px;padding-bottom:22px}
+  body:has(.grid-container) h1 {font-size:clamp(29px,8vw,39px);line-height:1.15}
+  .search-box {margin-top:18px}
+  body:has(.grid-container) .subtitle {font-size:16px;text-wrap:balance}
+}

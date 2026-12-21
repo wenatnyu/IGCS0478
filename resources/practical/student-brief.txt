@@ -1,13 +1,16 @@
 IGCSE 0478 — Chapters 7–10 practical tasks
-Original classroom activities; not official past-paper questions.
+Original classroom activities for independent practice.
 
 7 / PLAN AND TEST
 Design an algorithm to read five integer scores from 0 to 20 inclusive.
-Reject invalid input. Output total, mean and highest.
-Identify input, process, output and storage; decompose into sub-tasks.
+Reject values outside this range. Assume an integer has been supplied for the
+pseudocode range check. Reject text and fractions first in your implementation.
+Output total, mean and highest.
+Identify input, process, output and storage. Decompose into sub-tasks.
 Draw a validation flowchart using the official symbols.
 Trace the algorithm using 4, 7, 2, 20, 0.
-Write a test plan including normal, abnormal, extreme and boundary data.
+Write a test plan with normal, abnormal, extreme and boundary data.
+Also trace -1, 0, 12.5, 20, 21, 7, 20, 3. Explain what happens to tied scores.
 
 8 / IMPLEMENT AND SAVE
 Implement your design, using an array/list and named subprograms.
@@ -17,17 +20,22 @@ Extension: use a 3 × 2 array of student quiz marks and calculate each row total
 Most exam coding questions require pseudocode. Python is allowed in the
 15-mark scenario and is used here for classroom practice.
 
-9 / QUERY BOOK DATA
-Use books.csv and books.sql. Before running queries, predict the output.
-A. List titles and prices of in-stock books, cheapest first.
-B. Count the in-stock books. C. Find their total price.
-D. List IDs of in-stock books whose price is below 10 or above 14.
-Explain why BookID is a suitable primary key and Title is not.
-SQLite uses ASC / DESC; Cambridge pseudocode SQL uses ASCENDING / DESCENDING.
+9 / CHECK A SECOND BOOKSHOP
+The worked example uses BOOK (books.csv or books.sql).
+For this exercise import stock.csv as STOCK or run stock.sql in a new
+SQLite database. Use one source. InStock = 1 means available.
+Predict the results on paper, then write and run a SELECT for each task.
+A. Show IDs and titles of available books, highest price first.
+B. Count available books. C. Find the sum of their prices.
+D. List available book IDs with prices below 10 or above 14, in ID order.
+E. Explain the effect of omitting the brackets around the price test.
+Which rows change? Why is BookID a better key than Title?
+Use ASC / DESC in SQLite and ASCENDING / DESCENDING in exam SQL.
 
-10 / DESIGN AN ALARM
-A = door sensor, B = window sensor, C = alarm disabled.
-Alarm X = (A OR B) AND NOT C.
-Draw the circuit using standard symbols and complete all eight truth-table rows.
-Include intermediate columns P = A OR B and Q = NOT C.
-Explain how output changes when C switches from 0 to 1.
+10 / BICYCLE HIRE
+A = member pass accepted, B = day pass accepted, C = staff release button.
+The dock releases a bicycle if exactly one pass is valid or if a staff member
+presses the release button. Staff release works regardless of pass status.
+Draw the circuit and write the Boolean expression.
+Include an intermediate column P for the pass check and an output column X.
+Complete all eight rows. Explain what happens when both passes are accepted.

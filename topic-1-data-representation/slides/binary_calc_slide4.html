@@ -5,11 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Binary Addition Examples</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap');
 
     :root {
       --main-blue: #0d47a1;
-      --calc-orange: #f57c00;
+      --calc-orange: #b55400;
       --carry-red: #d32f2f;
       --bg-color: #f0f2f5;
       --text-color: #333;
@@ -69,7 +68,7 @@
     .column {
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: 10px;
     }
 
     .column h2 {
@@ -77,15 +76,16 @@
       color: var(--main-blue);
       border-bottom: 2px solid var(--main-blue);
       padding-bottom: 8px;
-      margin-top: 0;
+      margin: 0;
     }
 
     .column h3 {
       font-size: 18px;
       color: var(--calc-orange);
-      margin: 10px 0 5px 0;
+      margin: 10px 0 0;
     }
     
+    .column p { margin: 0; }
     .column p, .column li {
       font-size: 15px;
       line-height: 1.6;
@@ -112,13 +112,13 @@
     .calculation-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 18px;
+      font-size: 17px;
       text-align: center;
       font-family: 'Courier New', Courier, monospace;
     }
     .calculation-table th, .calculation-table td {
       border: 1px solid #ccc;
-      padding: 8px;
+      padding: 7px;
     }
     .calculation-table th {
       background-color: var(--table-header-bg);
@@ -139,7 +139,6 @@
       font-weight: 700;
     }
     .calculation-table .carry-in td {
-      font-size: 14px;
       border-bottom-style: dashed;
     }
     .calculation-table .sum td {
@@ -155,7 +154,7 @@
     }
 
     .result-section, .overflow-section {
-        margin-top: 15px;
+        margin-top: 6px;
         padding: 10px;
         border-radius: 5px;
     }
@@ -177,10 +176,6 @@
     }
     .overflow-section strong {
       color: var(--carry-red);
-    }
-    .overflow-marker {
-        color: var(--carry-red);
-        font-weight: bold;
     }
     
     /* Right Column: Visuals */
@@ -208,36 +203,28 @@
       <!-- Left Column -->
       <div class="column left-column">
         <h2>步骤说明 / Step-by-Step</h2>
-        <h3>示例题目 / Example Problem</h3>
-        <p><i>Based on PDF content, calculate two 8-bit binary numbers</i></p>
-        <p><b>题目 / Problem:</b> 01101110 + 11011110 = ?</p>
-        
-        <h3>步骤 1 / Step 1: 确保两个数都是8位</h3>
-        <p><i>Ensure both numbers are 8-bit</i></p>
+        <h3>8 位无符号数 / Unsigned bytes</h3>
+        <p><b>01101110 + 11011110 = ?</b><i>110 + 222 in denary</i></p>
+        <h3>逐位计算 / Add from right to left</h3>
+        <p>从第 0 位开始，将两个输入位与进位相加。
+          <i>Add both bits and the carry from the right.</i></p>
         <ul>
-            <li>第一个数 / First number: 01101110 <i>(已经是8位 / already 8-bit)</i></li>
-            <li>第二个数 / Second number: 11011110 <i>(已经是8位 / already 8-bit)</i></li>
+          <li>位 0　0 + 0 + 0 = 0　　进 0</li>
+          <li>位 1　1 + 1 + 0 = 10₂　进 1</li>
+          <li>位 2　1 + 1 + 1 = 11₂　进 1</li>
+          <li>位 3　1 + 1 + 1 = 11₂　进 1</li>
+          <li>位 4　0 + 1 + 1 = 10₂　进 1</li>
+          <li>位 5　1 + 0 + 1 = 10₂　进 1</li>
+          <li>位 6　1 + 1 + 1 = 11₂　进 1</li>
+          <li>位 7　0 + 1 + 1 = 10₂　进 1</li>
         </ul>
-        
-        <h3>步骤 2 / Step 2: 从右向左逐位相加</h3>
-        <p><i>Add bit by bit from right to left</i></p>
-
-        <h3>逐位计算 / Bit-by-Bit</h3>
-        <ul>
-            <li><b>位0:</b> 0 + 0 + 0(进位) = 0, 进位=0</li>
-            <li><b>位1:</b> 1 + 1 + 0(进位) = 0, 进位=1</li>
-            <li><b>位2:</b> 1 + 1 + 1(进位) = 1, 进位=1</li>
-            <li><b>位3:</b> 1 + 1 + 1(进位) = 1, 进位=1</li>
-            <li><b>位4:</b> 0 + 1 + 1(进位) = 0, 进位=1</li>
-            <li><b>位5:</b> 1 + 0 + 1(进位) = 0, 进位=1</li>
-            <li><b>位6:</b> 1 + 1 + 1(进位) = 1, 进位=1</li>
-            <li><b>位7:</b> 0 + 1 + 1(进位) = 0, 进位=1</li>
-        </ul>
+        <p>第 0 位没有进位，所以第 1 位的进位输入为 0。
+          <i>Bit 0 produces no carry, so bit 1 receives 0.</i></p>
       </div>
 
       <!-- Middle Column -->
       <div class="column calculation-column">
-        <h2>详细计算过程 / Detailed Calculation Process</h2>
+        <h2>进位与结果 / Carries and sum</h2>
         <table class="calculation-table">
           <thead>
             <tr>
@@ -247,8 +234,8 @@
           </thead>
           <tbody>
             <tr class="carry-in">
-              <td class="row-header">进位/Carry In</td>
-              <td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td>
+              <td class="row-header">进位输入 / Carry In</td>
+              <td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td>
             </tr>
             <tr class="numberA">
               <td class="row-header">数字A/Num A</td>
@@ -262,29 +249,24 @@
               <td class="row-header">结果/Sum</td>
               <td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td>
             </tr>
+            <tr class="carry-out">
+              <td class="row-header">进位输出 / Carry Out</td>
+              <td class="overflow-bit">1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td>
+            </tr>
           </tbody>
         </table>
 
-        <table class="calculation-table" style="margin-top:-1px;">
-            <tbody>
-                <tr class="carry-out">
-                    <td class="row-header" style="border-right: 1px solid #ccc; width: 104px;">进位/Carry Out</td>
-                    <td class="overflow-bit">1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td>
-                </tr>
-            </tbody>
-        </table>
-        
         <div class="result-section">
-            <p><b>最终结果 / Final Result:</b><br>
-            01101110 + 11011110 = <strong>101001100</strong></p>
+          <p><b>完整结果 / Full sum</b><br>
+            01101110 + 11011110 = <strong>101001100</strong><br>
+            110 + 222 = 332</p>
         </div>
 
         <div class="overflow-section">
-            <p><b>注意溢出 / Note Overflow:</b><br>
-            由于结果是9位，而题目要求是8位，所以发生了<strong class="overflow-marker">溢出</strong>。
-            <i>Since result is 9-bit but problem requires 8-bit, <strong>overflow</strong> occurred.</i><br>
-            <b>8位结果 / 8-bit Result:</b> <strong class="overflow-marker">(1)</strong><strong>01001100</strong>
-            </p>
+          <p><b>8 位寄存器 / 8-bit register</b><br>
+            332 超过 255，最高位的进位无法保留。
+            <i>332 exceeds 255. The register keeps the lowest eight bits.</i>
+            <strong>01001100</strong>₂ = 76</p>
         </div>
       </div>
       
@@ -295,17 +277,17 @@
         
         <h2>重要要点 / Key Points</h2>
         <ul>
-            <li>必须从最右侧开始计算
+            <li>从最右侧开始计算
                 <i>Must start from rightmost bit</i>
             </li>
             <li>每一步都要考虑上一位的进位
                 <i>Consider carry from previous bit in each step</i>
             </li>
-            <li>进位的传播是关键
-                <i>Carry propagation is crucial</i>
+            <li>一列的进位输出是左边一列的进位输入
+                <i>Carry out becomes the next carry in.</i>
             </li>
-            <li>溢出表示超出了寄存器容量
-                <i>Overflow indicates exceeding register capacity</i>
+            <li>本题最后的进位代表 256
+                <i>The final carry has a value of 256.</i>
             </li>
         </ul>
       </div>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.2 Input and output devices | Greenhouse worksheet | IGCS0478</title>
+<link rel="stylesheet" href="../../assets/topic-overview.css">
+<link rel="stylesheet" href="../../assets/teaching-hubs.css">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/course-directory.js" defer></script>
+<script src="../../assets/site.js" defer></script>
+<style>
+  main, .worksheet-head { width: min(920px, 92%); margin: auto; }
+  .worksheet-head { color: inherit; background: none; text-align: left; padding: 14px 0; }
+  .worksheet-head nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: 13px; }
+  .worksheet-head a { font-weight: 560; text-decoration: none; }
+  .worksheet-head a:hover { text-decoration: underline; }
+  .worksheet-head button { margin-left: auto; border: 0; background: var(--accent); color: white; padding: 8px 13px; border-radius: 7px; font: inherit; font-weight: 550; cursor: pointer; }
+  main { background: white; padding: clamp(17px, 3vw, 32px); border-radius: 12px; border: 1px solid var(--line); margin-bottom: 24px; }
+  .intro { display: grid; grid-template-columns: 1fr 145px; align-items: center; gap: 8px; }
+  .intro svg { width: 100%; }
+  .label { text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: var(--accent); font-size: .82rem; }
+  h1 { font-size: clamp(1.55rem, 4vw, 2rem); letter-spacing: -.025em; line-height: 1.18; margin: 8px 0; }
+  p { margin: 6px 0; }
+  h2 { color: var(--accent); font-size: 1.18rem; margin: 0; }
+  section { margin-top: 20px; padding-top: 16px; border-top: 1px solid #d9d9e7; }
+  .meta { font-size: .91rem; color: #52526b; }
+  .points { float: right; font-size: .95rem; font-weight: 600; color: #4c4864; padding-left: 8px; }
+  label { display: block; margin-top: 12px; font-weight: 500; }
+  main :is(textarea,input) { width: 100%; min-width: 0; padding: 8px 10px; border: 1px solid #bfc9da; border-radius: 6px; color: inherit; font: inherit; background: #fbfcff; }
+  textarea { resize: vertical; display: block; margin-top: 7px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 10px; table-layout: fixed; }
+  th, td { text-align: left; padding: 8px; border: 1px solid #cbc9da; line-height: 1.35; }
+  thead th { background: #eef1fb; color: #25355b; }
+  tbody th { font-weight: 500; }
+  td input { padding: 6px; }
+  details { margin-top: 14px; padding: 8px 14px; background: #f0f7f4; border-radius: 8px; color: #205647; }
+  summary { font-weight: 600; cursor: pointer; }
+  .print-only { display: none; }
+  .footnote { margin-top: 20px; font-size: .85rem; color: #51516a; }
+  @media screen and (max-width: 600px) {
+    .intro { display: block; }
+    .intro svg { display: none; }
+    .worksheet-head nav { gap: 6px 10px; }
+    .worksheet-head button { padding: 9px; }
+    main :is(textarea,input) { font-size: 16px; }
+    table, thead, tbody, tr, th, td { display: block; }
+    thead { display: none; }
+    th, td { border: none; padding: 5px 0; }
+    tr { border-top: 1px solid #dfdced; margin: 10px 0; padding-top: 5px; }
+    tbody th { font-weight: 700; }
+    td::before { content: attr(data-title); display: block; font-size: .88rem; color: var(--accent); margin-bottom: 3px; }
+  }
+  @media screen and (max-width: 460px) {
+    .worksheet-head nav { justify-content: space-between; }
+    .worksheet-head button { width: 100%; }
+  }
+  @page { size: A4; margin: 14mm 16mm; }
+  @media print {
+    body, main { background: white; color: black; font: 11pt/1.35 Arial, sans-serif; }
+    main { width: auto; border: 0; padding: 0; margin: 0; }
+    .skip, .worksheet-head, details, .footnote, .intro svg, textarea, input { display: none; }
+    .print-only { display: block; margin-top: 4mm; }
+    .intro { display: block; }
+    .label, .meta, h2, .points, thead th { color: black; }
+    h1 { font-size: 20pt; }
+    h2 { font-size: 13pt; }
+    th, td { border-color: #888; padding: 2.5mm; height: 12mm; }
+    thead th { height: auto; }
+    section { margin-top: 5mm; padding-top: 4mm; border-color: #888; break-inside: avoid; }
+    label { margin-top: 3mm; }
+    label::after { display: block; content: ""; height: 8mm; border-bottom: 1px dotted #777; }
+    label.long::after { height: 9mm; margin-top: 9mm; border-top: 1px dotted #777; }
+  }
+</style>
+</head>
+<body data-topic="3" data-worksheet>
+<a class="skip" href="#worksheet">Skip to worksheet</a>
+<header class="worksheet-head">
+<nav aria-label="Worksheet actions">
+  <a href="../topic-3-overview.html#lesson-3-2" target="_blank" rel="noopener">Topic 3 lessons ↗</a>
+  <a href="../../labs.html#control" target="_blank" rel="noopener">Control lab ↗</a>
+  <button type="button" onclick="window.print()">Print blank worksheet</button>
+</nav>
+</header>
+<main id="worksheet" tabindex="-1">
+  <div class="intro">
+    <div>
+      <div class="label">IGCS0478 &nbsp; / &nbsp; 3.2 Input and output devices</div>
+      <h1>The school greenhouse</h1>
+      <p class="meta">Original classroom worksheet &nbsp; / &nbsp; 15 minutes &nbsp; / &nbsp; 12 marks</p>
+    </div>
+    <svg aria-hidden="true" viewBox="0 0 156 112" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="122" cy="25" r="15" fill="#ffd88a"/>
+      <path d="M15 97V46L62 13L110 46V97Z" fill="#f3f0fd"/>
+      <path d="M110 46h31v51h-31" fill="#e3e0f3"/>
+      <path d="M15 97V46L62 13L110 46V97M62 13h31l48 33v51M15 46h126M38 46l24-33 23 33M62 13v33M8 97h141M125 46v51" stroke="#64529b" stroke-width="3"/>
+      <path d="M26 81h20l-3 15H29ZM76 81h20l-3 15H79Z" fill="#c48861"/>
+      <path d="M36 81V62M86 81V58" stroke="#24736a" stroke-width="3"/>
+      <path d="M36 70Q20 70 21 57Q37 57 36 70M36 77Q53 76 51 64Q35 64 36 77M86 75Q67 74 68 59Q86 60 86 75M86 66Q100 66 100 54Q86 54 86 66" fill="#4b9d82"/>
+      <rect x="50" y="79" width="19" height="18" rx="2" fill="#fff" stroke="#64529b" stroke-width="2"/>
+      <path d="M54 85h10m-10 5h6" stroke="#248874" stroke-width="2"/>
+    </svg>
+  </div>
+  <p class="print-only">Name ____________________________________ &nbsp; Date ____________________</p>
+  <section>
+    <h2>1. Check in <span class="points">[4]</span></h2>
+    <p>A pupil enters the greenhouse by scanning a QR code on a school card. A touch screen displays the pupil’s name and asks them to select a plant.</p>
+    <label class="long"><span class="points">[2]</span>a) Name a suitable input device for reading the card. What data does it send to the computer?
+      <textarea rows="2"></textarea>
+    </label>
+    <label class="long"><span class="points">[2]</span>b) Explain why the touch screen acts as both an input and an output device here.
+      <textarea rows="2"></textarea>
+    </label>
+    <details><summary>Check your answers</summary>
+      <p><b>a)</b> A QR code scanner (1) sends the decoded identifier from the card (1).</p>
+      <p><b>b)</b> The display shows the pupil’s name (output, 1). The touch sensor sends the location of the pupil’s tap to select a plant (input, 1).</p>
+    </details>
+  </section>
+  <section>
+    <h2>2. Choose the sensors <span class="points">[4]</span></h2>
+    <p>For each decision, name a suitable sensor and state the physical quantity it measures. Each correct entry earns one mark.</p>
+    <table>
+      <thead><tr><th scope="col">Decision</th><th scope="col">Sensor</th><th scope="col">Quantity measured</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Is the soil too dry?</th><td data-title="Sensor"><input aria-label="Sensor for soil"></td><td data-title="Quantity measured"><input aria-label="Measured quantity for soil"></td></tr>
+        <tr><th scope="row">Is the air too hot?</th><td data-title="Sensor"><input aria-label="Sensor for air"></td><td data-title="Quantity measured"><input aria-label="Measured quantity for air"></td></tr>
+      </tbody>
+    </table>
+    <details><summary>Check your answers</summary>
+      <p><b>Soil</b> — a soil moisture sensor (1) measures the water content of the soil (1).</p>
+      <p><b>Air</b> — a temperature sensor (1) measures air temperature (1). A humidity sensor measures water vapour in the air.</p>
+    </details>
+  </section>
+  <section>
+    <h2>3. Open the roof vent <span class="points">[4]</span></h2>
+    <p>The controller opens a closed vent only when the air temperature is above 28 °C. It reads 31 °C.</p>
+    <label class="long"><span class="points">[2]</span>a) Name an output device that can open the vent. Explain how it uses the controller’s signal to move the vent.
+      <textarea rows="2"></textarea>
+    </label>
+    <label class="long"><span class="points">[2]</span>b) If the vent starts closed and the reading is exactly 28 °C, what happens? Give a reason.
+      <textarea rows="2"></textarea>
+    </label>
+    <details><summary>Check your answers</summary>
+      <p><b>a)</b> An actuator such as an electric motor (1) converts the output signal into movement that lifts the vent (1).</p>
+      <p><b>b)</b> The vent stays closed (1). The reading equals the threshold, so the test for a value above 28 °C is false (1).</p>
+    </details>
+  </section>
+  <p class="footnote">Check your work after writing each answer. Course links open in a new tab, so your answers stay here. Reloading clears the page. Printing produces a blank copy.</p>
+</main>
+</body>
+</html>

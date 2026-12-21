@@ -1,500 +1,282 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IGCS0478 Introduction to Computer Systems</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f8f9fa;
-        }
-
-        header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            text-align: center;
-            padding: 2rem 1rem;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .subtitle {
-            font-size: 1.2rem;
-            opacity: 0.9;
-            font-weight: 300;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 2rem auto;
-            padding: 0 1rem;
-        }
-
-        .topics-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .topic-card {
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-            overflow: hidden;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .topic-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-        }
-
-        .card-header {
-            color: white;
-            padding: 1.2rem;
-            text-align: center;
-        }
-
-        .card-header h2 {
-            font-size: 1.3rem;
-            margin-bottom: 0.3rem;
-        }
-
-        .topic-image {
-            width: 100%;
-            height: 150px;
-            object-fit: cover;
-            background-color: #f0f0f0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 4rem;
-            flex-shrink: 0;
-        }
-
-        .card-content {
-            padding: 1.5rem;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .card-content p {
-            margin-bottom: 1.5rem;
-            color: #666;
-            flex-grow: 1;
-        }
-
-        .btn-container {
-            margin-top: auto;
-        }
-
-        .btn {
-            display: inline-block;
-            color: white;
-            text-decoration: none;
-            padding: 0.8rem 1.5rem;
-            border-radius: 50px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            text-align: center;
-            width: 100%;
-        }
-
-        .btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-
-        .btn-block {
-            display: block;
-            width: 100%;
-            text-align: center;
-        }
-
-        footer {
-            text-align: center;
-            padding: 2rem;
-            margin-top: 3rem;
-            background: #333;
-            color: white;
-        }
-
-        .acknowledgement {
-            margin-top: 1rem;
-            font-size: 1rem;
-        }
-
-        .thanks-image {
-            max-width: 12.5%;
-            height: auto;
-            margin-top: 1rem;
-            border-radius: 10px;
-        }
-
-        /* Topic-specific colors */
-        .topic-1 .card-header { background: linear-gradient(135deg, #FF6B6B, #FF8E53); }
-        .topic-1 .btn { background: linear-gradient(135deg, #FF6B6B, #FF8E53); }
-        
-        .topic-2 .card-header { background: linear-gradient(135deg, #4ECDC4, #556270); }
-        .topic-2 .btn { background: linear-gradient(135deg, #4ECDC4, #556270); }
-        
-        .topic-3 .card-header { background: linear-gradient(135deg, #FF9A9E, #FAD0C4); }
-        .topic-3 .btn { background: linear-gradient(135deg, #FF9A9E, #FAD0C4); }
-        
-        .topic-4 .card-header { background: linear-gradient(135deg, #A1C4FD, #C2E9FB); }
-        .topic-4 .btn { background: linear-gradient(135deg, #A1C4FD, #C2E9FB); }
-        
-        .topic-5 .card-header { background: linear-gradient(135deg, #D4FC79, #96E6A1); }
-        .topic-5 .btn { background: linear-gradient(135deg, #D4FC79, #96E6A1); }
-        
-        .topic-6 .card-header { background: linear-gradient(135deg, #F6D365, #FDA085); }
-        .topic-6 .btn { background: linear-gradient(135deg, #F6D365, #FDA085); }
-        
-        .topic-7 .card-header { background: linear-gradient(135deg, #84FAB0, #8FD3F4); }
-        .topic-7 .btn { background: linear-gradient(135deg, #84FAB0, #8FD3F4); }
-        
-        .topic-8 .card-header { background: linear-gradient(135deg, #CBBACC, #D9E4F5); }
-        .topic-8 .btn { background: linear-gradient(135deg, #CBBACC, #D9E4F5); }
-        
-        .topic-9 .card-header { background: linear-gradient(135deg, #E0C3FC, #8EC5FC); }
-        .topic-9 .btn { background: linear-gradient(135deg, #E0C3FC, #8EC5FC); }
-        
-        .topic-10 .card-header { background: linear-gradient(135deg, #F093FB, #F5576C); }
-        .topic-10 .btn { background: linear-gradient(135deg, #F093FB, #F5576C); }
-
-        @media (max-width: 768px) {
-            .topics-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            h1 {
-                font-size: 2rem;
-            }
-            
-            .thanks-image {
-                max-width: 25%;
-            }
-        }
-    </style>
-<link rel="stylesheet" href="assets/resource-icons.css">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cambridge IGCSE Computer Science 0478 · 2026–2028</title>
+<link rel="stylesheet" href="assets/course.css">
 <link rel="stylesheet" href="assets/analytics.css">
-<script src="assets/analytics-config.js" defer></script>
-<script src="assets/analytics.js" defer></script>
-</head>
-<body>
-<div style="padding:14px 24px;background:#edf0ff;text-align:center"><a data-icon="resources" href="resource-library.html">Chapter 1–10 · 课本、考纲、练习及词表</a> &nbsp; | &nbsp; <a data-icon="exam" href="past-papers.html">Paper 2 · 真题与答案</a></div>
-    <header>
-        <h1>IGCS0478 Introduction to Computer Systems</h1>
-        <p class="subtitle">Computer Organization Course Materials</p>
-    </header>
-
-    <div class="container">
-        <div class="topics-grid">
-            <!-- Topic 1: Data Representation -->
-            <div class="topic-card topic-1">
-                <div class="card-header">
-                    <h2 style="font-size: 1.3rem; margin-bottom: 0.3rem;">Topic 1: Data Representation</h2>
-                </div>
-                <div class="topic-image">🔢</div>
-                <div class="card-content">
-                    <p>Understanding how data is represented and stored in computer systems including number systems, text, sound, images, and compression techniques.</p>
-                    <a data-icon="chapter" href="topic-1-data-representation/topic-1-overview.html" class="btn btn-block">Explore Topic 1</a>
-                </div>
-            </div>
-
-            <!-- Topic 2: Data Transmission -->
-            <div class="topic-card topic-2">
-                <div class="card-header">
-                    <h2 style="font-size: 1.3rem; margin-bottom: 0.3rem;">Topic 2: Data Transmission</h2>
-                </div>
-                <div class="topic-image">📡</div>
-                <div class="card-content">
-                    <p>Learn about methods of data transmission, error detection, and encryption techniques used in computer networks.</p>
-                    <a data-icon="chapter" href="topic-2-data-transmission/topic-2-overview.html" class="btn btn-block">Explore Topic 2</a>
-                </div>
-            </div>
-
-            <!-- Topic 3: Hardware -->
-            <div class="topic-card topic-3">
-                <div class="card-header">
-                    <h2 style="font-size: 1.3rem; margin-bottom: 0.3rem;">Topic 3: Hardware</h2>
-                </div>
-                <div class="topic-image">💻</div>
-                <div class="card-content">
-                    <p>Explore computer hardware components including architecture, input/output devices, storage, and network hardware.</p>
-                    <a data-icon="chapter" href="topic-3-hardware/topic-3-overview.html" class="btn btn-block">Explore Topic 3</a>
-                </div>
-            </div>
-
-            <!-- Topic 4: Software -->
-            <div class="topic-card topic-4">
-                <div class="card-header">
-                    <h2 style="font-size: 1.3rem; margin-bottom: 0.3rem;">Topic 4: Software</h2>
-                </div>
-                <div class="topic-image">🖥️</div>
-                <div class="card-content">
-                    <p>Understanding software types, interrupts, and programming languages including compilers and interpreters.</p>
-                    <a data-icon="chapter" href="topic-4-software/topic-4-overview.html" class="btn btn-block">Explore Topic 4</a>
-                </div>
-            </div>
-
-            <div class="topic-card topic-5">
-                <div class="card-header">
-                    <h2 style="font-size: 1.3rem; margin-bottom: 0.3rem;">Topic 5: The Internet & Cyber Security</h2>
-                </div>
-                <div class="topic-image">🌐</div>
-                <div class="card-content">
-                    <p>Understanding the Internet, digital currencies, and cyber security principles for safe online practices.</p>
-                    <a data-icon="chapter" href="topic-5-internet/topic-5-overview.html" class="btn btn-block">Explore Topic 5</a>
-                </div>
-            </div>
-
-            <div class="topic-card topic-6">
-                <div class="card-header">
-                    <h2 style="font-size: 1.3rem; margin-bottom: 0.3rem;">Topic 6: Automated and Emerging Technologies</h2>
-                </div>
-                <div class="topic-image">🤖</div>
-                <div class="card-content">
-                    <p>Exploring automated systems, robotics, artificial intelligence, and emerging technologies shaping the future.</p>
-                    <a data-icon="chapter" href="topic-6/topic-6-overview.html" class="btn btn-block">Explore Topic 6</a>
-                </div>
-            </div>
-
-            <div class="topic-card topic-7">
-                <div class="card-header"><h2 style="font-size: 1.3rem; margin-bottom: 0.3rem;">Topic 7: Algorithm Design and Problem Solving</h2></div>
-                <div class="topic-image">🧩</div>
-                <div class="card-content"><p>Design solutions, trace algorithms, validate input and choose effective test data.</p><a data-icon="chapter" href="topic-7-algorithm-design/topic-7-overview.html" class="btn btn-block">Explore Topic 7</a></div>
-            </div>
-
-            <div class="topic-card topic-8">
-                <div class="card-header"><h2 style="font-size: 1.3rem; margin-bottom: 0.3rem;">Topic 8: Programming</h2></div>
-                <div class="topic-image">💻</div>
-                <div class="card-content"><p>Build programs using selection, iteration, subroutines, arrays and files.</p><a data-icon="chapter" href="topic-8-programming/topic-8-overview.html" class="btn btn-block">Explore Topic 8</a></div>
-            </div>
-
-            <div class="topic-card topic-9">
-                <div class="card-header"><h2 style="font-size: 1.3rem; margin-bottom: 0.3rem;">Topic 9: Databases</h2></div>
-                <div class="topic-image">🗃️</div>
-                <div class="card-content"><p>Design a single-table database and use SQL to select, sort and summarise data.</p><a data-icon="chapter" href="topic-9-databases/topic-9-overview.html" class="btn btn-block">Explore Topic 9</a></div>
-            </div>
-
-            <div class="topic-card topic-10">
-                <div class="card-header"><h2 style="font-size: 1.3rem; margin-bottom: 0.3rem;">Topic 10: Boolean Logic</h2></div>
-                <div class="topic-image">🔀</div>
-                <div class="card-content"><p>Recognise logic gates and connect expressions, circuits and truth tables.</p><a data-icon="chapter" href="topic-10-boolean-logic/topic-10-overview.html" class="btn btn-block">Explore Topic 10</a></div>
-            </div>
-        </div>
-        
-        <!-- Acknowledgements Section -->
-        <div style="margin-top: 3rem; padding: 2rem; background-color: #fff; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
-            <h2 style="text-align: center; color: #333; margin-bottom: 1.5rem; font-size: 1.8rem;">鸣谢 Acknowledgements</h2>
-            <p style="text-align: center; color: #666; margin-bottom: 2rem; font-size: 1.1rem;">感谢以下同学为本课程网站建设和内容整理做出的贡献</p>
+<script defer src="assets/course.js"></script>
+<script defer src="assets/analytics-config.js"></script><script defer src="assets/analytics.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/course-directory.js" defer></script><script src="assets/site.js" defer></script>
+</head><body class="course-home">
+<a class="skip" href="#topics">Skip to topics</a>
+<header><div class="wrap head">
+<a class="brand" href="./index.html"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#163b52"/><path d="m9 12 6 6-6 6" fill="none" stroke="#93edd3" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 24h9" stroke="white" stroke-width="2.7" stroke-linecap="round"/></svg> IGCS0478</a>
+<nav aria-label="Course navigation"><a href="resource-library.html">Resources</a><a href="past-papers.html">Past papers</a><a href="command-words.html">Command words</a><a href="resources/syllabus/0478-2026-2028-v6.pdf">Syllabus ↗</a></nav>
+</div></header>
+<main>
+<div class="wrap">
+<section class="course-intro" aria-labelledby="course-name">
+<div class="course-title">
+<p class="eyebrow"><span>Cambridge IGCSE</span> <i></i> 0478 &nbsp; / &nbsp; 2026–2028</p>
+<h1 id="course-name">Computer Science</h1>
+<nav class="actions" aria-label="Study shortcuts">
+<a href="study.html" class="action main"><svg viewBox="0 0 24 24"><path d="M7 5h12a2 2 0 0 1 2 2v10"/><rect x="3" y="9" width="14" height="11" rx="2"/><path d="m9 12 4 2.5L9 17z"/></svg>Flashcards &amp; quizzes</a>
+<a class="action" href="question-index.html">Find a question <span>↗</span></a>
+<a class="plain" href="study.html?mode=mistakes">My mistakes</a>
+</nav></div>
+<div class="byte" hidden>
+<div class="byte-top"><span>8-bit register</span><a href="labs.html#binary">Binary lab ↗</a></div>
+<div class="bits" role="group" aria-label="Toggle a bit to change the value"></div>
+<div class="readout" aria-live="polite"><span>DEC <b id="dec"></b></span><span>HEX <b id="hex"></b></span><span>ASCII <b id="ascii"></b></span></div>
+</div>
+</section>
+<section id="topics"><div class="routes">
+<h2>Course topics</h2><div class="paths" role="group" aria-label="Choose how to explore the topics" hidden>
+<button class="path" data-mode="learn">Lessons <small lang="zh">上课</small></button>
+<button class="path" data-mode="revise">Revise <small lang="zh">复习</small></button>
+<button class="path" data-mode="practise">Practise <small lang="zh">做题</small></button>
+<button class="path" data-mode="teach">Teach <small lang="zh">备课</small></button></div></div>
+<!-- course:start -->
+<div class="papers"><section class="paper" id="paper-1"><div class="paper-heading">
+<div><p class="label">Paper 1</p><h2>Computer Systems</h2></div><a href="past-papers.html#paper-1">Papers ↗</a></div>
+<div class="topic">
+<a class="open" href="topic-1-data-representation/topic-1-overview.html" data-learn="topic-1-data-representation/topic-1-overview.html" data-revise="topic-1-data-representation/keywords.html" data-practise="topic-1-data-representation/quiz/index.html" data-teach="topic-1-data-representation/topic-1-overview.html#teaching" data-name="Data Representation" data-learn-label="8 lessons · Slides &amp; readings" data-revise-label="31 terms · Search glossary" data-practise-label="Classroom quiz · Review answers" data-teach-label="Editable PPTX · Teacher notes"><span class="num">01</span><span>Data Representation<small>8 lessons · Slides &amp; readings</small></span></a>
+<a class="mini-lab" href="labs.html#binary" title="Open interactive lab" aria-label="Topic 1 lab"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M7 14h10"/></svg></a>
+<a class="terms" title="Open glossary" href="topic-1-data-representation/keywords.html" aria-label="Topic 1 glossary"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M10 5Q6 2 2 4v12q4-2 8 1 4-3 8-1V4q-4-2-8 1v12"/></svg><span>Glossary</span></a>
+<a class="go" href="topic-1-data-representation/topic-1-overview.html" aria-label="Open Topic 1">→</a></div><div class="topic">
+<a class="open" href="topic-2-data-transmission/topic-2-overview.html" data-learn="topic-2-data-transmission/topic-2-overview.html" data-revise="topic-2-data-transmission/keywords.html" data-practise="topic-2-data-transmission/quiz/index.html" data-teach="topic-2-data-transmission/topic-2-overview.html#teaching" data-name="Data Transmission" data-learn-label="4 lessons · Slides &amp; readings" data-revise-label="37 terms · Search glossary" data-practise-label="Classroom quiz · Review answers" data-teach-label="Editable PPTX · Teacher notes"><span class="num">02</span><span>Data Transmission<small>4 lessons · Slides &amp; readings</small></span></a>
+<a class="mini-lab" href="labs.html#transmission" title="Open interactive lab" aria-label="Topic 2 lab"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M7 14h10"/></svg></a>
+<a class="terms" title="Open glossary" href="topic-2-data-transmission/keywords.html" aria-label="Topic 2 glossary"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M10 5Q6 2 2 4v12q4-2 8 1 4-3 8-1V4q-4-2-8 1v12"/></svg><span>Glossary</span></a>
+<a class="go" href="topic-2-data-transmission/topic-2-overview.html" aria-label="Open Topic 2">→</a></div><div class="topic">
+<a class="open" href="topic-3-hardware/topic-3-overview.html" data-learn="topic-3-hardware/topic-3-overview.html" data-revise="topic-3-hardware/keywords.html" data-practise="topic-3-hardware/quiz/index.html" data-teach="topic-3-hardware/topic-3-overview.html#teaching" data-name="Hardware" data-learn-label="4 lessons · Slides &amp; readings" data-revise-label="88 terms · Search glossary" data-practise-label="Classroom quiz · Review answers" data-teach-label="Editable PPTX · Teacher notes"><span class="num">03</span><span>Hardware<small>4 lessons · Slides &amp; readings</small></span></a>
+<a class="mini-lab" href="labs.html#cpu" title="Open interactive lab" aria-label="Topic 3 lab"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M7 14h10"/></svg></a>
+<a class="terms" title="Open glossary" href="topic-3-hardware/keywords.html" aria-label="Topic 3 glossary"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M10 5Q6 2 2 4v12q4-2 8 1 4-3 8-1V4q-4-2-8 1v12"/></svg><span>Glossary</span></a>
+<a class="go" href="topic-3-hardware/topic-3-overview.html" aria-label="Open Topic 3">→</a></div><div class="topic">
+<a class="open" href="topic-4-software/topic-4-overview.html" data-learn="topic-4-software/topic-4-overview.html" data-revise="topic-4-software/keywords.html" data-practise="topic-4-software/quiz/quiz_topic_4_software.html" data-teach="topic-4-software/topic-4-overview.html#teaching" data-name="Software" data-learn-label="2 lessons · Slides &amp; readings" data-revise-label="45 terms · Search glossary" data-practise-label="Classroom quiz · Review answers" data-teach-label="Editable PPTX · Teacher notes"><span class="num">04</span><span>Software<small>2 lessons · Slides &amp; readings</small></span></a>
+<a class="mini-lab" href="labs.html#software" title="Open interactive lab" aria-label="Topic 4 lab"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M7 14h10"/></svg></a>
+<a class="terms" title="Open glossary" href="topic-4-software/keywords.html" aria-label="Topic 4 glossary"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M10 5Q6 2 2 4v12q4-2 8 1 4-3 8-1V4q-4-2-8 1v12"/></svg><span>Glossary</span></a>
+<a class="go" href="topic-4-software/topic-4-overview.html" aria-label="Open Topic 4">→</a></div><div class="topic">
+<a class="open" href="topic-5-internet/topic-5-overview.html" data-learn="topic-5-internet/topic-5-overview.html" data-revise="topic-5-internet/keywords.html" data-practise="topic-5-internet/quiz/index.html" data-teach="topic-5-internet/topic-5-overview.html#teaching" data-name="The Internet and Its Uses" data-learn-label="3 lessons · Slides &amp; readings" data-revise-label="54 terms · Search glossary" data-practise-label="Classroom quiz · Review answers" data-teach-label="Editable PPTX · Teacher notes"><span class="num">05</span><span>The Internet and Its Uses<small>3 lessons · Slides &amp; readings</small></span></a>
+<a class="mini-lab" href="labs.html#internet" title="Open interactive lab" aria-label="Topic 5 lab"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M7 14h10"/></svg></a>
+<a class="terms" title="Open glossary" href="topic-5-internet/keywords.html" aria-label="Topic 5 glossary"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M10 5Q6 2 2 4v12q4-2 8 1 4-3 8-1V4q-4-2-8 1v12"/></svg><span>Glossary</span></a>
+<a class="go" href="topic-5-internet/topic-5-overview.html" aria-label="Open Topic 5">→</a></div><div class="topic">
+<a class="open" href="topic-6/topic-6-overview.html" data-learn="topic-6/topic-6-overview.html" data-revise="topic-6/keywords.html" data-practise="topic-6/quiz/index.html" data-teach="topic-6/topic-6-overview.html#teaching" data-name="Automated and Emerging Technologies" data-learn-label="3 lessons · Slides &amp; readings" data-revise-label="26 terms · Search glossary" data-practise-label="Classroom quiz · Review answers" data-teach-label="Editable PPTX · Teacher notes"><span class="num">06</span><span>Automated and Emerging Technologies<small>3 lessons · Slides &amp; readings</small></span></a>
+<a class="mini-lab" href="labs.html#control" title="Open interactive lab" aria-label="Topic 6 lab"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M7 14h10"/></svg></a>
+<a class="terms" title="Open glossary" href="topic-6/keywords.html" aria-label="Topic 6 glossary"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M10 5Q6 2 2 4v12q4-2 8 1 4-3 8-1V4q-4-2-8 1v12"/></svg><span>Glossary</span></a>
+<a class="go" href="topic-6/topic-6-overview.html" aria-label="Open Topic 6">→</a></div></section>
+<section class="paper second" id="paper-2"><div class="paper-heading">
+<div><p class="label">Paper 2</p><h2>Algorithms, Programming and Logic</h2></div><a href="past-papers.html#paper-2">Papers ↗</a></div>
+<div class="topic">
+<a class="open" href="topic-7-algorithm-design/topic-7-overview.html" data-learn="topic-7-algorithm-design/topic-7-overview.html" data-revise="topic-7-algorithm-design/review.html" data-practise="topic-7-algorithm-design/practice.html#quiz" data-teach="topic-7-algorithm-design/topic-7-overview.html#teaching" data-name="Algorithm Design and Problem Solving" data-learn-label="3 lessons · Slides &amp; readings" data-revise-label="Revision notes · Worked examples" data-practise-label="12 questions · 2 open challenges" data-teach-label="Editable PPTX · Teacher notes"><span class="num">07</span><span>Algorithm Design and Problem Solving<small>3 lessons · Slides &amp; readings</small></span></a>
+<a class="mini-lab" href="labs.html#algorithm" title="Open interactive lab" aria-label="Topic 7 lab"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M7 14h10"/></svg></a>
+<a class="terms" title="Open glossary" href="topic-7-algorithm-design/keywords.html" aria-label="Topic 7 glossary"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M10 5Q6 2 2 4v12q4-2 8 1 4-3 8-1V4q-4-2-8 1v12"/></svg><span>Glossary</span></a>
+<a class="go" href="topic-7-algorithm-design/topic-7-overview.html" aria-label="Open Topic 7">→</a></div><div class="topic">
+<a class="open" href="topic-8-programming/topic-8-overview.html" data-learn="topic-8-programming/topic-8-overview.html" data-revise="topic-8-programming/review.html" data-practise="topic-8-programming/practice.html#quiz" data-teach="topic-8-programming/topic-8-overview.html#teaching" data-name="Programming" data-learn-label="3 lessons · Slides &amp; readings" data-revise-label="Revision notes · Worked examples" data-practise-label="12 questions · 2 open challenges" data-teach-label="Editable PPTX · Teacher notes"><span class="num">08</span><span>Programming<small>3 lessons · Slides &amp; readings</small></span></a>
+<a class="mini-lab" href="labs.html#pseudocode" title="Open interactive lab" aria-label="Topic 8 lab"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M7 14h10"/></svg></a>
+<a class="terms" title="Open glossary" href="topic-8-programming/keywords.html" aria-label="Topic 8 glossary"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M10 5Q6 2 2 4v12q4-2 8 1 4-3 8-1V4q-4-2-8 1v12"/></svg><span>Glossary</span></a>
+<a class="go" href="topic-8-programming/topic-8-overview.html" aria-label="Open Topic 8">→</a></div><div class="topic">
+<a class="open" href="topic-9-databases/topic-9-overview.html" data-learn="topic-9-databases/topic-9-overview.html" data-revise="topic-9-databases/review.html" data-practise="topic-9-databases/practice.html#quiz" data-teach="topic-9-databases/topic-9-overview.html#teaching" data-name="Databases" data-learn-label="3 lessons · Slides &amp; readings" data-revise-label="Revision notes · Worked examples" data-practise-label="12 questions · 2 open challenges" data-teach-label="Editable PPTX · Teacher notes"><span class="num">09</span><span>Databases<small>3 lessons · Slides &amp; readings</small></span></a>
+<a class="mini-lab" href="labs.html#sql" title="Open interactive lab" aria-label="Topic 9 lab"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M7 14h10"/></svg></a>
+<a class="terms" title="Open glossary" href="topic-9-databases/keywords.html" aria-label="Topic 9 glossary"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M10 5Q6 2 2 4v12q4-2 8 1 4-3 8-1V4q-4-2-8 1v12"/></svg><span>Glossary</span></a>
+<a class="go" href="topic-9-databases/topic-9-overview.html" aria-label="Open Topic 9">→</a></div><div class="topic">
+<a class="open" href="topic-10-boolean-logic/topic-10-overview.html" data-learn="topic-10-boolean-logic/topic-10-overview.html" data-revise="topic-10-boolean-logic/review.html" data-practise="topic-10-boolean-logic/practice.html#quiz" data-teach="topic-10-boolean-logic/topic-10-overview.html#teaching" data-name="Boolean Logic" data-learn-label="3 lessons · Slides &amp; readings" data-revise-label="Revision notes · Worked examples" data-practise-label="12 questions · 2 open challenges" data-teach-label="Editable PPTX · Teacher notes"><span class="num">10</span><span>Boolean Logic<small>3 lessons · Slides &amp; readings</small></span></a>
+<a class="mini-lab" href="labs.html#logic" title="Open interactive lab" aria-label="Topic 10 lab"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M7 14h10"/></svg></a>
+<a class="terms" title="Open glossary" href="topic-10-boolean-logic/keywords.html" aria-label="Topic 10 glossary"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M10 5Q6 2 2 4v12q4-2 8 1 4-3 8-1V4q-4-2-8 1v12"/></svg><span>Glossary</span></a>
+<a class="go" href="topic-10-boolean-logic/topic-10-overview.html" aria-label="Open Topic 10">→</a></div><div class="aux"><a href="past-papers.html#scenario">15-mark scenarios ↗<small>Final programming tasks</small></a>
+<a href="paper2-mixed-practice.html">Mixed practice ↗<small>25 min · 20 marks</small></a></div></section></div>
+<!-- course:end -->
+</section>
+<nav class="labstrip" aria-label="Interactive labs">
+<a href="labs.html"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M7 14h10"/></svg> Interactive labs</a>
+<a href="labs.html#cpu">CPU</a><a href="labs.html#algorithm">Algorithms</a><a href="labs.html#pseudocode">Pseudocode</a><a href="labs.html#sql">SQL</a><a href="labs.html#logic">Logic gates</a><a href="labs.html">All labs →</a></nav>
+<nav class="subnav" aria-label="Supporting resources"><a href="resources/syllabus/0478-2026-2028-v6.pdf">Syllabus ↗</a><a href="command-words.html">Command words</a><a href="worksheet-guides.html">Worksheet answers</a><a href="resource-library.html#versions">Editions</a><a href="#thanks">Acknowledgements ↓</a></nav>
+<div class="thanks" id="thanks">
+<h2>鸣谢 Acknowledgements</h2>
+            <p>感谢以下同学为本课程网站建设和内容整理做出的贡献</p>
             
-            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; max-width: 1000px; margin: 0 auto;">
+            <div>
                 <!-- Special thanks to 尹苇杭 with thanks.jpg -->
-                <div style="text-align: center; padding: 1rem; background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-                    <div style="width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem; overflow: hidden;">
-                        <img src="thanks.jpg" alt="尹苇杭" style="width: 100%; height: 100%; object-fit: cover;">
+                <div>
+                    <div>
+                        <img src="thanks.jpg" alt="尹苇杭" decoding="async">
                     </div>
-                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #333;">尹苇杭</h3>
-                    <p style="margin: 0; font-size: 0.9rem; color: #666;">初始贡献者</p>
+                    <h3>尹苇杭</h3>
+                    <p>初始贡献者</p>
                 </div>
                 
                 <!-- Jin Zhenhan -->
-                <div style="text-align: center; padding: 1rem; background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-                    <div style="width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem; overflow: hidden;">
-                        <img src="jzh.png" alt="金真涵" style="width: 100%; height: 100%; object-fit: cover;">
+                <div>
+                    <div>
+                        <img src="jzh.png" alt="金真涵" decoding="async">
                     </div>
-                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #333;">金真涵</h3>
-                    <p style="margin: 0; font-size: 0.9rem; color: #666;">贡献者</p>
+                    <h3>金真涵</h3>
+                    <p>贡献者</p>
                 </div>
                 
                 <!-- Lü Lu -->
-                <div style="text-align: center; padding: 1rem; background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-                    <div style="width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem; overflow: hidden;">
-                        <img src="ll.png" alt="吕露" style="width: 100%; height: 100%; object-fit: cover;">
+                <div>
+                    <div>
+                        <img src="ll.png" alt="吕露" decoding="async">
                     </div>
-                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #333;">吕露</h3>
-                    <p style="margin: 0; font-size: 0.9rem; color: #666;">贡献者</p>
+                    <h3>吕露</h3>
+                    <p>贡献者</p>
                 </div>
                 
                 <!-- Cao Yanzǐ -->
-                <div style="text-align: center; padding: 1rem; background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-                    <div style="width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem; overflow: hidden;">
-                        <img src="cyz.png" alt="曹衍梓" style="width: 100%; height: 100%; object-fit: cover;">
+                <div>
+                    <div>
+                        <img src="cyz.png" alt="曹衍梓" decoding="async">
                     </div>
-                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #333;">曹衍梓</h3>
-                    <p style="margin: 0; font-size: 0.9rem; color: #666;">贡献者</p>
+                    <h3>曹衍梓</h3>
+                    <p>贡献者</p>
                 </div>
                 
                 <!-- He Mu -->
-                <div style="text-align: center; padding: 1rem; background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-                    <div style="width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem; overflow: hidden;">
-                        <img src="hm.png" alt="何牧" style="width: 100%; height: 100%; object-fit: cover;">
+                <div>
+                    <div>
+                        <img src="hm.png" alt="何牧" decoding="async">
                     </div>
-                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #333;">何牧</h3>
-                    <p style="margin: 0; font-size: 0.9rem; color: #666;">贡献者</p>
+                    <h3>何牧</h3>
+                    <p>贡献者</p>
                 </div>
                 
                 <!-- Jiang Yùnán -->
-                <div style="text-align: center; padding: 1rem; background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-                    <div style="width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem; overflow: hidden;">
-                        <img src="jyn.png" alt="蒋郁楠" style="width: 100%; height: 100%; object-fit: cover;">
+                <div>
+                    <div>
+                        <img src="jyn.png" alt="蒋郁楠" decoding="async">
                     </div>
-                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #333;">蒋郁楠</h3>
-                    <p style="margin: 0; font-size: 0.9rem; color: #666;">贡献者</p>
+                    <h3>蒋郁楠</h3>
+                    <p>贡献者</p>
                 </div>
                 
                 <!-- Lǐ Zhènyuán -->
-                <div style="text-align: center; padding: 1rem; background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-                    <div style="width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem; overflow: hidden;">
-                        <img src="lzy.png" alt="李振源" style="width: 100%; height: 100%; object-fit: cover;">
+                <div>
+                    <div>
+                        <img src="lzy.png" alt="李振源" decoding="async">
                     </div>
-                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #333;">李振源</h3>
-                    <p style="margin: 0; font-size: 0.9rem; color: #666;">贡献者</p>
+                    <h3>李振源</h3>
+                    <p>贡献者</p>
                 </div>
                 
                 <!-- Ní Wěiqí -->
-                <div style="text-align: center; padding: 1rem; background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-                    <div style="width: 80px; height: 80px; background-color: #6c757d; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white;">
+                <div>
+                    <div>
                         NW
                     </div>
-                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #333;">倪玮祺</h3>
-                    <p style="margin: 0; font-size: 0.9rem; color: #666;">贡献者</p>
+                    <h3>倪玮祺</h3>
+                    <p>贡献者</p>
                 </div>
                 
                 <!-- Wēng Xiǎohǔ -->
-                <div style="text-align: center; padding: 1rem; background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-                    <div style="width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem; overflow: hidden;">
-                        <img src="wxh.png" alt="翁筱浒" style="width: 100%; height: 100%; object-fit: cover;">
+                <div>
+                    <div>
+                        <img src="wxh.png" alt="翁筱浒" decoding="async">
                     </div>
-                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #333;">翁筱浒</h3>
-                    <p style="margin: 0; font-size: 0.9rem; color: #666;">贡献者</p>
+                    <h3>翁筱浒</h3>
+                    <p>贡献者</p>
                 </div>
                 
                 <!-- Yáng Sēnfán -->
-                <div style="text-align: center; padding: 1rem; background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-                    <div style="width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 1rem; overflow: hidden;">
-                        <img src="ysf.png" alt="杨森钒" style="width: 100%; height: 100%; object-fit: cover;">
+                <div>
+                    <div>
+                        <img src="ysf.png" alt="杨森钒" decoding="async">
                     </div>
-                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #333;">杨森钒</h3>
-                    <p style="margin: 0; font-size: 0.9rem; color: #666;">贡献者</p>
+                    <h3>杨森钒</h3>
+                    <p>贡献者</p>
                 </div>
                 
                 <!-- Dǒng Zhèngyóu -->
-                <div style="text-align: center; padding: 1rem; background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-                    <div style="width: 80px; height: 80px; background-color: #6c757d; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white;">
+                <div>
+                    <div>
                         DZ
                     </div>
-                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #333;">董政由</h3>
-                    <p style="margin: 0; font-size: 0.9rem; color: #666;">贡献者</p>
+                    <h3>董政由</h3>
+                    <p>贡献者</p>
                 </div>
                 
                 <!-- Huáng Wěi'ēn -->
-                <div style="text-align: center; padding: 1rem; background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-                    <div style="width: 80px; height: 80px; background-color: #6c757d; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white;">
+                <div>
+                    <div>
                         HW
                     </div>
-                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #333;">黄伟恩</h3>
-                    <p style="margin: 0; font-size: 0.9rem; color: #666;">贡献者</p>
+                    <h3>黄伟恩</h3>
+                    <p>贡献者</p>
                 </div>
                 
                 <!-- Lín Yǔxuān -->
-                <div style="text-align: center; padding: 1rem; background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-                    <div style="width: 80px; height: 80px; background-color: #6c757d; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white;">
+                <div>
+                    <div>
                         LY
                     </div>
-                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #333;">林禹轩</h3>
-                    <p style="margin: 0; font-size: 0.9rem; color: #666;">贡献者</p>
+                    <h3>林禹轩</h3>
+                    <p>贡献者</p>
                 </div>
                 
                 <!-- Shēn Gěngruì -->
-                <div style="text-align: center; padding: 1rem; background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-                    <div style="width: 80px; height: 80px; background-color: #6c757d; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white;">
+                <div>
+                    <div>
                         SG
                     </div>
-                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #333;">申耿瑞</h3>
-                    <p style="margin: 0; font-size: 0.9rem; color: #666;">贡献者</p>
+                    <h3>申耿瑞</h3>
+                    <p>贡献者</p>
                 </div>
                 
                 <!-- Xià Yànní -->
-                <div style="text-align: center; padding: 1rem; background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-                    <div style="width: 80px; height: 80px; background-color: #6c757d; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white;">
+                <div>
+                    <div>
                         XY
                     </div>
-                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #333;">夏晏妮</h3>
-                    <p style="margin: 0; font-size: 0.9rem; color: #666;">贡献者</p>
+                    <h3>夏晏妮</h3>
+                    <p>贡献者</p>
                 </div>
                 
                 <!-- Xiāo Yōulè -->
-                <div style="text-align: center; padding: 1rem; background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-                    <div style="width: 80px; height: 80px; background-color: #6c757d; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white;">
+                <div>
+                    <div>
                         XY
                     </div>
-                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #333;">肖攸乐</h3>
-                    <p style="margin: 0; font-size: 0.9rem; color: #666;">贡献者</p>
+                    <h3>肖攸乐</h3>
+                    <p>贡献者</p>
                 </div>
                 
                 <!-- Yáng Zǐhéng -->
-                <div style="text-align: center; padding: 1rem; background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-                    <div style="width: 80px; height: 80px; background-color: #6c757d; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white;">
+                <div>
+                    <div>
                         YZ
                     </div>
-                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #333;">杨子恒</h3>
-                    <p style="margin: 0; font-size: 0.9rem; color: #666;">贡献者</p>
+                    <h3>杨子恒</h3>
+                    <p>贡献者</p>
                 </div>
                 
                 <!-- Zhào Zǐháo -->
-                <div style="text-align: center; padding: 1rem; background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-                    <div style="width: 80px; height: 80px; background-color: #6c757d; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white;">
+                <div>
+                    <div>
                         ZZ
                     </div>
-                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #333;">赵子豪</h3>
-                    <p style="margin: 0; font-size: 0.9rem; color: #666;">贡献者</p>
+                    <h3>赵子豪</h3>
+                    <p>贡献者</p>
                 </div>
                 
                 <!-- Zhōu Jiāqí -->
-                <div style="text-align: center; padding: 1rem; background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-                    <div style="width: 80px; height: 80px; background-color: #6c757d; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white;">
+                <div>
+                    <div>
                         ZJ
                     </div>
-                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #333;">周珈岐</h3>
-                    <p style="margin: 0; font-size: 0.9rem; color: #666;">贡献者</p>
+                    <h3>周珈岐</h3>
+                    <p>贡献者</p>
                 </div>
                 
                 <!-- Zhōu Yǔxiáng -->
-                <div style="text-align: center; padding: 1rem; background-color: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
-                    <div style="width: 80px; height: 80px; background-color: #6c757d; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: white;">
+                <div>
+                    <div>
                         ZY
                     </div>
-                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #333;">周宇翔</h3>
-                    <p style="margin: 0; font-size: 0.9rem; color: #666;">贡献者</p>
+                    <h3>周宇翔</h3>
+                    <p>贡献者</p>
                 </div>
             </div>
         </div>
-    </div>
-
-    <footer>
-        <p>&copy; 2025 IGCS0478 Introduction to Computer Systems | Computer Organization Course Materials</p>
-    </footer>
-</body>
-</html>
+</div></main>
+<footer><div class="wrap"><span>IGCS0478 · Cambridge IGCSE Computer Science · 2026–2028</span><a href="privacy.html">Privacy &amp; visitor statistics</a></div></footer>
+</body></html>

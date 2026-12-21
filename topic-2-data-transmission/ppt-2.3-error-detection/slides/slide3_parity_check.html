@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>奇偶校验 (Parity Checks)</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
     
     body, html {
       margin: 0;
@@ -47,7 +46,7 @@
 
     .right-panel {
       flex: 1;
-      padding: 30px 40px;
+      padding: 24px 40px;
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
@@ -56,7 +55,7 @@
     .title-area {
       padding-bottom: 10px;
       border-bottom: 2px solid #e0e0e0;
-      margin-bottom: 15px;
+      margin-bottom: 12px;
     }
 
     .title-area h1 {
@@ -82,9 +81,9 @@
     }
 
     .section {
-      padding: 10px 15px;
+      padding: 9px 15px;
       border-radius: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       animation: fadeIn 0.5s ease-in-out forwards;
       opacity: 0;
     }
@@ -112,17 +111,24 @@
     .section p {
       font-size: 14px;
       color: #333;
-      margin: 0 0 4px 0;
+      margin: 0;
       line-height: 1.5;
     }
 
     .section p .eng {
-      color: #666;
+      color: #545967;
       font-size: 13px;
     }
     
     .section p.example-result {
-        margin-top: 5px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 4px;
+    }
+
+    .example-result strong {
+      min-width: 168px;
     }
 
     code {
@@ -169,7 +175,7 @@
 
         <div class="section">
           <h3>1. 基本概念 (Basic Concept)</h3>
-          <p>使用字节中1位的数量进行校验的方法。<br><span class="eng">A method using the count of '1' bits in a byte for verification.</span></p>
+          <p>发送方增加一个校验位，接收方检查 1 的总数是否符合约定。<br><span class="eng">The sender adds a parity bit. The receiver checks the total number of ones.</span></p>
         </div>
 
         <div class="section">
@@ -183,18 +189,16 @@
         </div>
 
         <div class="section">
-          <h3>4. 实例演示 (Example)</h3>
-          <p><strong>原始数据:</strong> <code>11010101</code></p>
-          <p><strong>偶校验计算:</strong> 原始数据中有5个1(奇数), 需添加1作为校验位。<br><span class="eng"><strong>Even Parity:</strong> Original data has 5 ones (odd), need to add 1 as parity bit.</span></p>
-          <p class="example-result"><strong>结果:</strong> <code>11010101</code> + <span class="highlight-red">1</span> = <code><span class="highlight-red">110101011</span></code></p>
-          <p><strong>奇校验计算:</strong> 原始数据中有5个1(已是奇数), 添加0作为校验位。<br><span class="eng"><strong>Odd Parity:</strong> Original data has 5 ones (already odd), add 0 as parity bit.</span></p>
-          <p class="example-result"><strong>结果:</strong> <code>11010101</code> + <span class="highlight-red">0</span> = <code><span class="highlight-red">110101010</span></code></p>
+          <h3>4. 在右端添加校验位 / Append the parity bit on the right</h3>
+          <p><code>11010101</code> 含 5 个 1。<span class="eng">The data contains five ones.</span></p>
+          <p class="example-result"><strong>偶校验 / Even parity</strong><code>11010101<span class="highlight-red">1</span></code> 6 个 1 / Six ones</p>
+          <p class="example-result"><strong>奇校验 / Odd parity</strong><code>11010101<span class="highlight-red">0</span></code> 5 个 1 / Five ones</p>
         </div>
 
         <div class="section">
-          <h3>5. 限制性 (Limitation)</h3>
-          <p>两个位同时改变时检测不到错误。<br><span class="eng">Cannot detect errors when two bits change simultaneously.</span></p>
-          <p><strong>例子:</strong> 原数据 <code>1100</code> 变成 <code>0011</code>，校验位不变。</p>
+          <h3>5. 两位翻转为何漏检？ / Why do two bit flips go undetected?</h3>
+          <p><code>1100</code> 变为 <code>1010</code>，第 2、3 位翻转。两组数据仍各有两个 1，偶校验位仍为 0。<br>
+          <span class="eng">Counting from the left, bits 2 and 3 flip. Both words have two ones, so both pass with parity bit 0.</span></p>
         </div>
 
       </div>

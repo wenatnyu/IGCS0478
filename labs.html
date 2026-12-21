@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en"><head><script src="assets/classroom-access.js" data-protected></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive labs · IGCS0478</title>
+<link rel="stylesheet" href="assets/course.css">
+<link rel="stylesheet" href="assets/labs.css">
+<link rel="stylesheet" href="assets/labs-hardware.css">
+<link rel="stylesheet" href="assets/labs-systems.css">
+<link rel="stylesheet" href="assets/analytics.css">
+<script defer src="assets/analytics-config.js"></script><script defer src="assets/analytics.js"></script>
+<script defer src="assets/labs.js"></script>
+<script defer src="assets/labs-hardware.js"></script>
+<script defer src="assets/labs-systems.js"></script>
+<script defer src="topic-9-databases/trip-query.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/course-directory.js" defer></script><script src="assets/site.js" defer></script>
+</head>
+<body>
+<a href="#active-lab" class="skip">Skip to experiment</a>
+<header><div class="wrap head"><a href="index.html">← All topics</a><b>Interactive labs</b></div></header>
+<main class="labwrap">
+<div class="lab-heading"><div><p class="eyebrow" id="lab-meta">Interactive labs</p><h1 id="active-lab" tabindex="-1"></h1></div>
+<div class="lab-links"><a id="lab-home">Topic overview</a><a id="lab-quiz">5 questions ↗</a><button id="lab-focus" aria-pressed="false">Present</button></div></div>
+<noscript>Enable JavaScript for the interactive labs.</noscript>
+<nav id="lab-list" aria-label="Choose an interactive lab">
+<!-- labs:start -->
+<a href="#binary" data-hub="topic-1-data-representation/topic-1-overview.html" data-chapter="1">Binary register</a>
+<a href="#media" data-hub="topic-1-data-representation/topic-1-overview.html" data-chapter="1">File size</a>
+<a href="#transmission" data-hub="topic-2-data-transmission/topic-2-overview.html" data-chapter="2">Packet delivery</a>
+<a href="#cpu" data-hub="topic-3-hardware/topic-3-overview.html" data-chapter="3">CPU simulator</a>
+<a href="#software" data-hub="topic-4-software/topic-4-overview.html" data-chapter="4">Interrupts &amp; translators</a>
+<a href="#internet" data-hub="topic-5-internet/topic-5-overview.html" data-chapter="5">Draw &amp; guess</a>
+<a href="#control" data-hub="topic-6/topic-6-overview.html" data-chapter="6">Automated control</a>
+<a href="#algorithm" data-hub="topic-7-algorithm-design/topic-7-overview.html" data-chapter="7">Algorithm visualiser</a>
+<a href="#pseudocode" data-hub="topic-8-programming/topic-8-overview.html" data-chapter="8">Pseudocode trace</a>
+<a href="#sql" data-hub="topic-9-databases/topic-9-overview.html" data-chapter="9">SQL playground</a>
+<a href="#logic" data-hub="topic-10-boolean-logic/topic-10-overview.html" data-chapter="10">Logic gates</a>
+<!-- labs:end -->
+</nav>
+<select id="lab-menu" aria-label="Choose an interactive lab"></select>
+<section id="binary" class="lab" hidden></section>
+<section id="media" class="lab" hidden></section>
+<section id="transmission" class="lab" hidden></section>
+<section id="cpu" class="lab" hidden></section>
+<section id="software" class="lab" hidden></section>
+<section id="internet" class="lab" hidden>
+<div class="workbench">
+<div class="box tools">
+<div class="between"><h2>Draw &amp; guess</h2><b id="timer">01:00</b></div>
+<p>One player draws a term. Team members guess it in English. Draw without letters or numbers.</p>
+<label>Deck<select id="category"><option>All terms</option><option>Internet</option><option>Currency</option><option>Security</option></select></label>
+<div class="between"><b id="draw-turn"></b><span id="deck-left"></span></div>
+<p class="small">Let only the artist see the term. Hide it before projecting.</p>
+<details id="draw-card"><summary>Artist’s card</summary><h3 id="draw-word"></h3><p id="draw-idea"></p></details>
+<details id="draw-hint"><summary>Hint</summary><p></p></details>
+<div class="buttons"><button class="primary" id="timer-toggle">Start timer</button><button id="draw-skip">Pass</button><button id="draw-point">Correct +1</button></div>
+<div class="between"><output id="draw-score"></output><button id="draw-reset">Reset game</button></div>
+</div>
+<div class="box whiteboard"><div class="between"><h2>Sketch board</h2><div class="buttons"><button id="undo">Undo</button><button id="erase">Clear</button></div></div>
+<canvas width="1200" height="780" id="board" aria-label="Drawing surface for a mouse, pen or touch">Use paper or a whiteboard.</canvas></div>
+</div>
+<script type="application/json" id="word-bank">[
+  {
+    "answer": "Internet",
+    "topic": "Internet",
+    "difficulty": "easy",
+    "ideas": [
+      "Draw devices around a globe.",
+      "Show lines linking phones, laptops, and servers."
+    ],
+    "hint": "It connects devices all over the world."
+  },
+  {
+    "answer": "World Wide Web (WWW)",
+    "topic": "Internet",
+    "difficulty": "easy",
+    "ideas": [
+      "Draw a globe full of page windows.",
+      "Show a user opening online content on top of the internet."
+    ],
+    "hint": "It is a service that runs on the internet."
+  },
+  {
+    "answer": "Web Browser",
+    "topic": "Internet",
+    "difficulty": "easy",
+    "ideas": [
+      "Draw a screen with tabs and a search bar.",
+      "Add back and forward arrows."
+    ],
+    "hint": "You use this software to view online content."
+  },
+  {
+    "answer": "URL",
+    "topic": "Internet",
+    "difficulty": "easy",
+    "ideas": [
+      "Draw a long line in the top bar of a browser.",
+      "Add a path leading to one specific page."
+    ],
+    "hint": "It tells the browser where to go online."
+  },
+  {
+    "answer": "Domain Name",
+    "topic": "Internet",
+    "difficulty": "medium",
+    "ideas": [
+      "Draw a simple word label turning into a long number.",
+      "Show something easy for humans to remember."
+    ],
+    "hint": "Humans use this instead of a numeric location."
+  },
+  {
+    "answer": "Cookie",
+    "topic": "Internet",
+    "difficulty": "easy",
+    "ideas": [
+      "Draw a biscuit next to a computer.",
+      "Show a shopping cart or remembered profile."
+    ],
+    "hint": "It helps a site remember a user."
+  },
+  {
+    "answer": "Bookmark",
+    "topic": "Internet",
+    "difficulty": "easy",
+    "ideas": [
+      "Draw a ribbon marker attached to a screen.",
+      "Show returning to the same place quickly."
+    ],
+    "hint": "It helps you return quickly to something online."
+  },
+  {
+    "answer": "Tabs",
+    "topic": "Internet",
+    "difficulty": "easy",
+    "ideas": [
+      "Draw one screen with several top sections open.",
+      "Show switching between them."
+    ],
+    "hint": "These let you keep multiple things open at the same time."
+  },
+  {
+    "answer": "HTTP",
+    "topic": "Internet",
+    "difficulty": "medium",
+    "ideas": [
+      "Draw a browser sending plain information to a server.",
+      "Do not add a lock symbol."
+    ],
+    "hint": "This is the basic set of rules for loading online content."
+  },
+  {
+    "answer": "HTTPS",
+    "topic": "Internet",
+    "difficulty": "medium",
+    "ideas": [
+      "Draw a browser, a server, and a padlock between them.",
+      "Show the safe version of a web connection."
+    ],
+    "hint": "This is the safer version of a common web standard."
+  },
+  {
+    "answer": "DNS",
+    "topic": "Internet",
+    "difficulty": "hard",
+    "ideas": [
+      "Draw a website name becoming a string of numbers.",
+      "Show translation from name to location."
+    ],
+    "hint": "It translates a human-friendly name into a machine-friendly location."
+  },
+  {
+    "answer": "IP Address",
+    "topic": "Internet",
+    "difficulty": "medium",
+    "ideas": [
+      "Draw houses on a street, each with a unique label.",
+      "Then change the houses into computers."
+    ],
+    "hint": "It identifies where a device is located online."
+  },
+  {
+    "answer": "Digital Currency",
+    "topic": "Currency",
+    "difficulty": "easy",
+    "ideas": [
+      "Draw a phone wallet with no physical cash.",
+      "Show a payment happening on a screen."
+    ],
+    "hint": "It has value but no physical form."
+  },
+  {
+    "answer": "Blockchain",
+    "topic": "Currency",
+    "difficulty": "medium",
+    "ideas": [
+      "Draw linked boxes copied onto several computers.",
+      "Show records being added in sequence."
+    ],
+    "hint": "It stores transaction records across many systems."
+  },
+  {
+    "answer": "Transaction",
+    "topic": "Currency",
+    "difficulty": "easy",
+    "ideas": [
+      "Draw one person sending value to another.",
+      "Add a record line after the exchange."
+    ],
+    "hint": "This is one recorded exchange between parties."
+  },
+  {
+    "answer": "Digital Signature",
+    "topic": "Currency",
+    "difficulty": "hard",
+    "ideas": [
+      "Draw a signed document with a lock symbol.",
+      "Show approval of a digital exchange."
+    ],
+    "hint": "It proves that a sender is genuine."
+  },
+  {
+    "answer": "Brute-force Attack",
+    "topic": "Security",
+    "difficulty": "medium",
+    "ideas": [
+      "Draw hundreds of keys tried on one lock.",
+      "Show trial after trial until one works."
+    ],
+    "hint": "It uses trial and error again and again until one choice works."
+  },
+  {
+    "answer": "Data Interception",
+    "topic": "Security",
+    "difficulty": "medium",
+    "ideas": [
+      "Draw a message moving from A to B with a third person grabbing it.",
+      "Show someone in the middle listening."
+    ],
+    "hint": "Someone secretly captures data while it is travelling."
+  },
+  {
+    "answer": "Distributed Denial of Service (DDoS) Attack",
+    "topic": "Security",
+    "difficulty": "hard",
+    "ideas": [
+      "Draw crowds rushing into one small shop until real customers cannot enter.",
+      "Show many devices overwhelming one target."
+    ],
+    "hint": "Too many fake requests make a service unavailable."
+  },
+  {
+    "answer": "Malware",
+    "topic": "Security",
+    "difficulty": "easy",
+    "ideas": [
+      "Draw a computer with a danger sign inside.",
+      "Show bad code attacking a machine."
+    ],
+    "hint": "This is the general name for malicious programs."
+  },
+  {
+    "answer": "Virus",
+    "topic": "Security",
+    "difficulty": "easy",
+    "ideas": [
+      "Draw one infected file touching many others.",
+      "Show infection spreading after opening one item."
+    ],
+    "hint": "It attaches itself to something legitimate and then spreads."
+  },
+  {
+    "answer": "Worm",
+    "topic": "Security",
+    "difficulty": "medium",
+    "ideas": [
+      "Draw a bug crawling by itself through connected computers.",
+      "Show it moving without anyone clicking."
+    ],
+    "hint": "It moves and copies itself without user action."
+  },
+  {
+    "answer": "Trojan Horse",
+    "topic": "Security",
+    "difficulty": "medium",
+    "ideas": [
+      "Draw a gift box or wooden horse hiding danger.",
+      "Show something that looks safe from the outside."
+    ],
+    "hint": "It looks safe but hides something harmful."
+  },
+  {
+    "answer": "Spyware",
+    "topic": "Security",
+    "difficulty": "medium",
+    "ideas": [
+      "Draw an eye inside a computer taking notes.",
+      "Show secret monitoring."
+    ],
+    "hint": "It secretly collects information about a person."
+  },
+  {
+    "answer": "Adware",
+    "topic": "Security",
+    "difficulty": "easy",
+    "ideas": [
+      "Draw a screen buried under unwanted boxes.",
+      "Show annoying promotional clutter."
+    ],
+    "hint": "It bombards the user with unwanted promotional content."
+  },
+  {
+    "answer": "Ransomware",
+    "topic": "Security",
+    "difficulty": "medium",
+    "ideas": [
+      "Draw a locked computer with a money demand.",
+      "Show someone unable to enter their own system."
+    ],
+    "hint": "It blocks access until something valuable is given."
+  },
+  {
+    "answer": "Phishing",
+    "topic": "Security",
+    "difficulty": "easy",
+    "ideas": [
+      "Draw a fishing rod pulling a password from a mailbox.",
+      "Show a trap message."
+    ],
+    "hint": "It tricks victims into handing over private details."
+  },
+  {
+    "answer": "Pharming",
+    "topic": "Security",
+    "difficulty": "hard",
+    "ideas": [
+      "Draw someone trying to enter one shop but signs send them to a copy.",
+      "Show the victim ending up at the wrong destination."
+    ],
+    "hint": "The user is taken to the wrong online destination without realising it."
+  },
+  {
+    "answer": "Social Engineering",
+    "topic": "Security",
+    "difficulty": "hard",
+    "ideas": [
+      "Draw a smiling person receiving a key from another person.",
+      "Focus on persuasion rather than code."
+    ],
+    "hint": "This attack targets human behaviour more than machines."
+  },
+  {
+    "answer": "Authentication",
+    "topic": "Security",
+    "difficulty": "medium",
+    "ideas": [
+      "Draw a door with face scan, fingerprint, and passcode options.",
+      "Show a check before entry."
+    ],
+    "hint": "This checks whether a user really is who they claim to be."
+  },
+  {
+    "answer": "Firewall",
+    "topic": "Security",
+    "difficulty": "easy",
+    "ideas": [
+      "Draw a literal wall between a computer and the internet.",
+      "Show some things allowed through and some stopped."
+    ],
+    "hint": "It filters what enters and leaves a system."
+  },
+  {
+    "answer": "Proxy Server",
+    "topic": "Security",
+    "difficulty": "hard",
+    "ideas": [
+      "Draw user -> middle box -> internet.",
+      "Show the middle box covering the user's identity."
+    ],
+    "hint": "This stands in the middle between the user and the destination."
+  },
+  {
+    "answer": "Privacy Settings",
+    "topic": "Security",
+    "difficulty": "easy",
+    "ideas": [
+      "Draw a social media profile with public and private switches.",
+      "Show choosing who can see what."
+    ],
+    "hint": "These decide who can see personal information."
+  },
+  {
+    "answer": "Secure Sockets Layer (SSL)",
+    "topic": "Security",
+    "difficulty": "hard",
+    "ideas": [
+      "Draw a padlock on an old computer.",
+      "Add a newer lock next to it."
+    ],
+    "hint": "An early protocol for protecting web connections, since replaced by TLS."
+  }
+]</script>
+</section>
+<section id="control" class="lab" hidden></section>
+<section id="algorithm" class="lab" hidden>
+<div class="box">
+<div class="between"><div class="buttons"><button data-algo="sort" aria-pressed="true">Bubble sort</button><button data-algo="search" aria-pressed="false">Linear search</button></div><a id="algo-lesson" href="topic-7-algorithm-design/lesson.html#bubble-lab">Lesson demo ↗</a></div>
+<form class="edit-row" id="algo-form">
+<label>List · 2–10 whole numbers from 0 to 99<input value="4, 7, 2, 1" maxlength="50" id="algo-list"></label>
+<label id="pass-range">Pass range<select id="sort-range"><option value="shrink">Shrink each pass</option><option value="full">Full list · lesson</option></select></label>
+<label id="seek" hidden>Target<input value="2" type="number" min="0" max="99" step="1" id="target" required></label><button>Load values</button>
+</form>
+<div class="graph" id="bars"></div>
+<div class="active-step" id="stage-note" role="status"></div>
+<div class="step-controls"><button data-step="start">Reset</button><button data-step="prev">← Back</button><button class="primary" data-step="next">Step →</button>
+<span id="stage-count"></span><input type="range" min="0" value="0" aria-label="Algorithm step" aria-describedby="stage-count"><button data-step="end">Finish</button></div>
+</div>
+</section>
+<section id="pseudocode" class="lab" hidden>
+<div class="workbench">
+<div class="box">
+<div class="between"><h2>Follow the loop</h2><a href="topic-8-programming/practice.html#files">File exercises ↗</a></div>
+<label>Task<select id="routine"><option>Running total</option><option>Count passing scores</option><option>Find the highest score</option></select></label>
+<form class="edit-row" id="trace-form"><label>Scores · 2–8 integers from 0 to 100<input id="trace-values" maxlength="50" value="48, 72, 50, 31, 86"></label><button>Load</button></form>
+<div class="buttons"><button data-lang="pseudo" aria-pressed="true">Pseudocode</button><button data-lang="python" aria-pressed="false">Python</button></div>
+<pre id="program"></pre>
+<form id="predict" class="edit-row"><label>Predict the final output<input type="number" step="1" required></label><button>Check</button></form><output id="prediction-note"></output>
+</div>
+<div class="box"><div class="between"><h2>Trace table</h2><span id="iteration"></span></div>
+<div class="table-box" id="trace"></div><p id="trace-note" class="active-step" role="status"></p>
+<div class="step-controls"><button data-step="start">Reset</button><button data-step="prev">← Back</button><button class="primary" data-step="next">Step →</button><button data-step="end">Finish</button></div>
+</div></div>
+</section>
+<section id="sql" class="lab" hidden>
+<div class="workbench">
+<div class="box"><div class="between"><h2>TRIP</h2><a href="topic-9-databases/practice.html#prediction">Prediction tasks ↗</a></div>
+<div id="trip-data"><div class="table-wrap "><table><caption>TRIP · 1 means the route is open.</caption><thead><tr><th scope="col">TripID</th><th scope="col">Stop</th><th scope="col">Fare</th><th scope="col">Open</th></tr></thead><tbody><tr><td>R01</td><td>Hill</td><td>12</td><td>1</td></tr>
+<tr><td>R02</td><td>Lake</td><td>6</td><td>1</td></tr>
+<tr><td>R03</td><td>Bay</td><td>16</td><td>0</td></tr>
+<tr><td>R04</td><td>Park</td><td>8</td><td>1</td></tr>
+<tr><td>R05</td><td>Pier</td><td>15</td><td>1</td></tr>
+<tr><td>R06</td><td>Mill</td><td>5</td><td>0</td></tr></tbody></table></div></div>
+<p class="small">Run one read-only SELECT on TRIP. Use a space before AND or OR, as in <code>Open = 1 AND Fare &gt; 5</code>.</p>
+</div>
+<div id="query-lab" class="box"><h2>Query editor</h2>
+<div class="buttons"><button data-load="0">Filter</button><button data-load="1">Count</button><button data-load="2">Sum</button><button data-load="3">Sort</button></div>
+<form id="run-sql">
+<textarea id="sql-text" spellcheck="false" aria-label="SQL query" maxlength="1000" rows="5" required>SELECT Stop, Fare FROM TRIP
+WHERE Open = 1 AND Fare &lt;= 12
+ORDER BY Fare ASCENDING;</textarea>
+<div class="between"><button class="primary">Run query</button><span class="small">⌘ / Ctrl + Enter</span></div>
+<p id="sql-info" role="status"></p><div id="sql-result" class="table-box"></div>
+</form>
+</div></div>
+</section>
+<section id="logic" class="lab" hidden>
+<div class="workbench"><div class="box">
+<div class="between"><h2>Combine two gates</h2><a href="topic-10-boolean-logic/practice.html#logic-inputs">More exercises ↗</a></div>
+<div class="gates"><label>Gate 1<select id="gate1"></select></label><label>Gate 2<select id="gate2"></select></label></div>
+<div id="circuit"></div>
+<div class="buttons" id="switches"><button>A</button><button>B</button><button>C</button></div>
+<p class="active-step" id="expression" role="status"></p><p>Change an input or select a row to trace the signal. A NOT gate uses only the upper input.</p>
+</div>
+<div class="box"><h2>Truth table</h2><div class="table-box" id="gate-table"></div>
+<details><summary>Challenge · two switches and a master switch</summary><p>X should be 1 only if A and B differ and C is 1. Which two gates give that result?</p>
+<button id="check-gates">Check circuit</button> <output id="gate-feedback"></output></details>
+</div></div></section>
+<div class="lab-bottom"><button id="prev-lab">← Previous lab</button><a href="index.html">All topics</a><button id="next-lab">Next lab →</button></div>
+</main>
+</body></html>

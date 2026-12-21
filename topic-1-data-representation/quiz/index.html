@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head><script src="../../assets/classroom-access.js" data-protected></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topic 1 · Data representation | IGCS0478 classroom quiz</title>
+  <link rel="stylesheet" href="../../assets/unit-quiz.css">
+  <link rel="stylesheet" href="../../assets/analytics.css">
+  <script src="../../assets/study-progress.js" defer></script>
+  <script src="../../assets/unit-quiz.js" defer></script>
+  <script src="../../assets/analytics-config.js" defer></script>
+  <script src="../../assets/analytics.js" defer></script>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/course-directory.js" defer></script><script src="../../assets/site.js" defer></script>
+</head>
+<body data-topic="1">
+  <a class="skip" href="#questions">Skip to questions</a>
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <a id="hub" href="../topic-1-overview.html">← Back to Topic 1</a>
+        <a href="../../study.html?topic=1">Flashcards</a>
+        <a href="../../study.html?topic=1&amp;mode=mistakes">My mistakes</a>
+        <button id="print" type="button">Print blank quiz</button>
+      </div>
+      <p class="eyebrow">IGCS0478 &nbsp; / &nbsp; Paper 1 &nbsp; / &nbsp; Topic 1</p>
+      <h1>Data representation</h1>
+      <p class="meta">Classroom practice &nbsp; · &nbsp; 10 questions &nbsp; · &nbsp; 10 marks &nbsp; · &nbsp; 15 min</p>
+      <p class="print-only">Name ______________________________________ &nbsp; Date ___________________</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <aside aria-label="Progress">
+      <div class="score-bar">
+        <strong id="status" role="status"></strong>
+        <span id="progress-text"></span>
+      </div>
+      <progress max="10" value="0" aria-label="Questions marked"></progress>
+      <div id="breakdown"></div>
+      <nav aria-label="Jump to a question" id="jump"></nav>
+      <button class="finish" type="button">Check answers &amp; review</button>
+      <div class="review-tools">
+        <a class="retry" href="?retry=1" hidden>Retry mistakes</a>
+        <a class="full-quiz" href="index.html" hidden>Full quiz</a>
+        <p id="storage-note"></p>
+      </div>
+    </aside>
+    <div class="paper">
+      <div class="intro">
+        <p class="paper-context">Give each answer in the unit shown. Ignore file headers and metadata.<span class="screen-only"> Check a question to see the working and a common mistake.</span></p>
+        <p lang="zh-Hans">按题目所示单位填写数值，忽略文件头和元数据。提交后可查看计算步骤和易错点。</p>
+      </div>
+      <noscript>Enable JavaScript to load the quiz and check your answers.</noscript>
+      <div id="questions"></div>
+      <div class="end">
+        <button class="finish" type="button">Check answers &amp; review</button>
+        <a href="#jump">Back to progress ↑</a>
+      </div>
+      <section id="results" hidden tabindex="-1" aria-labelledby="results-title">
+        <h2 id="results-title">Your results</h2>
+        <div id="report"></div>
+        <div class="report-actions">
+          <a class="retry" href="?retry=1" hidden>Retry mistakes</a>
+          <a class="full-quiz" href="index.html" hidden>Full quiz</a>
+          <a href="../../study.html?topic=1&amp;mode=mistakes">My mistakes</a>
+        </div>
+        <div class="end">
+          <button type="button" id="restart">Start again</button>
+          <a href="../topic-1-overview.html">Back to Topic 1 →</a>
+        </div>
+      </section>
+      <p class="reminder">Your answers stay on this page. Reloading clears them. Manage progress in <a href="../../study.html?topic=1&amp;mode=mistakes">My mistakes</a>.</p>
+    </div>
+  </main>
+  <footer></footer>
+  <script id="quiz-data" type="application/json">
+[
+  {
+    "section": "Number conversions",
+    "lesson": "1.2",
+    "prompt": "Write denary 173 as an unsigned 8-bit binary number.",
+    "marks": 1,
+    "unit": "8 bits",
+    "answer": "10101101",
+    "why": "173 = 128 + 32 + 8 + 4 + 1. Put a 1 at each of those weights and a 0 at 64, 16 and 2.",
+    "tip": "Use all eight places, from 128 down to 1."
+  },
+  {
+    "section": "Number conversions",
+    "lesson": "1.2",
+    "prompt": "Convert the unsigned binary number 0110 1011 to denary.",
+    "marks": 1,
+    "unit": "denary",
+    "answer": "107",
+    "why": "0110 1011 gives 64 + 32 + 8 + 2 + 1 = 107.",
+    "tip": "Each step to the left doubles the place value. The rightmost place is 1."
+  },
+  {
+    "section": "Number conversions",
+    "lesson": "1.4",
+    "prompt": "A display sends the byte 1110 0101. Write its two hexadecimal digits.",
+    "marks": 1,
+    "unit": "hex",
+    "answer": "E5",
+    "why": "Group the bits in fours. 1110 is denary 14 or E. 0101 is 5. Together they give E5.",
+    "tip": "Keep the leading zero in the second group when splitting the byte."
+  },
+  {
+    "section": "Unsigned arithmetic",
+    "lesson": "1.3",
+    "prompt": "An unsigned 8-bit register holds 240. The processor adds 32. Which value remains in the register, in denary?",
+    "marks": 1,
+    "unit": "denary",
+    "answer": "16",
+    "why": "240 + 32 = 272 = 1 0001 0000 in binary. The carry out represents 256. The low eight bits hold 272 − 256 = 16.",
+    "tip": "272 needs nine bits. An 8-bit register cannot retain the leading 1."
+  },
+  {
+    "section": "Unsigned arithmetic",
+    "lesson": "1.3",
+    "prompt": "Which addition produces unsigned overflow in an 8-bit register?",
+    "marks": 1,
+    "options": [
+      "127 + 1",
+      "128 + 127",
+      "200 + 56",
+      "240 + 15"
+    ],
+    "answer": 2,
+    "why": "200 + 56 = 256. The largest unsigned 8-bit value is 255, so a ninth bit is needed.",
+    "tip": "128 fits in an unsigned byte. The signed range is different."
+  },
+  {
+    "section": "Image and sound sizes",
+    "lesson": "1.5",
+    "prompt": "An uncompressed bitmap has 640 × 480 pixels and a colour depth of 16 bits per pixel. Calculate its size.",
+    "marks": 1,
+    "unit": "KiB",
+    "answer": "600",
+    "why": "640 × 480 × 16 = 4,915,200 bits. Divide by 8 to get 614,400 bytes. Divide by 1,024 to get 600 KiB.",
+    "tip": "Colour depth is already in bits per pixel. Do not multiply by the number of possible colours."
+  },
+  {
+    "section": "Image and sound sizes",
+    "lesson": "1.5",
+    "prompt": "A 4-second mono recording uses 8,192 samples per second and 16 bits per sample. Calculate its uncompressed size.",
+    "marks": 1,
+    "unit": "KiB",
+    "answer": "64",
+    "why": "8,192 × 4 = 32,768 samples. Multiply by 16 to get 524,288 bits. Divide by 8, then by 1,024, to get 64 KiB.",
+    "tip": "Mono uses one channel. The sample rate gives samples per second, not bits per second."
+  },
+  {
+    "section": "Image and sound sizes",
+    "lesson": "1.6",
+    "prompt": "An audio archive contains 32 recordings of 64 KiB each. Find its total size.",
+    "marks": 1,
+    "unit": "MiB",
+    "answer": "2",
+    "why": "32 × 64 KiB = 2,048 KiB. There are 1,024 KiB in 1 MiB, so 2,048 ÷ 1,024 = 2 MiB.",
+    "tip": "Both units are byte-based. No division by 8 is needed."
+  },
+  {
+    "section": "Compression",
+    "lesson": "1.8",
+    "prompt": "A row of pixels is WWWBBWWWW. Which run-length encoding preserves the row exactly? Use count followed by colour.",
+    "marks": 1,
+    "options": [
+      "3W 2B 4W",
+      "7W 2B",
+      "3W 4B 2W",
+      "4W 2B 3W"
+    ],
+    "answer": 0,
+    "why": "Read runs from left to right. Three white pixels come first, then two black, then four white.",
+    "tip": "The white runs are separated. Combining them would change the image."
+  },
+  {
+    "section": "Compression",
+    "lesson": "1.8",
+    "prompt": "A recording is reduced from 16 to 8 bits per sample, discarding the lower eight bits. What happens?",
+    "marks": 1,
+    "options": [
+      "The duration is halved.",
+      "The change is lossless because the sample rate is unchanged.",
+      "The number of samples doubles.",
+      "The change is lossy because the original amplitudes cannot all be recovered."
+    ],
+    "answer": 3,
+    "why": "Each sample now has fewer possible amplitude values. Different 16-bit values can become the same 8-bit value, so the discarded detail is lost.",
+    "tip": "Sample resolution and sample rate describe different properties."
+  }
+]
+  </script>
+</body>
+</html>

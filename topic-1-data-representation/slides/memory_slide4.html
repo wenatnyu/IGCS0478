@@ -3,10 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IECB System / IECB System (Binary-based)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <title>IEC binary prefixes · Binary storage units</title>
   <style>
     :root {
       --slide-width: 1280px;
@@ -77,22 +74,23 @@
     .column {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      justify-content: space-between;
+      gap: 16px;
       min-height: 0;
     }
 
     .column-left {
-      flex: 1 1 45%;
+      flex: 1 1 43%;
     }
 
     .column-right {
-      flex: 1 1 55%;
+      flex: 1 1 57%;
     }
 
     .card {
       background-color: var(--card-bg);
       border-radius: 10px;
-      padding: 16px 20px;
+      padding: 14px 18px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
       border: 1px solid var(--border-color);
       display: flex;
@@ -112,7 +110,7 @@
       list-style: none;
       padding: 0;
       margin: 0;
-      font-size: 14.5px;
+      font-size: 16px;
       color: var(--text-color);
     }
     
@@ -120,7 +118,7 @@
       display: flex;
       align-items: flex-start;
       margin-bottom: 8px;
-      line-height: 1.6;
+      line-height: 1.46;
     }
 
     .card ul li:last-child {
@@ -146,10 +144,11 @@
     }
 
     #unit-definitions { flex-grow: 1; }
-    #unit-definitions ul { font-size: 14px; }
+    #unit-definitions ul { font-size: 16px; }
     #unit-definitions .def-item {
         display: grid;
-        grid-template-columns: 1.3fr 0.8fr 1.5fr;
+        width: 100%;
+        grid-template-columns: 1fr .4fr 1.95fr;
         align-items: baseline;
         gap: 8px;
         padding: 5px 0;
@@ -159,31 +158,18 @@
     #unit-definitions .def-item span:nth-child(3) {
         text-align: right;
         font-family: 'Courier New', Courier, monospace;
-        color: var(--text-light);
-        font-size: 1.05em;
+        color: var(--text-color);
+        font-size: 1em;
     }
 
-    #calc-examples ul { font-size: 14px; }
+    #calc-examples ul { font-size: 16px; }
 
-    .image-container {
-      background-color: var(--card-bg);
-      border-radius: 10px;
-      padding: 8px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-      border: 1px solid var(--border-color);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-    }
-
-    .image-container img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      border-radius: 5px;
-    }
+    .column-left .card { flex: 1 0 auto; }
+    #unit-definitions .def-item span:nth-child(3) { font-variant-numeric: tabular-nums; }
+    .card li > span { display: block; }
+    .card sup { font-size: .77em; }
+    #calc-examples { background: #f0f6ff; }
+    @media (prefers-reduced-motion: reduce) { .main-content, .header h1 { animation: none; } }
 
     @keyframes fadeInDown {
       from { opacity: 0; transform: translateY(-20px); }
@@ -198,54 +184,51 @@
 <link rel="stylesheet" href="../../assets/analytics.css">
 <script src="../../assets/analytics-config.js" defer></script>
 <script src="../../assets/analytics.js" defer></script>
+  <script defer src="../../assets/fit-slide.js"></script>
 </head>
 <body>
   <div class="slide">
     <header class="header">
-      <h1>IECB系统 / IECB System (Binary-based)</h1>
+      <h1>二进制存储单位 / IEC Binary Prefixes</h1>
     </header>
     
     <div class="main-content">
       <div class="column column-left">
         <div class="card" id="system-char">
-          <h3>系统特点 / System Characteristics</h3>
+          <h3>二进制前缀 / Binary prefixes</h3>
           <ul>
-            <li>也称为二进制系统 / Also called Binary System</li>
-            <li>使用 <code>2&sup_n;</code> 作为基础 / Uses <code>2&sup_n;</code> as base</li>
-            <li>每个单位 = <code>1024</code> × 前一个单位 / Each unit = <code>1024</code> × previous unit</li>
-            <li>计算机中最常用的系统 / Most commonly used system in computers</li>
+            <li><span>以 2 的幂计量 / Powers of two, <strong>2<sup>n</sup></strong></span></li>
+            <li><span>1 byte = 8 bits &nbsp; · &nbsp; 1 KiB = 2<sup>10</sup> bytes</span></li>
+            <li>每级相差 1,024 倍 / Each step is a factor of 1,024.</li>
           </ul>
         </div>
-        
         <div class="card" id="key-features">
-          <h3>关键特点 / Key Features</h3>
+          <h3>辨别单位 / Read the symbol</h3>
           <ul>
-            <li>使用“i”后缀 (kibi, mebi, gibi) / Uses 'i' suffix (kibi, mebi, gibi)</li>
-            <li>精确反映计算机的二进制本质 / Accurately reflects computer's binary nature</li>
-            <li>防止与十进制系统混淆 / Prevents confusion with decimal system</li>
-            <li>由国际电工委员会(IEC)标准化 / Standardized by IEC</li>
+            <li>小写 b 表示位 / Lowercase b means bit.</li>
+            <li>大写 B 表示字节 / Uppercase B means byte.</li>
+            <li>1 KiB = 1,024 B &nbsp; · &nbsp; 1 kB = 1,000 B</li>
           </ul>
         </div>
-
         <div class="card" id="why-important">
-          <h3>为什么重要 / Why Important</h3>
+          <h3>考试换算 / Exam conversions</h3>
           <ul>
-            <li>计算机系统内部使用的实际系统 / Actual system used internally by computer systems</li>
-            <li>内存、处理器缓存等使用此系统 / Memory, processor cache, etc. use this system</li>
-            <li>精确的技术计算必须 / Required for precise technical calculations</li>
+            <li>按题目要求写单位 / Give the requested unit.</li>
+            <li>B 到 KiB / Divide the byte count by 1,024.</li>
+            <li>KiB 到 B / Multiply the KiB value by 1,024.</li>
           </ul>
         </div>
       </div>
-      
       <div class="column column-right">
         <div class="card" id="unit-definitions">
-          <h3>IECB单位定义 / IECB Unit Definitions</h3>
+          <h3>单位与字节数 / Storage units in bytes</h3>
           <ul>
             <li><div class="def-item"><span>1 kibibyte (KiB)</span><span>= 2<sup>10</sup></span><span>= 1,024 bytes</span></div></li>
             <li><div class="def-item"><span>1 mebibyte (MiB)</span><span>= 2<sup>20</sup></span><span>= 1,048,576 bytes</span></div></li>
             <li><div class="def-item"><span>1 gibibyte (GiB)</span><span>= 2<sup>30</sup></span><span>= 1,073,741,824 bytes</span></div></li>
             <li><div class="def-item"><span>1 tebibyte (TiB)</span><span>= 2<sup>40</sup></span><span>= 1,099,511,627,776 bytes</span></div></li>
             <li><div class="def-item"><span>1 pebibyte (PiB)</span><span>= 2<sup>50</sup></span><span>= 1,125,899,906,842,624 bytes</span></div></li>
+            <li><div class="def-item"><span>1 exbibyte (EiB)</span><span>= 2<sup>60</sup></span><span>= 1,152,921,504,606,846,976 bytes</span></div></li>
           </ul>
         </div>
         
@@ -254,11 +237,8 @@
           <ul>
             <li>1 MiB = 1,024 KiB = 1,048,576 bytes</li>
             <li>1 GiB = 1,024 MiB = 1,073,741,824 bytes</li>
+            <li>24,576 bits ÷ 8 = 3,072 bytes &nbsp; · &nbsp; 3,072 ÷ 1,024 = 3 KiB</li>
           </ul>
-        </div>
-        
-        <div class="image-container">
-          <img src="images/iec_comparison.jpg" alt="Comparison table of Decimal SI prefixes and Binary IEC prefixes">
         </div>
       </div>
     </div>

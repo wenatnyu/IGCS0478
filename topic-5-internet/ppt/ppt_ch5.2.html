@@ -4,12 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>5.2 Digital Currency & Blockchain</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Merriweather:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap"
-        rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <style>
 /* 1. SETUP & RESET */
 * {
@@ -216,9 +210,7 @@ ul.feature-list li {
     position: relative;
 }
 ul.feature-list li::before {
-    content: '\f054'; /* Angle right */
-    font-family: 'Font Awesome 6 Free';
-    font-weight: 900;
+    content: "";
     color: #818cf8;
     position: absolute;
     left: 0;
@@ -260,21 +252,23 @@ ul.feature-list li::before {
     }
 }
     </style>
+<link rel="stylesheet" href="../../assets/topic-5-compact.css">
+<script src="../../assets/topic-5-compact.js" defer></script>
 <link rel="stylesheet" href="../../assets/analytics.css">
 <script src="../../assets/analytics-config.js" defer></script>
 <script src="../../assets/analytics.js" defer></script>
 </head>
-<body>
+<body class="compact-lesson">
 
 <button class="print-btn" onclick="window.print()">
-    <i class="fa-solid fa-file-pdf"></i> Print / Save as PDF
+    <svg class="lesson-icon" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 17h8M8 13h5"/></svg> Print / Save as PDF
 </button>
 
 <!-- Slide 1: Title -->
 <div class="slide-container" id="slide1">
     <div class="content-area" style="text-align: center; align-items: center;">
         <div style="font-size: 80px; color: #818cf8; margin-bottom: 20px;">
-            <i class="fa-solid fa-bitcoin-sign"></i>
+            <svg class="lesson-icon" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5h8a3.5 3.5 0 0 1 0 7H8m0 0h7a3.5 3.5 0 0 1 0 7H6M8 5v14m2-17v3m4-3v3M10 19v3m4-3v3"/></svg>
         </div>
         <h1>Digital Currency & Blockchain</h1>
         <h2 style="font-family: 'Noto Sans SC', sans-serif; font-size: 48px; color: #34d399; border: none; margin: 0; padding: 0;">数字货币与区块链</h2>
@@ -380,7 +374,7 @@ ul.feature-list li::before {
                 <text x="400" y="250" text-anchor="middle" fill="#94a3b8" font-size="14">Figure 5.6: Digital currency (Centralized)</text>
             </svg>
         </div>
-        <p style="margin-top: 15px; color: #f87171;"><i class="fa-solid fa-circle-exclamation"></i> <strong>Problem:</strong> Maintaining confidentiality and security. (保密性与安全性问题)</p>
+        <p style="margin-top: 15px; color: #f87171;"><svg class="lesson-icon" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 7v6m0 4v.2"/></svg> <strong>Problem:</strong> Maintaining confidentiality and security. (保密性与安全性问题)</p>
     </div>
 </div>
 
@@ -444,7 +438,7 @@ ul.feature-list li::before {
 <div class="slide-container" id="slide5">
     <h2 class="slide-title">Traditional vs Cryptocurrency / 对比</h2>
     <div class="content-area">
-        <table class="comparison-table">
+        <table class="comparison-table currency-comparison">
             <thead>
                 <tr>
                     <th width="50%">Traditional Digital Currency (传统)</th>
@@ -475,13 +469,13 @@ ul.feature-list li::before {
     <div class="content-area">
         <div class="tiled-grid">
             <div class="tile">
-                <h3><i class="fa-solid fa-network-wired"></i> Concept (概念)</h3>
+                <h3><svg class="lesson-icon" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="6" rx="1.3"/><rect x="1.5" y="16" width="7" height="6" rx="1.3"/><rect x="15.5" y="16" width="7" height="6" rx="1.3"/><path d="M12 8v4m-7 4v-4h14v4"/></svg> Concept (概念)</h3>
                 <p>A <strong>decentralized database</strong> consisting of interconnected computers not connected to a central server.</p>
                 <p>All transaction data is stored on <strong>all computers</strong> in the network.</p>
                 <p style="color: #94a3b8;">去中心化数据库。所有交易数据存储在网络中的所有计算机上。</p>
             </div>
             <div class="tile">
-                <h3><i class="fa-solid fa-shield-halved"></i> Security (安全)</h3>
+                <h3><svg class="lesson-icon" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2q3 2 8 3v6c0 6-4.5 9-8 11-3.5-2-8-5-8-11V5q5-1 8-3ZM12 2v20"/></svg> Security (安全)</h3>
                 <p>When a transaction occurs, all computers get a copy.</p>
                 <p><strong>Cannot be changed</strong> without consent of all network members. Prevents hacking.</p>
                 <p style="color: #94a3b8;">交易发生时所有节点同步。未经所有成员同意不可篡改。</p>

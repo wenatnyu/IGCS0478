@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script src="../assets/classroom-access.js" data-protected></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Topic 7: Algorithm Design and Problem Solving · Resources | IGCS0478</title>
@@ -9,16 +9,39 @@
 <link rel="stylesheet" href="../assets/analytics.css">
 <script src="../assets/analytics-config.js" defer></script>
 <script src="../assets/analytics.js" defer></script>
+<style>
+.map-controls {display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:end;gap:12px;margin-top:18px}
+.map-controls label{display:grid;gap:6px;font-weight:bold;font-size:.92rem;min-width:0}
+.map-controls input,.map-controls select,#question-map button{height:44px;min-width:0;width:100%;font:normal 1rem system-ui;line-height:1.4;padding:8px 11px;border-radius:7px;background:white;border:1px solid #a8aed1;color:#35375c}
+#question-map button{width:auto;background:var(--accent);color:white;cursor:pointer;border:none;font-size:.93rem}
+#question-map button:disabled{opacity:.52;cursor:default}
+.map-page{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #e5e6ed}
+#qp-count{font-weight:600;flex:1;color:#4f437f}
+@media(max-width:840px){.map-controls{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.map-controls{grid-template-columns:1fr}#qp-count{flex-basis:100%}}
+</style>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/course-directory.js" defer></script><script src="../assets/site.js" defer></script>
 </head>
-<body data-topic="7">
+<body data-topic="7" class="paper2-resources">
 <a class="skip" href="#main">Skip to content</a>
-<header>
-  <h1>IGCS0478 Computer Science</h1>
-  <p class="subtitle">Topic 7: Algorithm Design and Problem Solving · Resources</p>
-</header>
+<header class="materials-head">
+<p><a class="back-link" href="topic-7-overview.html">Topic 07</a> / Paper 2 / Resources</p>
+<h1>Algorithm Design and Problem Solving</h1>
+<nav aria-label="On this page">
+<a href="#start-practice">Practice</a><a href="#textbooks">Textbooks</a><a href="#notes">Notes</a>
+<a href="#workbook">Workbook</a><a href="#pmt">PMT</a><a href="#classroom">Classroom</a>
+<a href="#lesson-notes">Lesson guide ↓</a>
+</nav></header>
 <main id="main" class="container">
-<a href="topic-7-overview.html" class="back-link">← Back to Topic 7</a>
-<details class="panel resource-section" data-coverage-index="true"><summary>Textbooks by lesson · 两套教材小节切片</summary><p>Printed book pages are shown below. Shared boundary pages are retained in full; selected ranges may be joined.</p><div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>Lesson / PPT</th><th>Cambridge University Press</th><th>Hodder</th></tr></thead><tbody><tr><th scope="row"><a href="../topic-7-algorithm-design/topic-7-overview.html#lesson-7-1">Algorithm Design</a></th><td><a data-icon="textbook" href="../resources/chapters/07/sections/cup-algorithm-design.pdf">Cambridge · PDF</a><br><small>pp. 145–157, 184–191</small></td><td><a data-icon="textbook" href="../resources/chapters/07/sections/hodder-algorithm-design.pdf">Hodder · PDF</a><br><small>pp. 258–271, 288–293</small></td></tr><tr><th scope="row"><a href="../topic-7-algorithm-design/topic-7-overview.html#lesson-7-2">Standard Algorithms</a></th><td><a data-icon="textbook" href="../resources/chapters/07/sections/cup-standard-algorithms.pdf">Cambridge · PDF</a><br><small>pp. 159–172</small></td><td><a data-icon="textbook" href="../resources/chapters/07/sections/hodder-standard-algorithms.pdf">Hodder · PDF</a><br><small>pp. 272–276</small></td></tr><tr><th scope="row"><a href="../topic-7-algorithm-design/topic-7-overview.html#lesson-7-3">Validation &amp; Testing</a></th><td><a data-icon="textbook" href="../resources/chapters/07/sections/cup-validation-and-testing.pdf">Cambridge · PDF</a><br><small>pp. 157–159, 172–191</small></td><td><a data-icon="textbook" href="../resources/chapters/07/sections/hodder-validation-and-testing.pdf">Hodder · PDF</a><br><small>pp. 276–288</small></td></tr></tbody></table></div></details><p class="resource-intro">Textbooks, notes and practice materials for this chapter.</p>
+
+<details class="panel resource-section" data-coverage-index="true"><summary>Lessons, textbooks and practice · 课时、教材与题组</summary><p>Printed book pages are shown below. Shared boundary pages are retained in full. Selected ranges may be joined.</p><div class="table-wrap" style="overflow-x:auto"><table><thead><tr><th>Lesson / PPT</th><th>Cambridge University Press</th><th>Hodder</th><th>Practice · Syllabus · PMT</th></tr></thead><tbody><tr><th scope="row"><a href="../topic-7-algorithm-design/topic-7-overview.html#lesson-7-1">7.1 · Algorithm Design</a></th><td><a data-icon="textbook" href="../resources/chapters/07/sections/cup-algorithm-design.pdf">Cambridge · PDF</a><br><small>pp. 145–157, 184–191</small></td><td><a data-icon="textbook" href="../resources/chapters/07/sections/hodder-algorithm-design.pdf">Hodder · PDF</a><br><small>pp. 258–271, 288–293</small></td><td><div class="exam-set"><a class="lesson-set" href="../question-index.html?lesson=7.1" aria-label="Lesson 7.1 practice · 10 questions">Practice · 10 ↗</a> <strong><a href="../resources/syllabus/0478-2026-2028-v6.pdf#page=25" target="_blank" rel="noopener" title="Open the syllabus · Version 6 · p. 25 (PDF)">Syllabus 7.1 / 7.2 / 7.3</a></strong> <span><a href="../resources/chapters/07/pmt-7-questions.pdf" title="Algorithm Design and Problem Solving">PMT 7 questions</a> · <a href="../resources/chapters/07/pmt-7-answers.pdf">Answers</a><small class="answer-note"><b>Correction</b><a href="../resources/past-papers/0478_w24_ms_21.pdf#page=5" title="Use the original mark scheme · w24/21 Q6, pp. 5–6">Q122(a–c) → w24/21 Q6</a></small></span></div></td></tr><tr><th scope="row"><a href="../topic-7-algorithm-design/topic-7-overview.html#lesson-7-2">7.2 · Standard Algorithms</a></th><td><a data-icon="textbook" href="../resources/chapters/07/sections/cup-standard-algorithms.pdf">Cambridge · PDF</a><br><small>pp. 159–172</small></td><td><a data-icon="textbook" href="../resources/chapters/07/sections/hodder-standard-algorithms.pdf">Hodder · PDF</a><br><small>pp. 272–276</small></td><td><div class="exam-set"><a class="lesson-set" href="../question-index.html?lesson=7.2" aria-label="Lesson 7.2 practice · 9 questions">Practice · 9 ↗</a> <strong><a href="../resources/syllabus/0478-2026-2028-v6.pdf#page=26" target="_blank" rel="noopener" title="Open the syllabus · Version 6 · p. 26 (PDF)">Syllabus 7.4 / 7.7 / 7.9</a></strong> <span><a href="../resources/chapters/07/pmt-7-questions.pdf" title="Algorithm Design and Problem Solving">PMT 7 questions</a> · <a href="../resources/chapters/07/pmt-7-answers.pdf">Answers</a><small class="answer-note"><b>Correction</b><a href="../resources/past-papers/0478_w24_ms_21.pdf#page=5" title="Use the original mark scheme · w24/21 Q6, pp. 5–6">Q122(a–c) → w24/21 Q6</a></small></span></div></td></tr><tr><th scope="row"><a href="../topic-7-algorithm-design/topic-7-overview.html#lesson-7-3">7.3 · Validation &amp; Testing</a></th><td><a data-icon="textbook" href="../resources/chapters/07/sections/cup-validation-and-testing.pdf">Cambridge · PDF</a><br><small>pp. 157–159, 172–191</small></td><td><a data-icon="textbook" href="../resources/chapters/07/sections/hodder-validation-and-testing.pdf">Hodder · PDF</a><br><small>pp. 276–288</small></td><td><div class="exam-set"><a class="lesson-set" href="../question-index.html?lesson=7.3" aria-label="Lesson 7.3 practice · 10 questions">Practice · 10 ↗</a> <strong><a href="../resources/syllabus/0478-2026-2028-v6.pdf#page=26" target="_blank" rel="noopener" title="Open the syllabus · Version 6 · p. 26 (PDF)">Syllabus 7.5 / 7.6 / 7.8 / 7.9</a></strong> <span><a href="../resources/chapters/07/pmt-7-questions.pdf" title="Algorithm Design and Problem Solving">PMT 7 questions</a> · <a href="../resources/chapters/07/pmt-7-answers.pdf">Answers</a><small class="answer-note"><b>Correction</b><a href="../resources/past-papers/0478_w24_ms_21.pdf#page=5" title="Use the original mark scheme · w24/21 Q6, pp. 5–6">Q122(a–c) → w24/21 Q6</a></small></span></div></td></tr></tbody></table></div></details><section id="start-practice" class="resource-section">
+<h2>Practice now · 课堂练习</h2>
+<ul class="resource-list">
+<li><span>Topic 7 self-test</span><span class="downloads"><a data-icon="practice" href="practice.html#quiz">12 quick questions</a><a href="practice.html#challenge">2 written tasks</a></span></li>
+<li><span>More practice</span><span class="downloads"><a href="#question-map">Find a PMT problem</a><a href="#pmt">PMT questions &amp; answers</a><a href="#workbook">Workbook</a></span></li>
+<li><span>Review</span><span class="downloads"><a href="#notes">Notes &amp; definitions</a><a href="#flashcards">Flashcards</a></span></li>
+</ul></section>
 <section class="resource-section" id="textbooks"><h2>Textbooks</h2>
 <ul class="resource-list">
 <li><span>Cambridge University Press</span><span class="downloads"><a data-icon="textbook" href="../resources/chapters/07/cup-textbook.pdf">Chapter PDF</a></span></li>
@@ -31,23 +54,65 @@
 <li><span>Hodder key terms</span><span class="downloads"><a data-icon="vocabulary" href="keywords.html">Study online</a><a data-icon="vocabulary" href="../resources/chapters/07/hodder-key-terms.pdf">PDF</a><a data-icon="vocabulary" href="../resources/chapters/07/keywords.tsv">TSV</a></span></li></ul>
 </section><section class="resource-section" id="workbook"><h2>Hodder Workbook</h2>
 <ul class="resource-list">
-<li><span>Chapter 7</span><span class="downloads"><a data-icon="workbook" href="../resources/chapters/07/hodder-workbook.pdf">Questions</a><a data-icon="answers" href="../resources/chapters/07/hodder-workbook-answers.pdf">Answers</a></span></li></ul>
-</section><section class="resource-section" id="pmt"><h2>PMT Topic Questions</h2>
+<li><span>Chapter 7</span><span class="downloads"><a data-icon="workbook" href="../resources/chapters/07/hodder-workbook.pdf">Questions<small class="use-notice">No photocopying · 原件标注禁止复印</small></a><a data-icon="answers" href="../resources/chapters/07/hodder-workbook-answers.pdf">Answers</a></span></li></ul>
+</section><section class="resource-section" id="question-map">
+<h2>Find a PMT problem · 188 questions</h2>
+<p>Use the PMT compilation numbers. Links open the start of each range. Pages include the PDF cover. The revision filters are classroom suggestions. The collection includes earlier formats. For 2026–2028, focus on linear search and bubble sort. Treat binary search as extension work.</p>
+<div class="map-controls">
+<label>Skill<select id="qp-skill"><option value="">All skills</option></select></label>
+<label>What went wrong?<select id="qp-error"><option value="">All error types</option></select></label>
+<label>Question or keyword<input type="search" id="qp-find" placeholder="Q125 or bubble"></label>
+<button type="button" id="qp-clear">Clear</button>
+</div>
+<div class="map-page">
+<span id="qp-count" role="status"></span>
+<button type="button" id="qp-prev">Previous</button><button type="button" id="qp-next">Next</button></div>
+<ul class="resource-list" id="qp-list"></ul>
+<noscript>Enable JavaScript to filter. The full question and answer PDFs are linked just below.</noscript>
+<script src="question-map.js" defer></script></section><section class="resource-section" id="pmt"><h2>PMT Topic Questions</h2>
 <ul class="resource-list">
-<li><span>Topic 7</span><span class="downloads"><a data-icon="practice" href="../resources/chapters/07/pmt-7-questions.pdf">Questions</a><a data-icon="answers" href="../resources/chapters/07/pmt-7-answers.pdf">Mark scheme</a></span></li></ul><p>PMT collections may overlap with past papers; question-level deduplication is pending.</p>
+<li><span>Topic 7</span><span class="downloads"><a data-icon="practice" href="../resources/chapters/07/pmt-7-questions.pdf">Questions</a><a data-icon="answers" href="../resources/chapters/07/pmt-7-answers.pdf">Mark scheme</a><small class="answer-note"><b>Correction</b><a href="../resources/past-papers/0478_w24_ms_21.pdf#page=5" title="Use the original mark scheme · w24/21 Q6, pp. 5–6">Q122(a–c) → w24/21 Q6</a></small></span></li></ul><p>PMT and past papers can include the same question. Check the <a href="../question-index.html?topic=7">Topic 7 question index</a> for matches and items still under review.</p>
+</section><section class="resource-section" id="flashcards"><h2>Flashcards &amp; Quizlet</h2>
+<ul class="resource-list">
+<li><span>7 · Algorithms</span><span class="downloads"><a data-icon="practice" href="resources/flashcards-7.pdf">PMT question cards · PDF</a></span></li><li><span>Original PMT questions and answers · 68 pairs</span><span class="downloads"><a download href="resources/original-flashcards-quizlet.txt">Quizlet import · TXT</a></span></li>
+<li><span>Study terms · 46 concept cards</span><span class="downloads"><a data-icon="vocabulary" href="keywords.html">Hodder key terms</a><a data-icon="download" download href="resources/terms-quizlet.tsv">Quizlet import · TSV</a></span></li>
+</ul>
+<p>PMT Education question cards · CC BY-NC-ND 4.0 as marked on the cover. Read each prompt, then turn the page to check. The separate classroom TSV contains definitions. Import with a tab between fields and a new line between cards.</p>
 </section><section class="resource-section" id="classroom"><h2>Classroom &amp; Exam Practice</h2>
 <ul class="resource-list">
 <li><span>Classroom presentation</span><span class="downloads"><a data-icon="slides" href="../resources/chapters/07/classroom.pptx">Editable PPTX</a></span></li>
-<li><span>Practical activities</span><span class="downloads"><a data-icon="practice" href="../resources/practical/student-brief.txt">Student brief</a><a data-icon="answers" href="../resources/practical/paper2-classroom-pack.zip">Full pack &amp; answers</a></span></li>
+<li><span>Interactive practice</span><span class="downloads"><a data-icon="practice" href="resources.html#question-map">Find a PMT problem</a></span></li>
+<li><span>Observatory shift · 30 marks</span><span class="downloads"><a data-icon="practice" href="../paper2-observatory.html">Paper 2 assessment</a><a data-icon="download" href="../resources/practical/observatory/student.zip" download>Student ZIP</a></span></li>
+<li><span>Topics 7–10 · Practice only · 仅供练习</span><span class="downloads"><a data-icon="practice" href="../resources/practical/student-brief.txt">Student brief</a><a data-icon="download" href="../resources/practical/paper2-classroom-pack.zip" download>Student ZIP · tasks and data only</a></span></li>
 <li><span>CUP programming scenarios</span><span class="downloads"><a data-icon="practice" href="../resources/cup-programming-scenarios.pdf">PDF</a></span></li>
 <li><span>Past papers</span><span class="downloads"><a data-icon="exam" href="../past-papers.html">Questions &amp; mark schemes</a></span></li></ul>
 </section><section class="resource-section" id="syllabus"><h2>Syllabus &amp; Sources</h2>
 <ul class="resource-list">
 <li><span>2026–2028 · Version 6</span><span class="downloads"><a data-icon="syllabus" href="../resources/chapters/07/syllabus.pdf">Chapter syllabus</a></span></li>
 <li><span>Paper 2</span><span class="downloads"><a data-icon="syllabus" href="../resources/syllabus/paper2-conventions.pdf">Exam conventions</a></span></li>
-<li><span>Source files and page ranges</span><span class="downloads"><a data-icon="resources" href="../resource-library.html#chapter-7">View source catalogue</a></span></li></ul><p>Most coding questions require pseudocode. The 15-mark scenario also allows Python, Visual Basic or Java.</p>
-</section><details class="resource-section" id="pending-resources"><summary>Coming soon · SME &amp; ZNotes</summary><ul class="resource-list"><li><span>SME Revision Notes</span><span class="awaiting">Awaiting file / 待补充</span></li><li><span>SME Topic Questions</span><span class="awaiting">Awaiting file / 待补充</span></li><li><span>SME Answers &amp; Explanations</span><span class="awaiting">Awaiting file / 待补充</span></li><li><span>ZNotes Paper 2</span><span class="awaiting">Awaiting file / 待补充</span></li></ul></details>
-</main>
+<li><span>Source files and page ranges</span><span class="downloads"><a data-icon="resources" href="../editions.html?topic=7">View source catalogue</a></span></li></ul><p>Most coding questions require pseudocode. The 15-mark scenario also allows Python, Visual Basic or Java.</p>
+</section><details class="resource-section" id="pending-resources"><summary>Lesson guide · 课时速查与补充资料</summary>
+<div id="lesson-notes"><ul class="lesson-links">
+<li><strong><span>7.1</span> Algorithm Design</strong>
+<a href="review.html#section-1" aria-label="Review lesson 7.1">Review</a>
+<a href="../resources/chapters/07/pmt-notes.pdf#page=2" aria-label="PMT notes for lesson 7.1, PDF pp. 2–6">PMT pp. 2–6</a>
+<a href="../question-index.html?lesson=7.1" aria-label="Questions and mark schemes for lesson 7.1">Practice · 10</a></li>
+<li><strong><span>7.2</span> Standard Algorithms</strong>
+<a href="review.html#section-7" aria-label="Review lesson 7.2">Review</a>
+<a href="../resources/chapters/07/pmt-notes.pdf#page=7" aria-label="PMT notes for lesson 7.2, PDF pp. 7–9">PMT pp. 7–9</a>
+<a href="../question-index.html?lesson=7.2" aria-label="Questions and mark schemes for lesson 7.2">Practice · 9</a></li>
+<li><strong><span>7.3</span> Validation &amp; Testing</strong>
+<a href="review.html#section-8" aria-label="Review lesson 7.3">Review</a>
+<a href="../resources/chapters/07/pmt-notes.pdf#page=10" aria-label="PMT notes for lesson 7.3, PDF pp. 10–13">PMT pp. 10–13</a>
+<a href="../question-index.html?lesson=7.3" aria-label="Questions and mark schemes for lesson 7.3">Practice · 10</a></li>
+<li><strong>Full topic</strong><a href="#notes">All notes</a><a href="#pmt">PMT sets</a><a href="#workbook">Workbook</a></li>
+</ul>
+<div class="publisher-links">
+<a href="https://www.savemyexams.com/igcse/computer-science/cie/23/topics/7-algorithm-design-and-problem-solving/" target="_blank" rel="noopener noreferrer">Save My Exams ↗<small>Topic 7 · Revision notes &amp; exam questions</small></a>
+<a href="https://znotes.org/caie/igcse/computer-science-0478/practical/algorithm-design-and-problem-solving/" target="_blank" rel="noopener noreferrer">ZNotes ↗<small>Practical 01 · 0478 · 2026–2028</small></a>
+</div>
+<p>Publisher links open in a new tab. Some answers may require an account. <span lang="zh">站外资料，笔记、题目及解析的本地版待核。</span></p>
+</div></details></main>
 <footer>
 <nav aria-label="Resource navigation"><a data-icon="chapter" href="topic-7-overview.html">Topic overview</a> <a data-icon="resources" href="../resource-library.html">All chapter resources</a> <a data-icon="exam" href="../past-papers.html">Past papers</a></nav>
 <p>IGCS0478 · Cambridge IGCSE Computer Science · 2026–2028</p>

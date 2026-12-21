@@ -4,12 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>The Internet and Its Uses - Offline Compatible</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Merriweather:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap"
-        rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <style>
 /* 1. SETUP & RESET */
 * {
@@ -203,9 +197,7 @@ ul.feature-list li {
 }
 
 ul.feature-list li::before {
-    content: '\f00c';
-    font-family: 'Font Awesome 6 Free';
-    font-weight: 900;
+    content: "";
     color: #34d399;
     position: absolute;
     left: 0;
@@ -328,21 +320,23 @@ ul.feature-list li::before {
     }
 }
     </style>
+<link rel="stylesheet" href="../../assets/topic-5-compact.css">
+<script src="../../assets/topic-5-compact.js" defer></script>
 <link rel="stylesheet" href="../../assets/analytics.css">
 <script src="../../assets/analytics-config.js" defer></script>
 <script src="../../assets/analytics.js" defer></script>
 </head>
-<body>
+<body class="compact-lesson">
 
 <!-- Print Button -->
 <button class="print-btn" onclick="window.print()">
-    <i class="fa-solid fa-file-pdf"></i> Print / Save as PDF
+    <svg class="lesson-icon" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 17h8M8 13h5"/></svg> Print / Save as PDF
 </button>
 
 <!-- Slide 1: Title -->
 <div class="slide-container" id="slide1">
     <div class="content-area" style="text-align: center; align-items: center;">
-        <div style="font-size: 80px; color: #34d399; margin-bottom: 20px;"><i class="fa-solid fa-globe"></i></div>
+        <div style="font-size: 80px; color: #34d399; margin-bottom: 20px;"><svg class="lesson-icon" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.8"/><ellipse cx="12" cy="12" rx="4" ry="9.8"/><path d="M2.2 12h19.6M4 6.3q8 3 16 0M4 17.7q8-3 16 0"/></svg></div>
         <h1>The Internet and Its Uses</h1>
         <h2 style="font-family: 'Noto Sans SC', sans-serif; font-size: 48px; color: #60a5fa; border: none; margin: 0; padding: 0;">互联网及其用途</h2>
         <p class="subtitle" style="margin-top: 30px;">Chapter 5: Detailed Concepts & Security</p>
@@ -355,7 +349,7 @@ ul.feature-list li::before {
     <div class="content-area">
         <div class="comparison-grid">
             <div class="tile">
-                <h3><i class="fa-solid fa-network-wired" style="color: #34d399; margin-right: 10px;"></i>Core Infrastructure</h3>
+                <h3><svg class="lesson-icon" style="color: #34d399; margin-right: 10px;" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="6" rx="1.3"/><rect x="1.5" y="16" width="7" height="6" rx="1.3"/><rect x="15.5" y="16" width="7" height="6" rx="1.3"/><path d="M12 8v4m-7 4v-4h14v4"/></svg>Core Infrastructure</h3>
                 <ul class="feature-list">
                     <li><strong>Internet vs WWW:</strong> Hardware vs Software distinction.<br><span style="font-size: 16px; color: #94a3b8;">互联网与万维网的区别</span></li>
                     <li><strong>Protocols:</strong> HTTP, HTTPS & URLs.<br><span style="font-size: 16px; color: #94a3b8;">协议与统一资源定位符</span></li>
@@ -363,7 +357,7 @@ ul.feature-list li::before {
                 </ul>
             </div>
             <div class="tile">
-                <h3><i class="fa-solid fa-user-shield" style="color: #60a5fa; margin-right: 10px;"></i>User Experience & Data</h3>
+                <h3><svg class="lesson-icon" style="color: #60a5fa; margin-right: 10px;" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M2 20v-2a5 5 0 0 1 5-5h3M17.5 10l4.5 2v3c0 4-2.5 6-4.5 7-2-1-4.5-3-4.5-7v-3z"/></svg>User Experience & Data</h3>
                 <ul class="feature-list">
                     <li><strong>Web Browsers:</strong> Features and Functions.<br><span style="font-size: 16px; color: #94a3b8;">浏览器功能</span></li>
                     <li><strong>Cookies:</strong> Tracking and Preferences.<br><span style="font-size: 16px; color: #94a3b8;">Cookie 技术与追踪</span></li>
@@ -513,14 +507,14 @@ ul.feature-list li::before {
     <div class="content-area">
         <div class="comparison-grid">
             <div class="tile" style="text-align: center;">
-                <div class="icon-large" style="color: #94a3b8;"><i class="fa-solid fa-file-code"></i></div>
+                <div class="icon-large" style="color: #94a3b8;"><svg class="lesson-icon" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M10 12l-2.5 2.5L10 17m4-5 2.5 2.5L14 17"/></svg></div>
                 <h3>HTTP</h3>
                 <p><strong>Hypertext Transfer Protocol</strong></p>
                 <p>The standard set of rules obeyed when transferring files across the internet. Data is sent in plain text.</p>
                 <p style="font-size: 16px; color: #94a3b8;">超文本传输协议：互联网文件传输的标准规则。数据明文传输。</p>
             </div>
             <div class="tile" style="text-align: center; border-color: #34d399; background: rgba(16, 185, 129, 0.05);">
-                <div class="icon-large" style="color: #34d399;"><i class="fa-solid fa-lock"></i></div>
+                <div class="icon-large" style="color: #34d399;"><svg class="lesson-icon" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="12" rx="2.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg></div>
                 <h3>HTTPS (Secure)</h3>
                 <p><strong>Secure Encryption (SSL/TLS)</strong></p>
                 <p>The 'S' stands for Secure. A padlock icon appears in the browser. Data is encrypted and safe from hackers.</p>
@@ -584,7 +578,7 @@ ul.feature-list li::before {
     <div class="content-area">
         <div class="two-column">
             <div class="image-container">
-                <div style="font-size: 100px; color: #60a5fa;"><i class="fa-solid fa-address-book"></i></div>
+                <div style="font-size: 100px; color: #60a5fa;"><svg class="lesson-icon" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="17" height="20" rx="2"/><circle cx="13" cy="9" r="2.5"/><path d="M2 7h4M2 12h4M2 17h4M9 17a4 4 0 0 1 8 0"/></svg></div>
             </div>
             <div>
                 <h3>The "Phonebook" of the Internet</h3>
@@ -690,7 +684,7 @@ ul.feature-list li::before {
                 </ul>
             </div>
              <div class="tile" style="justify-content: center; align-items: center; text-align: center;">
-                 <i class="fa-solid fa-cookie-bite" style="font-size: 120px; color: #fbbf24; margin-bottom: 30px;"></i>
+                 <svg class="lesson-icon" style="font-size: 120px; color: #fbbf24; margin-bottom: 30px;" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.8 12.5A10 10 0 1 1 11.5 2.2a5 5 0 0 0 5.2 5.2 5 5 0 0 0 5.1 5.1Z"/><circle cx="8" cy="9" r=".6"/><circle cx="7" cy="15" r=".6"/><circle cx="13" cy="17" r=".6"/><circle cx="14" cy="12" r=".6"/></svg>
                  <p>Cookies are generated by the <strong>Web Server</strong> but stored on the <strong>User's Browser</strong>.</p>
              </div>
         </div>
@@ -703,7 +697,7 @@ ul.feature-list li::before {
     <div class="content-area">
         <div class="comparison-grid">
             <div class="tile">
-                <div class="icon-large" style="color: #fbbf24;"><i class="fa-solid fa-hourglass-half"></i></div>
+                <div class="icon-large" style="color: #fbbf24;"><svg class="lesson-icon" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h14M5 22h14M7 2v3c0 5 10 9 10 14v3M17 2v3c0 5-10 9-10 14v3M9 8h6M7 19h10"/></svg></div>
                 <h3>Session Cookies (会话)</h3>
                 <p><strong>Storage:</strong> Temporary Memory (RAM).</p>
                 <p><strong>Lifespan:</strong> Deleted when browser closes.</p>
@@ -711,7 +705,7 @@ ul.feature-list li::before {
                 <p style="font-size: 16px; color: #94a3b8; margin-top: 10px;">不收集个人信息，仅用于维持当前会话（如购物车）。</p>
             </div>
             <div class="tile" style="background: rgba(52, 211, 153, 0.05); border-color: #34d399;">
-                <div class="icon-large" style="color: #34d399;"><i class="fa-solid fa-hard-drive"></i></div>
+                <div class="icon-large" style="color: #34d399;"><svg class="lesson-icon" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="12" width="20" height="8" rx="2.5"/><path d="M2.5 13.5 5.6 5a2 2 0 0 1 2-1h8.8a2 2 0 0 1 2 1l3.1 8.5M6 16h.5M10 16h.5"/></svg></div>
                 <h3>Persistent Cookies (持久)</h3>
                 <p><strong>Storage:</strong> Hard Drive.</p>
                 <p><strong>Lifespan:</strong> Until expiry date or deleted.</p>

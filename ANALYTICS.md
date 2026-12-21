@@ -2,7 +2,7 @@
 
 Status: **the backend is deployed and verified on Cloudflare Workers Free; the
 frontend is configured to collect visits on the production GitHub Pages site**.
-Publishing this revision activates collection. Localhost previews remain excluded,
+Localhost previews remain excluded,
 and lessons continue to work when the statistics service is unavailable. No
 historical visits can be reconstructed from this change.
 
@@ -11,16 +11,10 @@ historical visits can be reconstructed from this change.
 - Worker: [igcs0478-analytics](https://igcs0478-analytics.igcs0478-private-analytics.workers.dev)
 - Administrator dashboard: [Site analytics](https://igcs0478-analytics.igcs0478-private-analytics.workers.dev/admin)
 - Teaching site: [IGCS0478](https://wenatnyu.github.io/IGCS0478/)
-- D1 database: `igcs0478-analytics`, bound as `DB`; ID
-  `00fb540e-4c0c-4963-a5b8-5a3a7cb5344f`.
-- `analytics/wrangler.jsonc` contains the deployment account ID, the D1 binding,
-  compatibility date `2026-10-25` and `nodejs_compat`. The allowed origin is
-  `https://wenatnyu.github.io` and the site path prefix is `/IGCS0478/`.
 
-Administrator credentials are stored locally in the macOS Keychain generic entry
-`IGCS0478 Analytics Admin`, account `wenatnyu`. The Worker receives them through
-the `ADMIN_USER` and `ADMIN_PASSWORD` secrets. No passwords or account tokens are
-stored in the repository. Wrangler OAuth credentials also use the OS keychain.
+The database binding and origin filter are in `analytics/wrangler.jsonc`.
+Use the existing Wrangler secrets for administration. Keep all credentials
+outside this repository. Classroom access works independently of analytics.
 
 Live endpoint checks confirmed that visits increment the count and repeated IPs
 remain one entry. Public responses expose no IP addresses; administrator endpoints

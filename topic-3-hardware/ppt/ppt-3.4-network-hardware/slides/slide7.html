@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dynamic vs Static IP Addressing</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap');
     body {
       margin: 0;
       padding: 0;
@@ -21,7 +20,7 @@
       width: 1280px;
       height: 720px;
       box-sizing: border-box;
-      padding: 40px;
+      padding: 26px 40px;
       display: flex;
       flex-direction: column;
       background-color: #f7f8fa;
@@ -36,49 +35,50 @@
       font-weight: 700;
       color: #1f2d3d;
       text-align: center;
-      margin: 0 0 25px 0;
+      margin: 0 0 16px;
     }
     .content-wrapper {
       display: flex;
       gap: 24px;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
     .card {
       flex: 1;
       background-color: #ffffff;
       border-radius: 12px;
-      padding: 24px;
+      padding: 16px 24px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
       border-top: 5px solid;
     }
     .dynamic-card {
-      border-color: #27ae60;
+      border-color: #147449;
     }
     .static-card {
-      border-color: #007bff;
+      border-color: #175fbb;
     }
     .card-title {
       font-size: 22px;
       font-weight: 700;
-      margin: 0 0 15px 0;
+      margin: 0 0 10px;
     }
     .dynamic-card .card-title {
-      color: #27ae60;
+      color: #147449;
     }
     .static-card .card-title {
-      color: #007bff;
+      color: #175fbb;
     }
     .card-list {
       list-style: none;
       padding: 0;
       margin: 0;
-      font-size: 15px;
-      color: #5a6a7a;
+      font-size: 17px;
+      line-height: 1.4;
+      color: #374c60;
     }
     .card-list li {
       display: flex;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 9px;
     }
     .card-list li:last-child {
       margin-bottom: 0;
@@ -90,7 +90,7 @@
       width: 24px;
       height: 24px;
       min-width: 24px;
-      background-color: #60c58a;
+      background-color: #147449;
       color: #ffffff;
       border-radius: 4px;
       font-weight: 700;
@@ -98,7 +98,7 @@
       margin-right: 12px;
     }
     .static-list-item-check {
-      color: #007bff;
+      color: #175fbb;
       font-weight: 700;
       font-size: 20px;
       margin-right: 12px;
@@ -106,7 +106,6 @@
       text-align: center;
     }
     .table-container {
-      flex-grow: 1;
       display: flex;
       flex-direction: column;
       background-color: #ffffff;
@@ -124,18 +123,19 @@
       font-size: 16px;
     }
     .table-cell {
-      padding: 12px 18px;
+      padding: 9px 18px;
       display: flex;
       align-items: center;
       box-sizing: border-box;
-      font-size: 15px;
+      font-size: 16px;
+      line-height: 1.4;
     }
     .header-cell {
-      padding: 14px 18px;
+      padding: 12px 18px;
     }
     .header-cell:nth-child(1) { flex: 2; background-color: #34495e; }
-    .header-cell:nth-child(2) { flex: 3; background-color: #27ae60; }
-    .header-cell:nth-child(3) { flex: 3; background-color: #007bff; }
+    .header-cell:nth-child(2) { flex: 3; background-color: #147449; }
+    .header-cell:nth-child(3) { flex: 3; background-color: #175fbb; }
     .table-row {
       border-bottom: 1px solid #e9ecef;
     }
@@ -146,8 +146,16 @@
       background-color: #f7f9fc;
     }
     .table-cell:nth-child(1) { flex: 2; color: #1f2d3d; font-weight: 700; }
-    .table-cell:nth-child(2) { flex: 3; color: #5a6a7a; }
-    .table-cell:nth-child(3) { flex: 3; color: #5a6a7a; }
+    .table-cell:nth-child(2), .table-cell:nth-child(3) { flex: 3; color: #374c60; }
+    .table-header .table-cell { color: #fff; }
+    .takeaway {
+      margin: auto 0 0;
+      padding-top: 14px;
+      text-align: center;
+      color: #1f2d3d;
+      font-size: 18px;
+      line-height: 1.5;
+    }
   </style>
 <link rel="stylesheet" href="../../../../assets/analytics.css">
 <script src="../../../../assets/analytics-config.js" defer></script>
@@ -158,21 +166,19 @@
     <h1 class="main-title">Dynamic vs Static IP Addressing / 动态与静态IP地址</h1>
     <div class="content-wrapper">
       <div class="card dynamic-card">
-        <h2 class="card-title">Dynamic IP (DHCP Process / DHCP流程)</h2>
+        <h2 class="card-title">Dynamic IP / 动态 IP 地址</h2>
         <ul class="card-list">
-          <li><span class="dynamic-list-item-number">1</span>Device requests IP from DHCP server / 设备从DHCP服务器请求IP</li>
-          <li><span class="dynamic-list-item-number">2</span>DHCP assigns temporary IP address / DHCP分配临时IP地址</li>
-          <li><span class="dynamic-list-item-number">3</span>IP changes each time device connects / 每次连接时IP都会改变</li>
-          <li><span class="dynamic-list-item-number">4</span>DNS translates URL to IP address / DNS将URL转换为IP地址</li>
+          <li><span class="dynamic-list-item-number">1</span><span>A visitor’s laptop requests an address via DHCP.<br>访客电脑通过 DHCP 请求地址。</span></li>
+          <li><span class="dynamic-list-item-number">2</span><span>The DHCP server leases it 192.168.1.42 for two hours.<br>DHCP 服务器分配 192.168.1.42，租期为两小时。</span></li>
+          <li><span class="dynamic-list-item-number">3</span><span>The laptop can renew the lease and keep this address.<br>电脑可以续租，继续使用同一地址。</span></li>
         </ul>
       </div>
       <div class="card static-card">
-        <h2 class="card-title">Static IP</h2>
+        <h2 class="card-title">Static IP / 静态 IP 地址</h2>
         <ul class="card-list">
-          <li><span class="static-list-item-check">✓</span>Permanently assigned by ISP / 由ISP永久分配</li>
-          <li><span class="static-list-item-check">✓</span>Consistent location / 位置一致</li>
-          <li><span class="static-list-item-check">✓</span>Less bandwidth used / 使用更少的带宽</li>
-          <li><span class="static-list-item-check">✓</span>Faster access to resources / 更快访问资源</li>
+          <li><span class="static-list-item-check">✓</span><span>A school runs a file server on its local network.<br>学校在局域网内运行一台文件服务器。</span></li>
+          <li><span class="static-list-item-check">✓</span><span>The administrator sets its IP to 192.168.1.10.<br>管理员为它配置固定地址 192.168.1.10。</span></li>
+          <li><span class="static-list-item-check">✓</span><span>After a restart, students can still use that address.<br>服务器重启后，学生仍可通过原地址访问。</span></li>
         </ul>
       </div>
     </div>
@@ -183,31 +189,22 @@
         <div class="header-cell table-cell">Static IP / 静态IP</div>
       </div>
       <div class="table-row">
-        <div class="table-cell">Privacy / 隐私</div>
-        <div class="table-cell">Greater privacy (changes each login) / 更高隐私（每次登录都变化）</div>
-        <div class="table-cell">Fully traceable / 完全可追踪</div>
+        <div class="table-cell">On reconnection / 重连时</div>
+        <div class="table-cell">The address may stay the same or change.<br>可能沿用原地址，也可能获得新地址。</div>
+        <div class="table-cell">It stays fixed until reconfigured.<br>地址保持固定，直至重新配置。</div>
       </div>
       <div class="table-row">
-        <div class="table-cell">Reliability / 可靠性</div>
-        <div class="table-cell">Can disconnect/change (issues with VoIP) / 可能断开/改变（VoIP问题）</div>
-        <div class="table-cell">More reliable / 更可靠</div>
+        <div class="table-cell">Benefit / 优点</div>
+        <div class="table-cell">Guests join without manual IP setup.<br>访客无需手动设置 IP 地址。</div>
+        <div class="table-cell">Clients can save the server’s IP address.<br>客户端可保存服务器地址供日后使用。</div>
       </div>
-       <div class="table-row">
-        <div class="table-cell">Speed / 速度</div>
-        <div class="table-cell">Normal speed / 正常速度</div>
-        <div class="table-cell">Faster upload/download / 更快上传/下载</div>
-      </div>
-       <div class="table-row">
-        <div class="table-cell">Cost / 成本</div>
-        <div class="table-cell">Cheaper / 更便宜</div>
-        <div class="table-cell">More expensive to maintain / 维护成本更高</div>
-      </div>
-       <div class="table-row">
-        <div class="table-cell">Use Case / 使用场景</div>
-        <div class="table-cell">General home use / 一般家庭使用</div>
-        <div class="table-cell">Web servers, databases, FTP servers / Web服务器、数据库、FTP服务器</div>
+      <div class="table-row">
+        <div class="table-cell">Consideration / 注意事项</div>
+        <div class="table-cell">An expired lease frees an address for reuse.<br>未续租的地址到期后可分给其他设备。</div>
+        <div class="table-cell">Keep this address out of the dynamic pool.<br>将该固定地址排除在动态地址池之外。</div>
       </div>
     </div>
+    <p class="takeaway"><strong>Does a static IP make downloads faster?</strong> No. Address assignment does not set bandwidth.<br><strong>静态 IP 会让下载更快吗？</strong>不会。地址分配方式不决定带宽。</p>
   </div>
 </body>
 </html>

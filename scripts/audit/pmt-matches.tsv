@@ -1,0 +1,7 @@
+id	qp_page	ms_page	same	same_qp_page	same_ms_page	marks	evidence
+7-24	20	15	w2222-2	7	9	4	Same five concepts, five descriptions and four marks.
+7-140	159	95	7-138	155	93	5	Identical parcel weight inputs and stop value, flowchart and trace. Both worth five marks.
+7-144	166	98	7-142	163	97	4	Identical 14 heights, flowchart and trace. Both worth four marks.
+7-149	176	102	7-147	172	100	5	Identical temperature inputs and stop value, algorithm and output. Both worth five marks.
+10-5-a	11	9	10-3-a	6	6	6	Identical monitoring conditions and six-gate solution.
+10-5-b	12	9	10-3-b	7	6	4	Identical D, S and T order and all eight outputs.

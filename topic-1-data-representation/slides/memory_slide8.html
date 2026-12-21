@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>图像文件大小计算</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=Roboto:wght@400;700&display=swap');
 
     body, html {
       margin: 0;
@@ -25,7 +24,7 @@
       background: linear-gradient(135deg, #eef2f7 0%, #dbe6f2 100%);
       display: flex;
       flex-direction: column;
-      padding: 30px 40px;
+      padding: 18px 32px;
       box-sizing: border-box;
       overflow: hidden;
       animation: fadeIn 0.8s ease-in-out;
@@ -53,11 +52,11 @@
     .formula-card {
       background-color: #283593;
       color: white;
-      padding: 15px;
+      padding: 10px;
       border-radius: 12px;
       text-align: center;
       box-shadow: 0 4px 15px rgba(40, 53, 147, 0.2);
-      margin-bottom: 20px;
+      margin-bottom: 13px;
       font-size: 22px;
       font-weight: bold;
     }
@@ -69,14 +68,14 @@
     .content-grid {
       display: flex;
       flex: 1;
-      gap: 20px;
+      gap: 14px;
       min-height: 0;
     }
 
     .column {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 14px;
     }
 
     .left-column {
@@ -90,7 +89,7 @@
     .card {
       background-color: #ffffff;
       border-radius: 12px;
-      padding: 18px 22px;
+      padding: 12px 18px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
       border: 1px solid #e0e0e0;
       display: flex;
@@ -121,7 +120,7 @@
       margin: 0;
       padding-left: 20px;
       font-size: 15px;
-      line-height: 1.7;
+      line-height: 1.4;
       color: #37474f;
       flex-grow: 1;
     }
@@ -137,14 +136,14 @@
     }
     .card ul li .sub-list li {
       font-size: 14px;
-      margin-top: 4px;
-      margin-bottom: 4px;
+      margin-top: 2px;
+      margin-bottom: 2px;
     }
 
     #steps-card p {
-        margin: 0 0 8px 0;
+        margin: 0 0 5px;
         font-size: 15px;
-        line-height: 1.7;
+        line-height: 1.4;
         color: #37474f;
     }
     #steps-card p strong {
@@ -159,14 +158,23 @@
     #example-card {
         flex-grow: 1;
     }
-    #example-card img {
-        width: 100%;
-        max-height: 100px;
-        object-fit: cover;
-        border-radius: 8px;
-        margin-bottom: 12px;
-        border: 1px solid #ccc;
+    .pixel {
+        display: flex;
+        gap: 10px;
+        font-size: 16px;
+        justify-content: center;
+        margin: 8px 0 16px;
     }
+    .pixel span {
+        flex: 1;
+        text-align: center;
+        padding: 12px 0;
+        border-radius: 5px;
+        color: #982e44;
+        background: #fff0f0;
+    }
+    .pixel span:nth-child(2) {color: #146039; background: #e4f7ed}
+    .pixel span:nth-child(3) {color: #214c90; background: #e1edff}
     .problem-desc {
         background-color: #f1f8e9;
         border-left: 4px solid #7cb342;
@@ -181,14 +189,14 @@
     }
     .solution-methods {
         display: flex;
-        gap: 20px;
+        gap: 14px;
         margin-top: 10px;
         flex-grow: 1;
     }
     .method {
         flex: 1;
         background: #f8f9fa;
-        padding: 15px;
+        padding: 10px;
         border-radius: 8px;
         font-size: 14.5px;
         line-height: 1.8;
@@ -199,7 +207,7 @@
         color: #0d47a1;
     }
     .method p {
-        margin: 0 0 8px 0;
+        margin: 0 0 5px;
     }
     .final-answer {
         text-align: center;
@@ -231,7 +239,7 @@
     </div>
 
     <div class="formula-card">
-      <span class="icon">📷</span>图像文件大小 = 宽度 × 高度 × 色彩深度
+      <span class="icon">📷</span>未压缩像素数据量（bits）= 宽度 × 高度 × 色彩深度
     </div>
 
     <div class="content-grid">
@@ -267,27 +275,28 @@
       <div class="column right-column">
         <div class="card" id="example-card">
           <h2><span class="icon">📈</span>实际计算示例 <span class="subtitle">/ Practical Example</span></h2>
-          <img src="images/calculation_example.jpg" alt="Calculation example visual">
+          <p>一个 24 位像素 / One 24-bit RGB pixel = 3 bytes</p>
+          <p class="pixel"><span>红 R · 8 bits</span> <span>绿 G · 8 bits</span> <span>蓝 B · 8 bits</span></p>
           <div class="problem-desc">
-            <strong>问题/Problem:</strong> 查找宽度500、高度500的位图图像的大小，色彩深度为24位。
-            Find the size of a 500x500 bitmap image with a 24-bit color depth.
+            <strong>问题/Problem:</strong> 计算 500 × 500、24 位色的未压缩像素数据大小。
+            Find the size of the uncompressed pixel data in KiB.
           </div>
           <div class="solution-methods">
             <div class="method">
               <h3>方法一 / Method 1:</h3>
               <p>1. (500×500×24) = <code>6,000,000</code> bits</p>
               <p>2. 6,000,000 ÷ 8 = <code>750,000</code> bytes</p>
-              <p>3. 750,000 ÷ 1024 = <code>732.42</code> KiB</p>
+              <p>3. 750,000 ÷ 1024 ≈ <code>732.42</code> KiB</p>
             </div>
             <div class="method">
               <h3>方法二 / Method 2:</h3>
               <p>1. 24 bits = 3 bytes</p>
               <p>2. (500×500×3) = <code>750,000</code> bytes</p>
-              <p>3. 750,000 ÷ 1024 ≈ <code>732</code> KiB</p>
+              <p>3. 750,000 ÷ 1024 ≈ <code>732.42</code> KiB</p>
             </div>
           </div>
           <div class="final-answer">
-            答案 / Answer: ≈ 732 KiB
+            保留两位小数 / Answer (2 d.p.) ≈ 732.42 KiB
           </div>
         </div>
       </div>

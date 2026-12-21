@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><script src="assets/classroom-access.js" data-protected></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study room · IGCS0478</title>
+<link rel="stylesheet" href="assets/course.css">
+<link rel="stylesheet" href="assets/study.css">
+<link rel="stylesheet" href="assets/analytics.css">
+<script defer src="assets/study-progress.js"></script>
+<script defer src="assets/study.js"></script>
+<script defer src="assets/analytics-config.js"></script><script defer src="assets/analytics.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/course-directory.js" defer></script><script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#learn">Skip to practice</a>
+<header><div class="wrap head">
+<a class="brand" href="index.html"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#163b52"/><path d="m9 12 6 6-6 6" fill="none" stroke="#93edd3" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 24h9" stroke="white" stroke-width="2.7" stroke-linecap="round"/></svg> IGCS0478</a>
+<nav aria-label="Course navigation"><a href="index.html#topics">All topics</a><a href="resource-library.html">Resources</a><a href="question-index.html">Exam questions</a></nav>
+</div></header>
+<main class="wrap">
+<p id="loading" role="status">Loading study materials…</p>
+<noscript>Enable JavaScript to use flashcards and save marks.</noscript>
+<div id="room" hidden>
+<aside>
+<h2>Study room</h2>
+<nav id="topics" aria-label="Choose a topic"></nav>
+<label id="choose-topic">Topic<select id="switch"></select></label>
+</aside>
+<div id="learn">
+<div class="titles"><div>
+<p class="eyebrow" id="eyebrow"></p>
+<h1 id="title" tabindex="-1"></h1></div>
+<a class="quiet" id="chapter">Overview ↗</a>
+</div>
+<nav class="modes" aria-label="Study tools">
+<a id="cards" data-mode="cards"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="15" height="13" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v9M7 12h7m-7 4h4"/></svg>Flashcards</a>
+<a id="check" data-mode="check"><svg viewBox="0 0 24 24"><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m0 9 3 3 5-6"/><rect x="8" y="3" width="8" height="5" rx="2"/></svg><span class="wide-label">5-question check</span><span class="short-label">5 questions</span></a>
+<a id="mistakes" data-mode="mistakes"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M4 10a8.5 8.5 0 1 1 0 6M12 8v5l3 2"/></svg>My mistakes <span class="count" id="missed" hidden></span></a>
+<a id="quiz"><span class="wide-label">Chapter quiz ↗</span><span class="short-label">Full quiz ↗</span></a>
+</nav>
+<p id="notice" hidden>Browser storage unavailable. Progress lasts only on this page.</p>
+<div id="activity"></div>
+<div class="tools"><a id="glossary">Search glossary ↗</a><a id="exam">Find exam questions ↗</a>
+<details id="manage">
+<summary>Manage progress</summary>
+<p>Card ratings and the last mark for each question stay in this browser. Other people who use this browser can see them. Clear your records before leaving a shared computer. <a href="privacy.html#study">Privacy</a></p>
+<p lang="zh">共用电脑时，请在离开前清除学习记录。不会保存你填写的答案。</p>
+<button data-action="clear" id="clear-topic"></button> <button data-action="clear-all">Clear all topics</button>
+</details></div>
+<p class="fine" id="save-note">Saved on this browser only · <span lang="zh">仅保存在当前浏览器</span></p>
+<p class="sr-only" id="announcement" role="status"></p>
+</div></div>
+</main>
+<template id="gate-NOT"><svg class="diagram" viewBox="0 0 180 100" role="img" aria-label="NOT gate symbol"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M 12 50 H 50"></path><path d="M 50 20 L 110 50 L 50 80 Z"></path><circle cx="116" cy="50" r="6"></circle><path d="M 122 50 H 165"></path></g></svg></template>
+<template id="gate-AND"><svg class="diagram" viewBox="0 0 180 100" role="img" aria-label="AND gate symbol"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M 12 32 H 50 M 12 68 H 50"></path><path d="M 50 20 L 80 20 A 30 30 0 0 1 80 80 L 50 80 Z"></path><path d="M 110 50 H 165"></path></g></svg></template>
+<template id="gate-OR"><svg class="diagram" viewBox="0 0 180 100" role="img" aria-label="OR gate symbol"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M 12 32 H 53 M 12 68 H 53"></path><path d="M 45 20 Q 70 50 45 80 Q 95 80 120 50 Q 95 20 45 20 Z"></path><path d="M 120 50 H 165"></path></g></svg></template>
+<template id="gate-NAND"><svg class="diagram" viewBox="0 0 180 100" role="img" aria-label="NAND gate symbol"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M 12 32 H 50 M 12 68 H 50"></path><path d="M 50 20 L 80 20 A 30 30 0 0 1 80 80 L 50 80 Z"></path><circle cx="116" cy="50" r="6"></circle><path d="M 122 50 H 165"></path></g></svg></template>
+<template id="gate-NOR"><svg class="diagram" viewBox="0 0 180 100" role="img" aria-label="NOR gate symbol"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M 12 32 H 53 M 12 68 H 53"></path><path d="M 45 20 Q 70 50 45 80 Q 95 80 120 50 Q 95 20 45 20 Z"></path><circle cx="126" cy="50" r="6"></circle><path d="M 132 50 H 165"></path></g></svg></template>
+<template id="gate-XOR"><svg class="diagram" viewBox="0 0 180 100" role="img" aria-label="XOR gate symbol"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M 12 32 H 53 M 12 68 H 53"></path><path d="M 45 20 Q 70 50 45 80 Q 95 80 120 50 Q 95 20 45 20 Z"></path><path d="M 36 20 Q 61 50 36 80"></path><path d="M 120 50 H 165"></path></g></svg></template>
+</body></html>

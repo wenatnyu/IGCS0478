@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Open resource · IGCS0478</title>
+<style>
+body{background:#f8f9fc;color:#18223d;font:16px/1.55 system-ui,sans-serif;display:grid;min-height:100svh;place-items:center;margin:0}
+main{width:min(88%,430px)}strong,a{color:#334dc9;font-size:14px}h1{font-size:clamp(23px,5vw,30px);letter-spacing:-.03em;margin:16px 0 8px}p{color:#505e76;margin:0 0 22px}
+</style>
+</head>
+<body>
+<main>
+<strong>IGCS0478 · Computer Science</strong>
+<h1>Page not found</h1>
+<p>Check the link or choose a topic. 请检查链接或返回章节目录。</p>
+<a href="https://wenatnyu.github.io/IGCS0478/">← All topics · 返回首页</a>
+</main>
+<script>
+// Preserve bookmarks to retired documents and slides.
+const root = new URL('/IGCS0478/', location.origin);
+if (location.pathname.startsWith(root.pathname)) {
+  document.querySelector('a').href = root.href;
+  fetch(new URL('scripts/legacy-paths.json', root)).then(r => r.json()).then(paths => {
+    const name = decodeURIComponent(location.pathname.slice(root.pathname.length));
+    if (!Object.hasOwn(paths, name)) return;
+    const target = new URL(paths[name], root);
+    target.search = location.search;
+    target.hash = location.hash;
+    const login = new URL('scripts/classroom-login.html', root);
+    location.replace(name.endsWith('.pdf') ? login.href + '#' + encodeURIComponent(target.href) : target.href);
+  }).catch(() => {});
+}
+</script>
+</body>
+</html>

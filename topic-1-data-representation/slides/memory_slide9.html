@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>声音文件大小计算 / Sound File Size Calculation</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=Roboto:wght@400;700&display=swap');
 
     body, html {
       margin: 0;
@@ -26,7 +25,7 @@
       color: #e0e0e0;
       display: flex;
       flex-direction: column;
-      padding: 40px;
+      padding: 18px 28px;
       box-sizing: border-box;
       overflow: hidden;
       position: relative;
@@ -37,7 +36,7 @@
       font-size: 36px;
       font-weight: 700;
       color: #ffffff;
-      margin: 0 0 30px 0;
+      margin: 0 0 12px;
       animation: fadeInDown 0.8s ease-out;
     }
 
@@ -45,7 +44,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       grid-template-rows: auto 1fr;
-      gap: 25px;
+      gap: 14px;
       flex-grow: 1;
       height: calc(100% - 76px); /* Full height minus title and margin */
     }
@@ -53,7 +52,7 @@
     .card {
       background-color: rgba(44, 58, 94, 0.7);
       border-radius: 12px;
-      padding: 20px;
+      padding: 12px 16px;
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
@@ -70,13 +69,13 @@
     .card-header {
       display: flex;
       align-items: center;
-      margin-bottom: 15px;
+      margin-bottom: 6px;
       border-bottom: 1px solid rgba(128, 151, 255, 0.3);
-      padding-bottom: 10px;
+      padding-bottom: 6px;
     }
 
     .card-header h2 {
-      font-size: 22px;
+      font-size: 19px;
       margin: 0 0 0 12px;
       color: #a0c4ff;
     }
@@ -89,12 +88,12 @@
 
     .card-body {
       font-size: 15px;
-      line-height: 1.7;
+      line-height: 1.35;
       color: #c0d3f0;
     }
 
     .card-body p {
-      margin: 0 0 10px 0;
+      margin: 0 0 6px;
     }
     
     .card-body p:last-child {
@@ -116,7 +115,7 @@
     .parameter-list, .example-list {
         list-style: none;
         padding-left: 0;
-        margin-top: 10px;
+        margin: 6px 0;
     }
 
     .parameter-list li, .example-list li {
@@ -147,31 +146,23 @@
     .card-body h3 {
       font-size: 16px;
       color: #bbf7d0;
-      margin: 15px 0 5px 0;
+      margin: 6px 0 4px;
     }
     
     .calculation-steps .step {
-        margin-bottom: 12px;
+        margin-bottom: 7px;
     }
 
     .calculation-steps .step strong {
         color: #fde68a;
     }
 
-    .calculation-steps img {
-        display: block;
-        max-width: 160px;
-        border-radius: 8px;
-        margin-top: 10px;
-        border: 2px solid rgba(128, 151, 255, 0.3);
-    }
-    
     .practical-examples .calculation-step {
       font-family: 'Roboto Mono', monospace, 'Noto Sans SC';
-      font-size: 13px;
-      line-height: 1.6;
+      font-size: 15px;
+      line-height: 1.3;
       background: rgba(0,0,0,0.15);
-      padding: 4px 8px;
+      padding: 2px 8px;
       border-radius: 4px;
       margin-top: 4px;
     }
@@ -203,16 +194,16 @@
       <div class="card">
         <div class="card-header">
           <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55c-2.21 0-4 1.79-4 4s1.79 4 4 4s4-1.79 4-4V7h4V3h-6z"/></svg>
-          <h2>基本公式 / Basic Formulas</h2>
+          <h2>未压缩音频 / Uncompressed audio</h2>
         </div>
         <div class="card-body">
           <h3>🎵 单声道音频 / Mono Audio:</h3>
-          <p>文件大小 = 采样率 × 采样分辨率 × 时间长度
-            <span class="formula">File Size = Sample Rate × Sample Resolution × Time Length</span>
+          <p>总位数 = 采样率 × 采样分辨率 × 秒数
+            <span class="formula">Total bits = Hz × bits per sample × seconds</span>
           </p>
           <h3>🎶 立体声音频 / Stereo Audio:</h3>
-          <p>文件大小 = 采样率 × 采样分辨率 × 时间长度 × 2
-            <span class="formula">File Size = Sample Rate × Sample Resolution × Time Length × 2</span>
+          <p>总位数 = 采样率 × 采样分辨率 × 秒数 × 2
+            <span class="formula">Total bits = Hz × bits per sample × seconds × 2</span>
           </p>
         </div>
       </div>
@@ -231,7 +222,7 @@
           </div>
           <div class="step">
             <p><strong>3. 单位转换 / Unit conversion:</strong><br>字节(Bytes) = 总位数 ÷ 8<br>KiB = 字节 ÷ 1024</p>
-            <img src="images/units_infographic.jpg" alt="Unit Conversion Infographic">
+            <p class="formula">1 MiB = 1024 KiB = 1,048,576 B</p>
           </div>
         </div>
       </div>
@@ -261,20 +252,20 @@
       <div class="card">
         <div class="card-header">
           <svg class="icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
-          <h2>实际计算示例 / Practical Examples</h2>
+          <h2>结果保留两位小数 / Round only the final results to 2 d.p.</h2>
         </div>
         <div class="card-body practical-examples">
           <h3>示例1 - 单声道 / Example 1 - Mono</h3>
-          <p>问题: 3分钟单声道音频, 44.1kHz采样率, 16-bit分辨率</p>
+          <p>3 min = 180 s · 44.1 kHz · 16 bits per sample</p>
           <div class="calculation-step">44,100 × 16 × 180s × 1 = 127,008,000 bits</div>
           <div class="calculation-step">127,008,000 ÷ 8 = 15,876,000 bytes</div>
-          <div class="calculation-step">15,876,000 ÷ 1024 ÷ 1024 = <span class="highlight">15.1 MiB</span></div>
+          <div class="calculation-step">15,876,000 ÷ 1024 ÷ 1024 ≈ <span class="highlight">15.14 MiB</span></div>
 
           <h3>示例2 - 立体声 / Example 2 - Stereo</h3>
-          <p>问题: 1分钟立体声音频, 48kHz采样率, 24-bit分辨率</p>
+          <p>1 min = 60 s · 48 kHz · 24 bits per sample</p>
           <div class="calculation-step">48,000 × 24 × 60s × 2 = 138,240,000 bits</div>
           <div class="calculation-step">138,240,000 ÷ 8 = 17,280,000 bytes</div>
-          <div class="calculation-step">17,280,000 ÷ 1024 ÷ 1024 = <span class="highlight">16.5 MiB</span></div>
+          <div class="calculation-step">17,280,000 ÷ 1024 ÷ 1024 ≈ <span class="highlight">16.48 MiB</span></div>
         </div>
       </div>
 

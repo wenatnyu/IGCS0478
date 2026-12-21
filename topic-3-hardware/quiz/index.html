@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head><script src="../../assets/classroom-access.js" data-protected></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topic 3 · Hardware | IGCS0478 classroom quiz</title>
+  <link rel="stylesheet" href="../../assets/unit-quiz.css">
+  <link rel="stylesheet" href="../../assets/analytics.css">
+  <script src="../../assets/study-progress.js" defer></script>
+  <script src="../../assets/unit-quiz.js" defer></script>
+  <script src="../../assets/analytics-config.js" defer></script>
+  <script src="../../assets/analytics.js" defer></script>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/course-directory.js" defer></script><script src="../../assets/site.js" defer></script>
+</head>
+<body data-topic="3">
+  <a class="skip" href="#questions">Skip to questions</a>
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <a id="hub" href="../topic-3-overview.html">← Back to Topic 3</a>
+        <a href="../../study.html?topic=3">Flashcards</a>
+        <a href="../../study.html?topic=3&amp;mode=mistakes">My mistakes</a>
+        <button id="print" type="button">Print blank quiz</button>
+      </div>
+      <p class="eyebrow">IGCS0478 &nbsp; / &nbsp; Paper 1 &nbsp; / &nbsp; Topic 3</p>
+      <h1>Hardware</h1>
+      <p class="meta">Classroom practice &nbsp; · &nbsp; 10 questions &nbsp; · &nbsp; 42 marks &nbsp; · &nbsp; 45 min</p>
+      <p class="print-only">Name ______________________________________ &nbsp; Date ___________________</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <aside aria-label="Progress">
+      <div class="score-bar">
+        <strong id="status" role="status"></strong>
+        <span id="progress-text"></span>
+      </div>
+      <progress max="10" value="0" aria-label="Questions marked"></progress>
+      <div id="breakdown"></div>
+      <nav aria-label="Jump to a question" id="jump"></nav>
+      <button class="finish" type="button">Check answers &amp; review</button>
+      <div class="review-tools">
+        <a class="retry" href="?retry=1" hidden>Retry mistakes</a>
+        <a class="full-quiz" href="index.html" hidden>Full quiz</a>
+        <p id="storage-note"></p>
+      </div>
+    </aside>
+    <div class="paper">
+      <div class="intro">
+        <p>Write your answers here or on paper. Open each marking guide and tick only the points you made. Equivalent wording counts.</p>
+        <p lang="zh-Hans">保留原 10 道课堂题。每个得分点计 1 分。先作答，再对照参考答案勾选，自评总分为 42 分。</p>
+      </div>
+      <noscript>Enable JavaScript to load the quiz and check your answers.</noscript>
+      <div id="questions"></div>
+      <div class="end">
+        <button class="finish" type="button">Check answers &amp; review</button>
+        <a href="#jump">Back to progress ↑</a>
+      </div>
+      <section id="results" hidden tabindex="-1" aria-labelledby="results-title">
+        <h2 id="results-title">Your results</h2>
+        <div id="report"></div>
+        <div class="report-actions">
+          <a class="retry" href="?retry=1" hidden>Retry mistakes</a>
+          <a class="full-quiz" href="index.html" hidden>Full quiz</a>
+          <a href="../../study.html?topic=3&amp;mode=mistakes">My mistakes</a>
+        </div>
+        <div class="end">
+          <button type="button" id="restart">Start again</button>
+          <a href="../topic-3-overview.html">Back to Topic 3 →</a>
+        </div>
+      </section>
+      <p class="reminder">Your answers stay on this page. Reloading clears them. Manage progress in <a href="../../study.html?topic=3&amp;mode=mistakes">My mistakes</a>.</p>
+    </div>
+  </main>
+  <footer></footer>
+  <script id="quiz-data" type="application/json">
+[
+  {
+    "section": "CPU and embedded systems",
+    "lesson": "3.1",
+    "prompt": "Explain the role of the CPU in a computer system.",
+    "marks": 2,
+    "points": [
+      "It fetches and executes instructions to process data, for example by doing arithmetic or making comparisons.",
+      "It controls and coordinates other components by sending control signals."
+    ],
+    "tip": "Give one example of processing and one way the CPU coordinates other components."
+  },
+  {
+    "section": "CPU and embedded systems",
+    "lesson": "3.1",
+    "prompt": "State the purpose of each register. Cover the PC, MAR, MDR and CIR.",
+    "marks": 4,
+    "points": [
+      "The program counter (PC) holds the address of the next instruction to fetch.",
+      "The memory address register (MAR) holds the address of the memory location being accessed.",
+      "The memory data register (MDR) holds data or instructions being transferred to or from memory.",
+      "The current instruction register (CIR) holds the instruction being decoded or executed."
+    ],
+    "tip": "Separate registers that hold addresses from those that hold data or instructions. Then identify which address or instruction each holds."
+  },
+  {
+    "section": "CPU and embedded systems",
+    "lesson": "3.1",
+    "prompt": "Describe one fetch–decode–execute cycle. Include the PC, MAR, MDR, CIR and control unit (CU).",
+    "marks": 6,
+    "points": [
+      "Fetch. Copy the address of the next instruction from the PC to the MAR.",
+      "The address travels along the address bus and the CU sends a memory read signal on the control bus.",
+      "During the fetch, the PC advances to the next sequential instruction address.",
+      "The instruction travels from memory along the data bus into the MDR. To finish the fetch, the CPU copies it from the MDR to the CIR.",
+      "Decode. The CU interprets the instruction in the CIR to determine the operation and any operands.",
+      "Execute. The CU sends the required control signals, for example directing the ALU to add two values."
+    ],
+    "tip": "Trace the address to memory, then follow the instruction from the MDR to the CIR during fetch. During decode, explain what the CU does with the instruction."
+  },
+  {
+    "section": "CPU and embedded systems",
+    "lesson": "3.1",
+    "prompt": "Explain how clock speed, cache size and the number of cores can each affect CPU performance. Give two linked points for each factor.",
+    "marks": 6,
+    "points": [
+      "A higher clock speed means more clock cycles per second.",
+      "For the same workload and cycles per instruction, more instructions can finish per second.",
+      "A larger cache can hold more frequently used data and instructions close to the CPU.",
+      "More cache hits can reduce the time spent waiting for slower RAM.",
+      "More cores can execute separate tasks or threads in parallel.",
+      "The speed benefit depends on whether the software can divide its work among those cores."
+    ],
+    "tip": "Link each hardware change to a performance effect. Consider whether the workload can run in parallel."
+  },
+  {
+    "section": "CPU and embedded systems",
+    "lesson": "3.1",
+    "prompt": "Give three typical characteristics of an embedded system.",
+    "marks": 3,
+    "points": [
+      "It performs a dedicated function or a narrow set of related functions.",
+      "It forms part of a larger device such as a washing machine.",
+      "It often has a limited user interface or works without one.",
+      "Its hardware is often designed to use little power.",
+      "It often has limited memory or processing capacity chosen for its assigned task."
+    ],
+    "tip": "Choose three distinct characteristics. A device name alone does not describe a characteristic."
+  },
+  {
+    "section": "Input and output",
+    "lesson": "3.2",
+    "prompt": "A supermarket has installed self-checkouts. Each product has a printed line barcode. Identify a suitable input device and explain your choice.",
+    "marks": 2,
+    "points": [
+      "Use a barcode scanner.",
+      "It reads the product identifier directly from the bars, reducing manual typing errors or speeding up lookup."
+    ],
+    "tip": "Name the device and link its use to the checkout. What would the operator otherwise type?"
+  },
+  {
+    "section": "Input and output",
+    "lesson": "3.2",
+    "prompt": "Compare a resistive touch screen with a capacitive touch screen. Explain how each detects touch and what this means for a user wearing ordinary insulating gloves.",
+    "marks": 4,
+    "points": [
+      "On a resistive screen, pressure brings two conductive layers into contact.",
+      "A gloved finger can apply this pressure without conducting electricity.",
+      "A capacitive screen detects a change in capacitance caused by a conductive object such as a finger.",
+      "Thick insulating gloves can prevent detection. A compatible conductive stylus or glove can work."
+    ],
+    "tip": "Describe each detection method, then explain what the insulating glove changes in each case."
+  },
+  {
+    "section": "Data storage",
+    "lesson": "3.3",
+    "prompt": "Compare RAM with ROM. Refer to power loss, how contents can be changed and what each memory stores.",
+    "marks": 4,
+    "points": [
+      "RAM is volatile. ROM retains its contents without power.",
+      "RAM is routinely read and written during operation. ROM is normally only read in everyday use.",
+      "RAM holds programs and data currently in use.",
+      "ROM can hold firmware such as the instructions needed to start the computer."
+    ],
+    "tip": "Compare both memories under the same headings. What survives a power cut, what can be changed and what is stored?"
+  },
+  {
+    "section": "Data storage",
+    "lesson": "3.3",
+    "prompt": "Explain how data is stored and read on a magnetic hard disk, an optical disc and a flash solid-state drive. Give two points per device.",
+    "marks": 6,
+    "points": [
+      "A hard disk stores bits as magnetic patterns on spinning platters divided into tracks and sectors.",
+      "A read/write head detects these patterns and can change the magnetisation to write data.",
+      "A pressed optical disc contains a pattern of pits and lands along a track.",
+      "A laser and detector read changes in reflected light to recover the bit pattern.",
+      "An SSD stores information as electrical charge in flash memory cells.",
+      "The stored charge changes the voltage needed to make a transistor conduct, so the controller can determine the stored value electronically."
+    ],
+    "tip": "For each device, describe the physical state that stores a bit and how the drive senses it."
+  },
+  {
+    "section": "Network hardware",
+    "lesson": "3.4",
+    "prompt": "Explain the difference between a MAC address and an IP address. Include how each is assigned, where each is used and one role of a router.",
+    "marks": 5,
+    "points": [
+      "A network interface usually has a factory-assigned MAC address.",
+      "A MAC address identifies a network interface when frames are delivered on a local link.",
+      "An IP address is assigned or configured for the network, for example by DHCP or manual configuration.",
+      "The IP address identifies the interface on an IP network and supports routing between networks. It can change when joining a different network.",
+      "A router forwards packets towards their destination using the destination IP address."
+    ],
+    "tip": "For each address, describe who assigns it and where it is used. Explain how a router chooses where to forward a packet."
+  }
+]
+  </script>
+</body>
+</html>

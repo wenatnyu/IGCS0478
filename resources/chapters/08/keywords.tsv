@@ -18,8 +18,8 @@ nesting	the inclusion of one type of code construct inside another
 procedure	a set of programming statements grouped together under a single name that can be called to perform a task in a program, rather than including a copy of the code every time the task is performed
 function	a set of programming statements grouped together under a single name which can be called to perform a task in a program, rather than including a copy of the code every time; just like a procedure except a function will return a value back to the main program
 parameters	the variables in a procedure or function declaration that store the values of the arguments passed from the main program to a procedure or function
-MOD	an arithmetic operator that returns the remainder of a division; different languages use different symbols for this operation
-DIV	an arithmetic operator that returns the quotient (whole number part) of a division; different languages use different symbols for this operation
+MOD	MOD(a, b) returns the remainder when a is divided by b. For example, MOD(17, 5) = 2.
+DIV	DIV(a, b) returns the quotient (whole number part) when a is divided by b. For example, DIV(17, 5) = 3.
 ROUND	a library routine that rounds a value to a given number of decimal places
 RANDOM	a library routine that generates a random number
 array	a data structure containing several elements of the same data type; these elements can be accessed using the same identifier name

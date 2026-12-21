@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MIDI Format Introduction</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
 
     body {
       margin: 0;
@@ -226,7 +225,7 @@
         <div class="section">
           <h2>MIDI全称</h2>
           <p>Musical Instrument Digital Interface</p>
-          <p class="subtext">音乐乐器数字接口</p>
+          <p class="subtext">乐器数字接口</p>
         </div>
 
         <div class="section">
@@ -245,14 +244,14 @@
               <span class="feature-number">1</span>
               <div>
                 <strong>指令存储方式</strong>
-                <p class="subtext">存储为一系列指令而非实际音乐音符 / Stored as a series of instructions, not actual music notes</p>
+                <p class="subtext">记录音符、力度和时序 / Stores note events, velocity and timing.</p>
               </div>
             </li>
             <li>
               <span class="feature-number">2</span>
               <div>
-                <strong>8位串行传输</strong>
-                <p class="subtext">使用8位串行传输（异步） / Uses 8-bit serial transmission (asynchronous)</p>
+                <strong>传统 MIDI 连接</strong>
+                <p class="subtext">传统 MIDI 接口按字节异步串行传输 / Classic MIDI sends bytes asynchronously.</p>
               </div>
             </li>
             <li>
@@ -268,7 +267,7 @@
         <div class="section">
             <h2>优势 / ADVANTAGES</h2>
             <ul class="advantages">
-                <li>文件尺寸小 / Small file size</li>
+                <li>事件文件通常较小 / Usually small event files</li>
                 <li>可编辑性强 / Highly editable</li>
                 <li>跨平台兼容 / Cross-platform compatibility</li>
             </ul>

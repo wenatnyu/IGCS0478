@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-09",
+  "updated": "2026-12-22",
   "chapters": [
     {
       "number": 1,
@@ -53,6 +53,26 @@
               ],
               "note": "Hodder, printed pages 2–3, 7. Whole original pages retained. Shared boundary pages may include neighbouring material. Binary/denary foundations plus hexadecimal definition on p7; selected whole pages include conversion exercises."
             }
+          ],
+          "practice": [
+            {
+              "code": "1.1",
+              "name": "Number systems"
+            }
+          ],
+          "syllabus": [
+            "1.1"
+          ],
+          "questions": [
+            "m2412-1a",
+            "s2412-3b(ii)",
+            "s2411-2a",
+            "w2511-1a",
+            "w2512-1a",
+            "w2512-1b",
+            "s2313-1e",
+            "s2313-1f",
+            "m2512-1a"
           ]
         },
         {
@@ -94,11 +114,32 @@
               ],
               "note": "Hodder, printed pages 3–12. Whole original pages retained. Shared boundary pages may include neighbouring material."
             }
+          ],
+          "practice": [
+            {
+              "code": "1.1",
+              "name": "Number systems"
+            }
+          ],
+          "syllabus": [
+            "1.1"
+          ],
+          "questions": [
+            "s2512-1c",
+            "s2513-1c(i)",
+            "s2511-2c(i)",
+            "s2511-2c(ii)",
+            "w2512-1c",
+            "s2513-1c(ii)",
+            "w2512-1d",
+            "s2213-2a",
+            "m2612-6a",
+            "m2612-6b"
           ]
         },
         {
           "title": "1.3 Binary Calculations",
-          "description": "Performing arithmetic operations in binary including addition, subtraction, multiplication, and division techniques.",
+          "description": "Add binary numbers, identify overflow and trace logical shifts. Read and write signed integers in two’s complement.",
           "links": [
             {
               "label": "View Presentation",
@@ -135,6 +176,26 @@
               ],
               "note": "Hodder, printed pages 15–25. Whole original pages retained. Shared boundary pages may include neighbouring material."
             }
+          ],
+          "practice": [
+            {
+              "code": "1.1",
+              "name": "Number systems"
+            }
+          ],
+          "syllabus": [
+            "1.1"
+          ],
+          "questions": [
+            "w2511-1e",
+            "s2512-1f",
+            "w2512-2b",
+            "w2412-3d(i)",
+            "m2412-8c",
+            "w2313-2d",
+            "s2512-1g",
+            "s2513-1d",
+            "m2612-6e"
           ]
         },
         {
@@ -176,6 +237,25 @@
               ],
               "note": "Hodder, printed pages 12–15. Whole original pages retained. Shared boundary pages may include neighbouring material."
             }
+          ],
+          "practice": [
+            {
+              "code": "1.1",
+              "name": "Number systems"
+            }
+          ],
+          "syllabus": [
+            "1.1"
+          ],
+          "questions": [
+            "s2511-2b(ii)",
+            "w2513-1c(ii)",
+            "w2513-1c(iii)",
+            "w2211-3e",
+            "s2413-3c",
+            "s2212-2b",
+            "1.1-9-b",
+            "1.1-9-c"
           ]
         },
         {
@@ -217,11 +297,31 @@
               ],
               "note": "Hodder, printed pages 25–31. Whole original pages retained. Shared boundary pages may include neighbouring material."
             }
+          ],
+          "practice": [
+            {
+              "code": "1.2",
+              "name": "Text, sound and images"
+            }
+          ],
+          "syllabus": [
+            "1.2"
+          ],
+          "questions": [
+            "w2511-3a",
+            "w2413-2d(ii)",
+            "m2412-1b(iii)",
+            "s2511-3",
+            "s2512-2c(ii)",
+            "s2513-1e",
+            "m2412-1c(i)",
+            "w2311-5a",
+            "w2513-5a"
           ]
         },
         {
           "title": "1.6 Computer Memory Measurement",
-          "description": "Units of memory measurement in computer systems from bits and bytes to larger storage units and their relationships.",
+          "description": "Convert between bits, bytes, KiB and MiB. The PMT 1.3 set focuses on compression. For unit conversions, try the chapter quiz.",
           "links": [
             {
               "label": "View Presentation",
@@ -258,11 +358,33 @@
               ],
               "note": "Hodder, printed pages 32–34. Whole original pages retained. Shared boundary pages may include neighbouring material."
             }
+          ],
+          "practice": [
+            {
+              "code": "1.3",
+              "name": "Data storage and compression"
+            }
+          ],
+          "syllabus": [
+            "1.3"
+          ],
+          "questions": [
+            "s2511-1a",
+            "s2512-2b(ii)",
+            "w2513-5b",
+            "w2513-5c",
+            "s2511-1b",
+            "w2511-3b(i)",
+            "w2511-3b(ii)",
+            "s2412-1d",
+            "w2412-2c",
+            "m2612-1a",
+            "m2612-1b"
           ]
         },
         {
-          "title": "1.7 File Types",
-          "description": "Common file formats and types in computer systems including their structures, extensions, and uses.",
+          "title": "1.7 File Types · Extension",
+          "description": "Connect the formats in syllabus 1.2 with storage and compression in 1.3. Use both question sets for this extension lesson.",
           "links": [
             {
               "label": "View Presentation",
@@ -304,7 +426,30 @@
               "note": "Hodder, printed pages 35. Whole original pages retained. Shared boundary pages may include neighbouring material. MP3, MP4 and JPEG examples are discussed together on printed p35; the page also starts lossless compression."
             }
           ],
-          "reading_note": "Cambridge reading covers related file formats and compression; Hodder includes MP3, MP4 and JPEG."
+          "reading_note": "Cambridge reading covers related file formats and compression; Hodder includes MP3, MP4 and JPEG.",
+          "practice": [
+            {
+              "code": "1.2",
+              "name": "Text, sound and images"
+            },
+            {
+              "code": "1.3",
+              "name": "Data storage and compression"
+            }
+          ],
+          "syllabus": [
+            "1.2",
+            "1.3"
+          ],
+          "questions": [
+            "s2211-1a(i)",
+            "s2213-6a",
+            "m2212-2a",
+            "1.3-8",
+            "s2213-6b",
+            "1.3-5-b(ii)",
+            "1.3-5-b(i)"
+          ]
         },
         {
           "title": "1.8 Data Compression",
@@ -345,11 +490,77 @@
               ],
               "note": "Hodder, printed pages 34–37. Whole original pages retained. Shared boundary pages may include neighbouring material."
             }
+          ],
+          "practice": [
+            {
+              "code": "1.3",
+              "name": "Data storage and compression"
+            }
+          ],
+          "syllabus": [
+            "1.3"
+          ],
+          "questions": [
+            "w2412-2d(i)",
+            "w2413-2b",
+            "w2411-1b(i)",
+            "w2511-2a",
+            "w2311-5c",
+            "s2312-3b(ii)",
+            "m2512-2c(i)",
+            "m2512-2c(ii)"
           ]
         }
       ],
-      "extras": [],
-      "materials": []
+      "extras": [
+        {
+          "title": "Keywords Review",
+          "description": "Search the chapter vocabulary and check definitions in context.",
+          "links": [
+            {
+              "label": "Online glossary · 31 terms",
+              "href": "keywords.html",
+              "icon": "vocabulary"
+            }
+          ]
+        },
+        {
+          "title": "Interactive Quiz",
+          "description": "10 questions · 10 marks · 15 min. Convert values, trace overflow and calculate media file sizes.",
+          "links": [
+            {
+              "label": "Take the quiz",
+              "href": "quiz/index.html",
+              "icon": "practice"
+            }
+          ]
+        }
+      ],
+      "materials": [],
+      "routes": {
+        "learn": "topic-1-data-representation/topic-1-overview.html",
+        "revise": "topic-1-data-representation/keywords.html",
+        "practise": "topic-1-data-representation/quiz/index.html",
+        "teach": "topic-1-data-representation/topic-1-overview.html#teaching"
+      },
+      "term_count": 31,
+      "teaching": [
+        {
+          "label": "Editable PPTX",
+          "href": "../resources/chapters/01/classroom.pptx",
+          "icon": "download"
+        }
+      ],
+      "deck_sections": {
+        "1.1": 3,
+        "1.2": 5,
+        "1.3": 7,
+        "1.4": 10,
+        "1.5": 12,
+        "1.6": 15,
+        "1.7": 18,
+        "1.8": 20
+      }
     },
     {
       "number": 2,
@@ -395,6 +606,28 @@
               ],
               "note": "Hodder, printed pages 45–52. Whole original pages retained. Shared boundary pages may include neighbouring material. Includes data packets, packet switching and transmission types; the final page also starts USB."
             }
+          ],
+          "practice": [
+            {
+              "code": "2.1",
+              "name": "Types and methods of data transmission"
+            }
+          ],
+          "syllabus": [
+            "2.1"
+          ],
+          "questions": [
+            "w2513-3a",
+            "s2511-4c(i)",
+            "s2511-4c(ii)",
+            "m2512-2d(i)",
+            "w2513-3b(i)",
+            "w2513-3b(ii)",
+            "s2511-4a(i)",
+            "s2511-4a(ii)",
+            "m2512-2d(ii)",
+            "m2612-7a",
+            "m2612-7b"
           ]
         },
         {
@@ -436,6 +669,25 @@
               ],
               "note": "Hodder, printed pages 52–53. Whole original pages retained. Shared boundary pages may include neighbouring material."
             }
+          ],
+          "practice": [
+            {
+              "code": "2.1",
+              "name": "Types and methods of data transmission"
+            }
+          ],
+          "syllabus": [
+            "2.1"
+          ],
+          "questions": [
+            "2.1-2-a",
+            "2.1-16-a",
+            "w2512-5c(i)",
+            "w2512-5c(ii)",
+            "w2512-5c(iii)",
+            "2.1-19-b",
+            "m2612-3c(i)",
+            "m2612-3c(ii)"
           ]
         },
         {
@@ -477,6 +729,25 @@
               ],
               "note": "Hodder, printed pages 54–62. Whole original pages retained. Shared boundary pages may include neighbouring material."
             }
+          ],
+          "practice": [
+            {
+              "code": "2.2",
+              "name": "Methods of error detection"
+            }
+          ],
+          "syllabus": [
+            "2.2"
+          ],
+          "questions": [
+            "s2513-7a",
+            "s2512-3c(iii)",
+            "w2412-5a",
+            "s2511-4b(i)",
+            "w2413-2f(i)",
+            "w2313-5c",
+            "s2513-7b",
+            "m2612-7c(ii)"
           ]
         },
         {
@@ -518,11 +789,73 @@
               ],
               "note": "Hodder, printed pages 63–68. Whole original pages retained. Shared boundary pages may include neighbouring material."
             }
+          ],
+          "practice": [
+            {
+              "code": "2.3",
+              "name": "Encryption"
+            }
+          ],
+          "syllabus": [
+            "2.3"
+          ],
+          "questions": [
+            "m2412-7a(i)",
+            "w2511-2e(i)",
+            "w2511-2e(ii)",
+            "s2412-2c(i)",
+            "s2511-6a",
+            "s2511-6b",
+            "w2413-2g(ii)",
+            "w2413-2g(iii)"
           ]
         }
       ],
-      "extras": [],
-      "materials": []
+      "extras": [
+        {
+          "title": "Keywords Review",
+          "description": "Search the chapter vocabulary and check definitions in context.",
+          "links": [
+            {
+              "label": "Online glossary · 37 terms",
+              "href": "keywords.html",
+              "icon": "vocabulary"
+            }
+          ]
+        },
+        {
+          "title": "Interactive Quiz",
+          "description": "10 questions · 10 marks · 12 min. Choose a transmission method and trace parity checks and ARQ.",
+          "links": [
+            {
+              "label": "Take the quiz",
+              "href": "quiz/index.html",
+              "icon": "practice"
+            }
+          ]
+        }
+      ],
+      "materials": [],
+      "routes": {
+        "learn": "topic-2-data-transmission/topic-2-overview.html",
+        "revise": "topic-2-data-transmission/keywords.html",
+        "practise": "topic-2-data-transmission/quiz/index.html",
+        "teach": "topic-2-data-transmission/topic-2-overview.html#teaching"
+      },
+      "term_count": 37,
+      "teaching": [
+        {
+          "label": "Editable PPTX",
+          "href": "../resources/chapters/02/classroom.pptx",
+          "icon": "download"
+        }
+      ],
+      "deck_sections": {
+        "2.1": 3,
+        "2.2": 7,
+        "2.3": 9,
+        "2.4": 14
+      }
     },
     {
       "number": 3,
@@ -545,7 +878,7 @@
               "supplementary": true
             },
             {
-              "label": "Worksheet",
+              "label": "Worksheet 3.1 · Little Man Computer",
               "href": "homework/igcse_compsci_2ed_tr_worksheet_3.1.pdf",
               "icon": "worksheet"
             }
@@ -579,6 +912,26 @@
               ],
               "note": "Hodder, printed pages 75–87. Whole original pages retained. Shared boundary pages may include neighbouring material."
             }
+          ],
+          "syllabus": [
+            "3.1"
+          ],
+          "questions": [
+            "w2511-1g",
+            "w2513-2a",
+            "w2513-2b(i)",
+            "s2513-3c",
+            "3.1-11",
+            "w2512-4a",
+            "w2512-4b",
+            "w2512-4c",
+            "w2511-6a"
+          ],
+          "practice": [
+            {
+              "code": "3.1",
+              "name": "Computer Architecture"
+            }
           ]
         },
         {
@@ -597,9 +950,10 @@
               "supplementary": true
             },
             {
-              "label": "Worksheet",
-              "href": "homework/igcse_compsci_2ed_tr_worksheet_3.2.pdf",
-              "icon": "worksheet"
+              "label": "Worksheet · Input & output devices",
+              "href": "homework/input-output-devices.html",
+              "icon": "worksheet",
+              "note": "School greenhouse · 12 marks · Printable with on-screen answers"
             }
           ],
           "id": "3.2",
@@ -631,6 +985,27 @@
               ],
               "note": "Hodder, printed pages 88–118. Whole original pages retained. Shared boundary pages may include neighbouring material."
             }
+          ],
+          "syllabus": [
+            "3.2"
+          ],
+          "questions": [
+            "w2512-1e(ii)",
+            "w2512-1e(iii)",
+            "s2512-3c(i)",
+            "w2411-2a",
+            "w2411-2b",
+            "m2512-4a(i)",
+            "m2512-4c",
+            "s2413-6c",
+            "3.2-12",
+            "m2612-3b(i)"
+          ],
+          "practice": [
+            {
+              "code": "3.2",
+              "name": "Input/Output Devices"
+            }
           ]
         },
         {
@@ -649,8 +1024,8 @@
               "supplementary": true
             },
             {
-              "label": "Worksheet",
-              "href": "homework/igcse_compsci_2ed_tr_worksheet_3.3.pdf",
+              "label": "Worksheet 3.2 · Secondary storage devices",
+              "href": "homework/igcse_compsci_2ed_tr_worksheet_3.2.pdf",
               "icon": "worksheet"
             }
           ],
@@ -683,6 +1058,27 @@
               ],
               "note": "Hodder, printed pages 119–132. Whole original pages retained. Shared boundary pages may include neighbouring material."
             }
+          ],
+          "syllabus": [
+            "3.3"
+          ],
+          "questions": [
+            "s2511-7b",
+            "w2412-4c",
+            "s2511-7c",
+            "w2513-2d",
+            "s2513-2b",
+            "w2512-1e(iv)",
+            "s2511-7d(i)",
+            "w2412-4d(i)",
+            "w2412-4d(ii)",
+            "m2612-5b"
+          ],
+          "practice": [
+            {
+              "code": "3.3",
+              "name": "Data Storage"
+            }
           ]
         },
         {
@@ -699,6 +1095,11 @@
               "href": "textbook/textbook_3.4.pdf",
               "icon": "textbook",
               "supplementary": true
+            },
+            {
+              "label": "Worksheet 3.3 · MAC addresses",
+              "href": "homework/igcse_compsci_2ed_tr_worksheet_3.3.pdf",
+              "icon": "worksheet"
             }
           ],
           "id": "3.4",
@@ -730,6 +1131,27 @@
               ],
               "note": "Hodder, printed pages 133–140. Whole original pages retained. Shared boundary pages may include neighbouring material."
             }
+          ],
+          "syllabus": [
+            "3.4"
+          ],
+          "questions": [
+            "s2311-6a(i)",
+            "m2512-5a(i)",
+            "m2512-5a(ii)",
+            "m2512-5b(i)",
+            "w2511-2c",
+            "m2512-5b(ii)",
+            "s2311-6b(ii)",
+            "3.4-9-b",
+            "s2313-3",
+            "m2612-2b(i)"
+          ],
+          "practice": [
+            {
+              "code": "3.4",
+              "name": "Network Hardware"
+            }
           ]
         }
       ],
@@ -738,6 +1160,11 @@
           "title": "Keywords Review",
           "description": "Review key terms and concepts related to computer hardware, including CPU, memory, buses, and other core components.",
           "links": [
+            {
+              "label": "Online glossary · 88 terms",
+              "href": "keywords.html",
+              "icon": "vocabulary"
+            },
             {
               "label": "View Presentation",
               "href": "ppt/ppt-3-keywords/ppt-3-keywords.html",
@@ -751,23 +1178,65 @@
           ]
         },
         {
-          "title": "Additional Resources",
-          "description": "Additional learning materials including comprehensive notes and workbook exercises.",
+          "title": "Interactive Quiz",
+          "description": "10 questions · 42 marks · 45 min. Use the marking points to check your hardware answers.",
           "links": [
             {
-              "label": "Course Notes",
-              "href": "notes/CAIE-IGCSE-Computer Science - Theory3.pdf",
-              "icon": "notes"
+              "label": "Take the quiz",
+              "href": "quiz/index.html",
+              "icon": "practice"
+            }
+          ]
+        },
+        {
+          "title": "Additional Resources",
+          "description": "Review the 2026–2028 theory notes. Use the Cambridge marking guides for the individual worksheets and the Hodder answers for the workbook.",
+          "links": [
+            {
+              "label": "ZNotes Theory · 2026–2028",
+              "href": "../resources/chapters/03/znotes.pdf",
+              "icon": "notes",
+              "note": "Chapter extract for personal study"
             },
             {
-              "label": "Workbook",
-              "href": "homework/Workbook Topic 03.pdf",
+              "label": "Hodder workbook",
+              "href": "../resources/chapters/03/hodder-workbook.pdf",
               "icon": "workbook"
+            },
+            {
+              "label": "Hodder workbook answers",
+              "href": "../resources/chapters/03/hodder-workbook-answers.pdf",
+              "icon": "answers"
+            },
+            {
+              "label": "Worksheet marking guides",
+              "href": "../worksheet-guides.html#ws-3-1",
+              "icon": "answers"
             }
           ]
         }
       ],
-      "materials": []
+      "materials": [],
+      "routes": {
+        "learn": "topic-3-hardware/topic-3-overview.html",
+        "revise": "topic-3-hardware/keywords.html",
+        "practise": "topic-3-hardware/quiz/index.html",
+        "teach": "topic-3-hardware/topic-3-overview.html#teaching"
+      },
+      "term_count": 88,
+      "teaching": [
+        {
+          "label": "Editable PPTX",
+          "href": "../resources/chapters/03/classroom.pptx",
+          "icon": "download"
+        }
+      ],
+      "deck_sections": {
+        "3.1": 3,
+        "3.2": 8,
+        "3.3": 12,
+        "3.4": 16
+      }
     },
     {
       "number": 4,
@@ -790,7 +1259,7 @@
               "supplementary": true
             },
             {
-              "label": "Worksheet",
+              "label": "Worksheet 4.1 · Operating systems",
               "href": "homework/igcse_compsci_2ed_tr_worksheet_4.1.pdf",
               "icon": "worksheet"
             }
@@ -824,11 +1293,32 @@
               ],
               "note": "Hodder, printed pages 147–164. Whole original pages retained. Shared boundary pages may include neighbouring material."
             }
+          ],
+          "syllabus": [
+            "4.1"
+          ],
+          "questions": [
+            "s2412-4b",
+            "s2412-4c",
+            "w2412-1b",
+            "s2511-8b",
+            "m2412-3a",
+            "s2513-4c(i)",
+            "s2513-4c(ii)",
+            "w2511-6b(ii)",
+            "w2512-5b",
+            "m2612-8a"
+          ],
+          "practice": [
+            {
+              "code": "4.1",
+              "name": "Software Types and Interrupts"
+            }
           ]
         },
         {
           "title": "4.2 Programming Languages",
-          "description": "Exploring different types of programming languages, translators (compilers, interpreters), and Integrated Development Environments (IDEs).",
+          "description": "Compare high-level and low-level languages, translators and IDE tools. Use both worksheets to practise.",
           "links": [
             {
               "label": "View Presentation",
@@ -842,8 +1332,13 @@
               "supplementary": true
             },
             {
-              "label": "Worksheet",
+              "label": "Worksheet 4.2 · Translating",
               "href": "homework/igcse_compsci_2ed_tr_worksheet_4.2.pdf",
+              "icon": "worksheet"
+            },
+            {
+              "label": "Worksheet 4.3 · IDE",
+              "href": "homework/igcse_compsci_2ed_tr_worksheet_4.3.pdf",
               "icon": "worksheet"
             }
           ],
@@ -876,6 +1371,27 @@
               ],
               "note": "Hodder, printed pages 165–174. Whole original pages retained. Shared boundary pages may include neighbouring material."
             }
+          ],
+          "syllabus": [
+            "4.2"
+          ],
+          "questions": [
+            "w2511-4d(i)",
+            "w2511-4d(ii)",
+            "w2512-3a",
+            "w2512-3b",
+            "w2512-3c",
+            "s2512-3b(i)",
+            "w2511-4d(iv)",
+            "m2512-7c",
+            "s2512-3b(ii)",
+            "m2612-9b(ii)"
+          ],
+          "practice": [
+            {
+              "code": "4.2",
+              "name": "Programming Languages"
+            }
           ]
         }
       ],
@@ -885,6 +1401,11 @@
           "description": "Review key terms and concepts related to software, system software, application software, and programming languages.",
           "links": [
             {
+              "label": "Online glossary · 45 terms",
+              "href": "keywords.html",
+              "icon": "vocabulary"
+            },
+            {
               "label": "View Presentation",
               "href": "ppt/ppt-4-keywords/ppt-4-keywords.html",
               "icon": "vocabulary"
@@ -893,17 +1414,12 @@
               "label": "Keywords · PDF",
               "href": "textbook/textbook_4_keywords.pdf",
               "icon": "vocabulary"
-            },
-            {
-              "label": "Worksheet",
-              "href": "homework/igcse_compsci_2ed_tr_worksheet_4.3.pdf",
-              "icon": "worksheet"
             }
           ]
         },
         {
           "title": "Interactive Quiz",
-          "description": "Test your knowledge with interactive quizzes covering all software concepts and programming fundamentals.",
+          "description": "11 questions · 30 marks · 30 min. Automatic scoring for 12 marks and guided self-assessment for 18.",
           "links": [
             {
               "label": "Take Quiz",
@@ -914,26 +1430,55 @@
         },
         {
           "title": "Additional Resources",
-          "description": "Additional learning materials including comprehensive notes and workbook exercises.",
+          "description": "Review the 2026–2028 theory notes. Use the Cambridge marking guides for the individual worksheets and the Hodder answers for the workbook.",
           "links": [
             {
-              "label": "Course Notes",
-              "href": "notes/CAIE-IGCSE-Computer Science - Theory4.pdf",
-              "icon": "notes"
+              "label": "ZNotes Theory · 2026–2028",
+              "href": "../resources/chapters/04/znotes.pdf",
+              "icon": "notes",
+              "note": "Chapter extract for personal study"
             },
             {
-              "label": "Workbook",
-              "href": "homework/Workbook Topic 04.pdf",
+              "label": "Hodder workbook",
+              "href": "../resources/chapters/04/hodder-workbook.pdf",
               "icon": "workbook"
+            },
+            {
+              "label": "Hodder workbook answers",
+              "href": "../resources/chapters/04/hodder-workbook-answers.pdf",
+              "icon": "answers"
+            },
+            {
+              "label": "Worksheet marking guides",
+              "href": "../worksheet-guides.html#ws-4-1",
+              "icon": "answers"
             }
           ]
         }
       ],
-      "materials": []
+      "materials": [],
+      "routes": {
+        "learn": "topic-4-software/topic-4-overview.html",
+        "revise": "topic-4-software/keywords.html",
+        "practise": "topic-4-software/quiz/quiz_topic_4_software.html",
+        "teach": "topic-4-software/topic-4-overview.html#teaching"
+      },
+      "term_count": 45,
+      "teaching": [
+        {
+          "label": "Editable PPTX",
+          "href": "../resources/chapters/04/classroom.pptx",
+          "icon": "download"
+        }
+      ],
+      "deck_sections": {
+        "4.1": 3,
+        "4.2": 8
+      }
     },
     {
       "number": 5,
-      "title": "The Internet & Cyber Security",
+      "title": "The Internet and Its Uses",
       "overview": "topic-5-internet/topic-5-overview.html",
       "lessons": [
         {
@@ -957,7 +1502,7 @@
               "supplementary": true
             },
             {
-              "label": "Worksheet",
+              "label": "Worksheet 5.1 · The internet and the WWW",
               "href": "homework/igcse_compsci_2ed_tr_worksheet_5.1.pdf",
               "icon": "worksheet"
             }
@@ -991,6 +1536,27 @@
               ],
               "note": "Hodder, printed pages 180–186. Whole original pages retained. Shared boundary pages may include neighbouring material."
             }
+          ],
+          "syllabus": [
+            "5.1"
+          ],
+          "questions": [
+            "s2412-11a",
+            "w2512-6a",
+            "s2513-5a",
+            "s2513-5d(iii)",
+            "w2513-4c(i)",
+            "w2513-4c(ii)",
+            "s2513-5d(ii)",
+            "w2412-7d",
+            "s2512-5c(i)",
+            "m2612-2b(ii)"
+          ],
+          "practice": [
+            {
+              "code": "5.1",
+              "name": "Internet and WWW"
+            }
           ]
         },
         {
@@ -1014,7 +1580,7 @@
               "supplementary": true
             },
             {
-              "label": "Worksheet",
+              "label": "Worksheet 5.2 · Digital currency",
               "href": "homework/igcse_compsci_2ed_tr_worksheet_5.2.pdf",
               "icon": "worksheet"
             }
@@ -1048,6 +1614,23 @@
               ],
               "note": "Hodder, printed pages 186–189. Whole original pages retained. Shared boundary pages may include neighbouring material."
             }
+          ],
+          "syllabus": [
+            "5.2"
+          ],
+          "questions": [
+            "s2511-9c(i)",
+            "w2312-12a",
+            "s2511-9c(ii)",
+            "w2312-12b",
+            "m2412-5",
+            "w2411-8"
+          ],
+          "practice": [
+            {
+              "code": "5.2",
+              "name": "Digital Currency"
+            }
           ]
         },
         {
@@ -1071,7 +1654,7 @@
               "supplementary": true
             },
             {
-              "label": "Worksheet",
+              "label": "Worksheet 5.3 · Threats",
               "href": "homework/igcse_compsci_2ed_tr_worksheet_5.3.pdf",
               "icon": "worksheet"
             }
@@ -1105,6 +1688,28 @@
               ],
               "note": "Hodder, printed pages 189–211. Whole original pages retained. Shared boundary pages may include neighbouring material."
             }
+          ],
+          "syllabus": [
+            "5.3"
+          ],
+          "questions": [
+            "s2411-9c(ii)",
+            "w2511-4b",
+            "w2511-4c",
+            "s2511-9b(ii)",
+            "s2412-8b",
+            "w2511-3d",
+            "w2512-6b",
+            "s2411-9c(i)",
+            "s2512-5c(ii)",
+            "w2513-4a",
+            "m2612-8c"
+          ],
+          "practice": [
+            {
+              "code": "5.3",
+              "name": "Cyber Security"
+            }
           ]
         }
       ],
@@ -1119,7 +1724,12 @@
               "icon": "vocabulary"
             },
             {
-              "label": "Simplified PPT",
+              "label": "Online glossary · 54 terms",
+              "href": "keywords.html",
+              "icon": "vocabulary"
+            },
+            {
+              "label": "Visual dictionary · 16 selected terms",
               "href": "ppt/ppt_5_keywords.html",
               "icon": "vocabulary"
             },
@@ -1131,23 +1741,64 @@
           ]
         },
         {
-          "title": "Additional Resources",
-          "description": "Additional learning materials including comprehensive notes and workbook exercises.",
+          "title": "Interactive Quiz",
+          "description": "8 questions · 12 marks · 15 min. Evaluate digital currency and match threats with defences.",
           "links": [
             {
-              "label": "Course Notes",
-              "href": "notes/CAIE-IGCSE-Computer Science - Theory5.pdf",
-              "icon": "notes"
+              "label": "Take the quiz",
+              "href": "quiz/index.html",
+              "icon": "practice"
+            }
+          ]
+        },
+        {
+          "title": "Additional Resources",
+          "description": "Review the 2026–2028 theory notes. Use the Cambridge marking guides for the individual worksheets and the Hodder answers for the workbook.",
+          "links": [
+            {
+              "label": "ZNotes Theory · 2026–2028",
+              "href": "../resources/chapters/05/znotes.pdf",
+              "icon": "notes",
+              "note": "Chapter extract for personal study"
             },
             {
-              "label": "Workbook",
-              "href": "homework/Workbook Topic 05.pdf",
+              "label": "Hodder workbook",
+              "href": "../resources/chapters/05/hodder-workbook.pdf",
               "icon": "workbook"
+            },
+            {
+              "label": "Hodder workbook answers",
+              "href": "../resources/chapters/05/hodder-workbook-answers.pdf",
+              "icon": "answers"
+            },
+            {
+              "label": "Worksheet marking guides",
+              "href": "../worksheet-guides.html#ws-5-1",
+              "icon": "answers"
             }
           ]
         }
       ],
-      "materials": []
+      "materials": [],
+      "routes": {
+        "learn": "topic-5-internet/topic-5-overview.html",
+        "revise": "topic-5-internet/keywords.html",
+        "practise": "topic-5-internet/quiz/index.html",
+        "teach": "topic-5-internet/topic-5-overview.html#teaching"
+      },
+      "term_count": 54,
+      "teaching": [
+        {
+          "label": "Editable PPTX",
+          "href": "../resources/chapters/05/classroom.pptx",
+          "icon": "download"
+        }
+      ],
+      "deck_sections": {
+        "5.1": 3,
+        "5.2": 7,
+        "5.3": 10
+      }
     },
     {
       "number": 6,
@@ -1156,17 +1807,27 @@
       "lessons": [
         {
           "title": "6.1 Automated Systems",
-          "description": "Sensors, processors and actuators in automated monitoring and control systems.",
+          "description": "Trace sensor readings and actuator decisions, then evaluate a control system. Each step includes a question and teacher notes.",
           "links": [
             {
               "label": "View Presentation",
-              "href": "ppt/ppt-6.1-automated-systems/index.html",
+              "href": "automated-systems-lesson.html?present=1#step-1",
               "icon": "slides"
             },
             {
-              "label": "Worksheet",
+              "label": "Worksheet 6.1 · Automated systems",
               "href": "homework/igcse_compsci_2ed_tr_worksheet_6.1.pdf",
               "icon": "worksheet"
+            },
+            {
+              "label": "Download PPT · PPTX",
+              "href": "../resources/chapters/06/automated-systems-classroom.pptx",
+              "icon": "slides"
+            },
+            {
+              "label": "Original illustrated slides",
+              "href": "ppt/ppt-6.1-automated-systems/index.html",
+              "icon": "slides"
             }
           ],
           "id": "6.1",
@@ -1198,6 +1859,27 @@
               ],
               "note": "Hodder, printed pages 217–229. Whole original pages retained. Shared boundary pages may include neighbouring material."
             }
+          ],
+          "syllabus": [
+            "6.1"
+          ],
+          "questions": [
+            "w2413-5a",
+            "s2513-6a",
+            "w2513-1e(ii)",
+            "s2513-6c(i)",
+            "s2513-6d",
+            "s2513-6e",
+            "m2512-4a(ii)",
+            "w2413-5b",
+            "w2413-5c",
+            "m2612-3b(iii)"
+          ],
+          "practice": [
+            {
+              "code": "6.1",
+              "name": "Automated Systems"
+            }
           ]
         },
         {
@@ -1210,14 +1892,14 @@
               "icon": "slides"
             },
             {
-              "label": "Worksheet",
-              "href": "homework/igcse_compsci_2ed_tr_worksheet_6.2.pdf",
-              "icon": "worksheet"
-            },
-            {
               "label": "Download PPT · PPTX",
               "href": "../resources/chapters/06/robotics-classroom.pptx",
               "icon": "slides"
+            },
+            {
+              "label": "Worksheet 6.2 · Robots in context",
+              "href": "homework/igcse_compsci_2ed_tr_worksheet_6.2.pdf",
+              "icon": "worksheet"
             }
           ],
           "id": "6.2",
@@ -1249,6 +1931,26 @@
               ],
               "note": "Hodder, printed pages 230–241. Whole original pages retained. Shared boundary pages may include neighbouring material."
             }
+          ],
+          "syllabus": [
+            "6.2"
+          ],
+          "questions": [
+            "w2511-5a",
+            "w2512-7a",
+            "w2511-5b",
+            "w2511-5c",
+            "s2511-8d",
+            "s2512-5b(ii)",
+            "s2512-5b(iii)",
+            "s2411-8c",
+            "m2612-3a"
+          ],
+          "practice": [
+            {
+              "code": "6.2",
+              "name": "Robotics"
+            }
           ]
         },
         {
@@ -1261,14 +1963,14 @@
               "icon": "slides"
             },
             {
-              "label": "Worksheet",
-              "href": "homework/igcse_compsci_2ed_tr_worksheet_6.3.pdf",
-              "icon": "worksheet"
-            },
-            {
               "label": "Download PPT · PPTX",
               "href": "../resources/chapters/06/artificial-intelligence-classroom.pptx",
               "icon": "slides"
+            },
+            {
+              "label": "Worksheet 6.3 · Artificial intelligence",
+              "href": "homework/igcse_compsci_2ed_tr_worksheet_6.3.pdf",
+              "icon": "worksheet"
             }
           ],
           "id": "6.3",
@@ -1300,6 +2002,25 @@
               ],
               "note": "Hodder, printed pages 241–251. Whole original pages retained. Shared boundary pages may include neighbouring material."
             }
+          ],
+          "syllabus": [
+            "6.3"
+          ],
+          "questions": [
+            "w2513-6a",
+            "m2512-6a",
+            "w2511-5e",
+            "s2512-5a",
+            "w2411-9a",
+            "w2512-7c",
+            "m2512-6b",
+            "s2513-6f(ii)"
+          ],
+          "practice": [
+            {
+              "code": "6.3",
+              "name": "Artificial Intelligence"
+            }
           ]
         }
       ],
@@ -1309,6 +2030,11 @@
           "description": "Review the chapter’s key terms and definitions.",
           "links": [
             {
+              "label": "Online glossary · 26 terms",
+              "href": "keywords.html",
+              "icon": "vocabulary"
+            },
+            {
               "label": "Keywords · PDF",
               "href": "../resources/chapters/06/hodder-key-terms.pdf",
               "icon": "vocabulary"
@@ -1316,23 +2042,69 @@
           ]
         },
         {
-          "title": "Additional Resources",
-          "description": "Additional learning materials including comprehensive notes and workbook exercises.",
+          "title": "Interactive Quiz",
+          "description": "8 questions · 12 marks · 15 min. Apply automation, robotics and AI to a smart recycling centre.",
           "links": [
             {
-              "label": "Course Notes",
-              "href": "notes/CAIE-IGCSE-Computer Science - Theory6.pdf",
-              "icon": "notes"
+              "label": "Take the quiz",
+              "href": "quiz/index.html",
+              "icon": "practice"
+            }
+          ]
+        },
+        {
+          "title": "Additional Resources",
+          "description": "Review the 2026–2028 theory notes. Use the Cambridge marking guides for the individual worksheets and the Hodder answers for the workbook.",
+          "links": [
+            {
+              "label": "ZNotes Theory · 2026–2028",
+              "href": "../resources/chapters/06/znotes.pdf",
+              "icon": "notes",
+              "note": "Chapter extract for personal study"
             },
             {
-              "label": "Workbook",
-              "href": "homework/Workbook Topic 06.pdf",
+              "label": "Hodder workbook",
+              "href": "../resources/chapters/06/hodder-workbook.pdf",
               "icon": "workbook"
+            },
+            {
+              "label": "Hodder workbook answers",
+              "href": "../resources/chapters/06/hodder-workbook-answers.pdf",
+              "icon": "answers"
+            },
+            {
+              "label": "Worksheet marking guides",
+              "href": "../worksheet-guides.html#ws-6-1",
+              "icon": "answers"
             }
           ]
         }
       ],
-      "materials": []
+      "materials": [],
+      "routes": {
+        "learn": "topic-6/topic-6-overview.html",
+        "revise": "topic-6/keywords.html",
+        "practise": "topic-6/quiz/index.html",
+        "teach": "topic-6/topic-6-overview.html#teaching"
+      },
+      "term_count": 26,
+      "teaching": [
+        {
+          "label": "6.1 PPTX",
+          "href": "../resources/chapters/06/automated-systems-classroom.pptx",
+          "icon": "download"
+        },
+        {
+          "label": "6.2 PPTX",
+          "href": "../resources/chapters/06/robotics-classroom.pptx",
+          "icon": "download"
+        },
+        {
+          "label": "6.3 PPTX",
+          "href": "../resources/chapters/06/artificial-intelligence-classroom.pptx",
+          "icon": "download"
+        }
+      ]
     },
     {
       "number": 7,
@@ -1386,6 +2158,29 @@
               ],
               "note": "Hodder, printed pages 258–271, 288–293. Whole original pages retained. Shared boundary pages may include neighbouring material. Program development and decomposition/design, followed by writing and amending algorithms. Non-contiguous source ranges are intentionally joined."
             }
+          ],
+          "syllabus": [
+            "7.1",
+            "7.2",
+            "7.3"
+          ],
+          "questions": [
+            "m2522-3",
+            "w2422-5b",
+            "s2522-1",
+            "s2522-2",
+            "w2521-5",
+            "w2422-3a",
+            "w2521-7b",
+            "w2522-5b",
+            "w2421-5",
+            "m2622-3"
+          ],
+          "practice": [
+            {
+              "code": "7",
+              "name": "Algorithm Design and Problem Solving"
+            }
           ]
         },
         {
@@ -1426,6 +2221,28 @@
                 ]
               ],
               "note": "Hodder, printed pages 272–276. Whole original pages retained. Shared boundary pages may include neighbouring material."
+            }
+          ],
+          "syllabus": [
+            "7.4",
+            "7.7",
+            "7.9"
+          ],
+          "questions": [
+            "m2522-1",
+            "w2523-6b",
+            "w2523-6c",
+            "w2523-5a",
+            "m2422-8",
+            "s2522-7a",
+            "m2422-3a",
+            "m2422-3b",
+            "m2622-6a"
+          ],
+          "practice": [
+            {
+              "code": "7",
+              "name": "Algorithm Design and Problem Solving"
             }
           ]
         },
@@ -1472,6 +2289,30 @@
               ],
               "note": "Hodder, printed pages 276–288. Whole original pages retained. Shared boundary pages may include neighbouring material. Validation, verification, test data, dry runs and error identification. Last page also starts writing/amending algorithms."
             }
+          ],
+          "syllabus": [
+            "7.5",
+            "7.6",
+            "7.8",
+            "7.9"
+          ],
+          "questions": [
+            "s2521-2a",
+            "s2521-2b",
+            "s2522-4b",
+            "s2521-1",
+            "s2522-3",
+            "w2522-3",
+            "w2523-7a",
+            "w2523-7c(i)",
+            "w2523-7c(ii)",
+            "m2622-2b"
+          ],
+          "practice": [
+            {
+              "code": "7",
+              "name": "Algorithm Design and Problem Solving"
+            }
           ]
         }
       ],
@@ -1494,7 +2335,7 @@
         },
         {
           "title": "Practice & Exercises",
-          "description": "Worked examples and exam-style questions.",
+          "description": "12 scored questions with explanations and two self-marked challenges.",
           "links": [
             {
               "label": "Interactive Practice",
@@ -1502,8 +2343,28 @@
               "icon": "practice"
             },
             {
+              "label": "Algorithm question index",
+              "href": "resources.html#question-map",
+              "icon": "practice"
+            },
+            {
               "label": "PMT Questions & Answers",
               "href": "resources.html#pmt",
+              "icon": "practice"
+            },
+            {
+              "label": "Flashcards",
+              "href": "resources.html#flashcards",
+              "icon": "vocabulary"
+            },
+            {
+              "label": "Chapter quiz",
+              "href": "practice.html#quiz",
+              "icon": "practice"
+            },
+            {
+              "label": "Open challenges",
+              "href": "practice.html#challenge",
               "icon": "practice"
             }
           ]
@@ -1574,7 +2435,26 @@
             }
           ]
         }
-      ]
+      ],
+      "routes": {
+        "learn": "topic-7-algorithm-design/topic-7-overview.html",
+        "revise": "topic-7-algorithm-design/review.html",
+        "practise": "topic-7-algorithm-design/practice.html#quiz",
+        "teach": "topic-7-algorithm-design/topic-7-overview.html#teaching"
+      },
+      "term_count": 30,
+      "teaching": [
+        {
+          "label": "Editable PPTX",
+          "href": "../resources/chapters/07/classroom.pptx",
+          "icon": "download"
+        }
+      ],
+      "activity": {
+        "label": "Bubble sort",
+        "href": "lesson.html#bubble-lab",
+        "icon": "practice"
+      }
     },
     {
       "number": 8,
@@ -1620,6 +2500,29 @@
               ],
               "note": "Hodder, printed pages 302–329. Whole original pages retained. Shared boundary pages may include neighbouring material."
             }
+          ],
+          "syllabus": [
+            "8.1"
+          ],
+          "questions": [
+            "w2523-3",
+            "w2521-10a",
+            "w2421-3",
+            "s2421-5",
+            "s2521-3",
+            "s2521-5",
+            "s2521-4a",
+            "w2521-10b",
+            "s2521-9b",
+            "w2523-1",
+            "w2523-10",
+            "m2622-4"
+          ],
+          "practice": [
+            {
+              "code": "8.1",
+              "name": "Programming Concepts"
+            }
           ]
         },
         {
@@ -1660,6 +2563,26 @@
                 ]
               ],
               "note": "Hodder, printed pages 329–333. Whole original pages retained. Shared boundary pages may include neighbouring material."
+            }
+          ],
+          "syllabus": [
+            "8.2"
+          ],
+          "questions": [
+            "s2222-3a",
+            "s2222-3b",
+            "w2522-5c",
+            "s2522-7b",
+            "s2523-3b(i)",
+            "w2522-2b(i)",
+            "m2422-11",
+            "s2521-11",
+            "m2622-5b"
+          ],
+          "practice": [
+            {
+              "code": "8.2",
+              "name": "Arrays"
             }
           ]
         },
@@ -1702,6 +2625,26 @@
               ],
               "note": "Hodder, printed pages 333–336. Whole original pages retained. Shared boundary pages may include neighbouring material."
             }
+          ],
+          "syllabus": [
+            "8.3"
+          ],
+          "questions": [
+            "s2421-7a",
+            "s2322-5",
+            "w2323-3a",
+            "m2522-2",
+            "w2521-9",
+            "w2421-8b",
+            "s2421-7b",
+            "w2523-9b(i)",
+            "w2422-10"
+          ],
+          "practice": [
+            {
+              "code": "8.3",
+              "name": "File Handling"
+            }
           ]
         }
       ],
@@ -1724,7 +2667,7 @@
         },
         {
           "title": "Practice & Exercises",
-          "description": "Worked examples and exam-style questions.",
+          "description": "12 scored questions with explanations and two self-marked challenges.",
           "links": [
             {
               "label": "Interactive Practice",
@@ -1732,8 +2675,28 @@
               "icon": "practice"
             },
             {
+              "label": "File handling lab",
+              "href": "practice.html#files",
+              "icon": "practice"
+            },
+            {
               "label": "PMT Questions & Answers",
               "href": "resources.html#pmt",
+              "icon": "practice"
+            },
+            {
+              "label": "Flashcards",
+              "href": "resources.html#flashcards",
+              "icon": "vocabulary"
+            },
+            {
+              "label": "Chapter quiz",
+              "href": "practice.html#quiz",
+              "icon": "practice"
+            },
+            {
+              "label": "Open challenges",
+              "href": "practice.html#challenge",
               "icon": "practice"
             }
           ]
@@ -1804,7 +2767,26 @@
             }
           ]
         }
-      ]
+      ],
+      "routes": {
+        "learn": "topic-8-programming/topic-8-overview.html",
+        "revise": "topic-8-programming/review.html",
+        "practise": "topic-8-programming/practice.html#quiz",
+        "teach": "topic-8-programming/topic-8-overview.html#teaching"
+      },
+      "term_count": 27,
+      "teaching": [
+        {
+          "label": "Editable PPTX",
+          "href": "../resources/chapters/08/classroom.pptx",
+          "icon": "download"
+        }
+      ],
+      "activity": {
+        "label": "Array trace",
+        "href": "lesson.html#array-lab",
+        "icon": "practice"
+      }
     },
     {
       "number": 9,
@@ -1854,6 +2836,30 @@
               ],
               "note": "Hodder, printed pages 339–344, 348–351. Whole original pages retained. Shared boundary pages may include neighbouring material. Database structure, data types and primary keys plus the practical single-table design case study. Joined ranges also contain SQL exercises."
             }
+          ],
+          "syllabus": [
+            "9.1",
+            "9.2",
+            "9.3"
+          ],
+          "questions": [
+            "m2522-8a",
+            "w2522-7a",
+            "w2521-8a",
+            "w2521-8b",
+            "s2521-8a(i)",
+            "s2521-8a(ii)",
+            "w2522-7b",
+            "s2523-5a",
+            "w2423-4",
+            "m2622-8a",
+            "m2622-8b"
+          ],
+          "practice": [
+            {
+              "code": "9",
+              "name": "Databases"
+            }
           ]
         },
         {
@@ -1898,6 +2904,28 @@
                 ]
               ],
               "note": "Hodder, printed pages 344–348, 351. Whole original pages retained. Shared boundary pages may include neighbouring material. SQL statements and worked queries plus the practical SQL exercises on p351; aggregate examples share these pages."
+            }
+          ],
+          "syllabus": [
+            "9.4"
+          ],
+          "questions": [
+            "s2521-8b",
+            "w2521-8d",
+            "s2522-9b",
+            "w2523-8b",
+            "s2422-10d",
+            "m2522-8c",
+            "w2522-7c",
+            "w2522-7d",
+            "m2522-8d",
+            "m2622-8c",
+            "m2622-8d"
+          ],
+          "practice": [
+            {
+              "code": "9",
+              "name": "Databases"
             }
           ]
         },
@@ -1944,6 +2972,21 @@
               ],
               "note": "Hodder, printed pages 347–348, 351. Whole original pages retained. Shared boundary pages may include neighbouring material. SUM/COUNT syntax and tasks on pp347–348, plus the database practical exercises on p351."
             }
+          ],
+          "syllabus": [
+            "9.4"
+          ],
+          "questions": [
+            "w2521-1",
+            "s2422-10c",
+            "s2322-10c",
+            "s2421-9b"
+          ],
+          "practice": [
+            {
+              "code": "9",
+              "name": "Databases"
+            }
           ]
         }
       ],
@@ -1966,7 +3009,7 @@
         },
         {
           "title": "Practice & Exercises",
-          "description": "Worked examples and exam-style questions.",
+          "description": "12 scored questions with explanations and two self-marked challenges.",
           "links": [
             {
               "label": "Interactive Practice",
@@ -1974,8 +3017,33 @@
               "icon": "practice"
             },
             {
+              "label": "SQL prediction lab",
+              "href": "practice.html#prediction",
+              "icon": "practice"
+            },
+            {
               "label": "PMT Questions & Answers",
               "href": "resources.html#pmt",
+              "icon": "practice"
+            },
+            {
+              "label": "Flashcards",
+              "href": "resources.html#flashcards",
+              "icon": "vocabulary"
+            },
+            {
+              "label": "Student data and practice pack",
+              "href": "resources.html#classroom",
+              "icon": "download"
+            },
+            {
+              "label": "Chapter quiz",
+              "href": "practice.html#quiz",
+              "icon": "practice"
+            },
+            {
+              "label": "Open challenges",
+              "href": "practice.html#challenge",
               "icon": "practice"
             }
           ]
@@ -2046,7 +3114,26 @@
             }
           ]
         }
-      ]
+      ],
+      "routes": {
+        "learn": "topic-9-databases/topic-9-overview.html",
+        "revise": "topic-9-databases/review.html",
+        "practise": "topic-9-databases/practice.html#quiz",
+        "teach": "topic-9-databases/topic-9-overview.html#teaching"
+      },
+      "term_count": 15,
+      "teaching": [
+        {
+          "label": "Editable PPTX",
+          "href": "../resources/chapters/09/classroom.pptx",
+          "icon": "download"
+        }
+      ],
+      "activity": {
+        "label": "SQL filters",
+        "href": "lesson.html#sql-lab",
+        "icon": "practice"
+      }
     },
     {
       "number": 10,
@@ -2091,6 +3178,27 @@
                 ]
               ],
               "note": "Hodder, printed pages 356–360. Whole original pages retained. Shared boundary pages may include neighbouring material. Gate symbols, truth-table foundations and all six gate functions. Final page also starts logic circuits."
+            }
+          ],
+          "syllabus": [
+            "10.1",
+            "10.2"
+          ],
+          "questions": [
+            "w2423-3",
+            "s2423-2a",
+            "w2323-6a",
+            "w2323-6b",
+            "w2323-6c",
+            "s2522-8a",
+            "w2521-4d",
+            "s2523-7a",
+            "w2212-7a"
+          ],
+          "practice": [
+            {
+              "code": "10",
+              "name": "Boolean Logic"
             }
           ]
         },
@@ -2137,6 +3245,26 @@
               ],
               "note": "Hodder, printed pages 357–370. Whole original pages retained. Shared boundary pages may include neighbouring material. Truth-table setup, all gate truth tables and worked circuit/expression/truth-table conversions; circuit material is inseparable at whole-page granularity."
             }
+          ],
+          "syllabus": [
+            "10.3"
+          ],
+          "questions": [
+            "w2421-2",
+            "w2523-4c(i)",
+            "w2523-4c(ii)",
+            "s2522-8b(i)",
+            "s2522-8b(ii)",
+            "w2423-8",
+            "w2522-6b",
+            "m2522-9b",
+            "m2622-7b"
+          ],
+          "practice": [
+            {
+              "code": "10",
+              "name": "Boolean Logic"
+            }
           ]
         },
         {
@@ -2178,6 +3306,27 @@
               ],
               "note": "Hodder, printed pages 360–377. Whole original pages retained. Shared boundary pages may include neighbouring material. Logic circuits, expressions, truth tables and problem statements, including worked examples and activities; excludes the A Level extension starting p378."
             }
+          ],
+          "syllabus": [
+            "10.3"
+          ],
+          "questions": [
+            "w2521-4c(i)",
+            "w2521-4c(ii)",
+            "s2423-2b",
+            "w2421-7a",
+            "w2421-7b",
+            "s2521-7a",
+            "s2521-7b",
+            "w2522-6a",
+            "m2522-9a",
+            "m2622-7a"
+          ],
+          "practice": [
+            {
+              "code": "10",
+              "name": "Boolean Logic"
+            }
           ]
         }
       ],
@@ -2200,7 +3349,7 @@
         },
         {
           "title": "Practice & Exercises",
-          "description": "Worked examples and exam-style questions.",
+          "description": "12 scored questions with explanations and two self-marked challenges.",
           "links": [
             {
               "label": "Interactive Practice",
@@ -2208,8 +3357,28 @@
               "icon": "practice"
             },
             {
+              "label": "Logic circuit challenges",
+              "href": "practice.html#circuits",
+              "icon": "practice"
+            },
+            {
               "label": "PMT Questions & Answers",
               "href": "resources.html#pmt",
+              "icon": "practice"
+            },
+            {
+              "label": "Flashcards",
+              "href": "resources.html#flashcards",
+              "icon": "vocabulary"
+            },
+            {
+              "label": "Chapter quiz",
+              "href": "practice.html#quiz",
+              "icon": "practice"
+            },
+            {
+              "label": "Open challenges",
+              "href": "practice.html#challenge",
               "icon": "practice"
             }
           ]
@@ -2280,7 +3449,34 @@
             }
           ]
         }
-      ]
+      ],
+      "routes": {
+        "learn": "topic-10-boolean-logic/topic-10-overview.html",
+        "revise": "topic-10-boolean-logic/review.html",
+        "practise": "topic-10-boolean-logic/practice.html#quiz",
+        "teach": "topic-10-boolean-logic/topic-10-overview.html#teaching"
+      },
+      "term_count": 4,
+      "teaching": [
+        {
+          "label": "Editable PPTX",
+          "href": "../resources/chapters/10/classroom.pptx",
+          "icon": "download"
+        }
+      ],
+      "activity": {
+        "label": "Truth table",
+        "href": "practice.html#logic-inputs",
+        "icon": "practice"
+      }
     }
+  ],
+  "mockPapers": [
+    "s2611",
+    "s2612",
+    "s2613",
+    "s2621",
+    "s2622",
+    "s2623"
   ]
 }

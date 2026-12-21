@@ -5,12 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Logical Shift Operations</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap');
 
     body {
       margin: 0;
       padding: 0;
-      font-family: 'Roboto', 'Noto Sans SC', sans-serif;
+      font-family: 'Roboto', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
       background-color: #f0f2f5;
       display: flex;
       justify-content: center;
@@ -177,6 +176,8 @@
         gap: 15px;
     }
 
+    .result-bits {display:flex;align-items:center;gap:12px}
+    .result-bits code {background:#e3f3ef;color:#086559;font-size:22px}
     .arrow {
       color: #f57c00;
       font-weight: bold;
@@ -228,19 +229,17 @@
     <div class="bottom-content">
       <div class="example-box">
         <h2>左移位 / Left Shift</h2>
-        <p>将 10101010 左移 1 位<br><span class="sub-text">Shift 10101010 left by 1 place</span></p>
-        <div class="step-item" style="margin-top: auto;">
-          <span class="step-number">①</span>
-          <span>移出最左位 (MSB): <strong>1</strong></span>
-        </div>
+        <p><code>10101010 &lt;&lt; 1</code></p>
+        <div class="step-item">丢弃左端的 1 / Drop the leftmost 1</div>
+        <div class="step-item">右端补 0 / Insert 0 on the right</div>
+        <div class="result-bits"><span class="arrow">→</span><code>01010100</code></div>
       </div>
       <div class="example-box">
         <h2>右移位 / Right Shift</h2>
-        <p>将 10101010 右移 1 位<br><span class="sub-text">Shift 10101010 right by 1 place</span></p>
-        <div class="step-item" style="margin-top: auto;">
-          <span class="step-number">①</span>
-          <span>移出最右位 (LSB): <strong>0</strong></span>
-        </div>
+        <p><code>10101010 &gt;&gt; 1</code></p>
+        <div class="step-item">丢弃右端的 0 / Drop the rightmost 0</div>
+        <div class="step-item">左端补 0 / Insert 0 on the left</div>
+        <div class="result-bits"><span class="arrow">→</span><code>01010101</code></div>
       </div>
       <div class="example-box">
         <h2>多位移位 / Multi-Shifts</h2>

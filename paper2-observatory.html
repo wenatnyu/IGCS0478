@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observatory shift · Paper 2 assessment | IGCS0478</title>
+<link rel="stylesheet" href="assets/observatory.css">
+<!-- course:start -->
+<script src="assets/classroom-access.js" data-protected></script>
+<link rel="stylesheet" href="assets/analytics.css">
+<script src="assets/analytics-config.js" defer></script>
+<script src="assets/analytics.js" defer></script>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/course-directory.js" defer></script><script src="assets/site.js" defer></script>
+<!-- course:end -->
+</head>
+<body>
+<a href="#main" class="skip">Skip to tasks</a>
+<main id="main">
+<section class="sheet">
+<div class="heading">
+  <div>
+    <p class="kicker">Paper 2 &nbsp; / &nbsp; Topics 7–10 &nbsp; / &nbsp; Classroom assessment</p>
+    <h1>Observatory shift <span lang="zh">天文台值班</span></h1>
+    <p class="meta"><b>30 marks</b> <span>50 minutes</span> <span>Python 3 &amp; SQLite</span></p>
+  </div>
+  <div class="tools">
+    <button id="print" type="button">Print worksheet</button>
+    <!-- course:start -->
+    <a href="resources/practical/observatory/student.zip" class="pack" download>Student ZIP ↓</a>
+    <!-- course:end -->
+  </div>
+</div>
+<div class="identity print-only">Name _________________________ &nbsp;&nbsp; Class ____________ &nbsp;&nbsp; Date ______________</div>
+<p class="directions">Your school opens its observatory for an evening visit. Use the worksheet for written answers. Submit your program and its output file separately.</p>
+<div class="samples">
+  <div class="sample-head"><h2>Cloud cover</h2><a href="resources/practical/observatory/readings.txt" download>readings.txt ↓</a></div>
+  <p>One integer per minute. Valid readings range from 0 to 8 inclusive. A minute is clear if the reading is 0, 1 or 2. Any other reading breaks a clear run, including an invalid reading.</p>
+  <!-- readings:start -->
+  <dl class="sample-values"><div><dt>Min 1</dt><dd>1</dd></div><div><dt>Min 2</dt><dd>0</dd></div><div><dt>Min 3</dt><dd>-1</dd></div><div><dt>Min 4</dt><dd>2</dd></div><div><dt>Min 5</dt><dd>0</dd></div><div><dt>Min 6</dt><dd>1</dd></div><div><dt>Min 7</dt><dd>8</dd></div><div><dt>Min 8</dt><dd>9</dd></div><div><dt>Min 9</dt><dd>1</dd></div><div><dt>Min 10</dt><dd>2</dd></div><div><dt>Min 11</dt><dd>0</dd></div><div><dt>Min 12</dt><dd>5</dd></div></dl>
+  <!-- readings:end -->
+</div>
+<div class="tasks">
+<article id="plan">
+  <h2><span>07</span> Trace the readings <small>6 marks</small></h2>
+  <p>Trace minutes 1–6. After each minute, record the current clear run length, the longest length so far and its starting minute. Keep the earliest start on a tie. Use 0 if no clear minute has occurred. <b>[4]</b></p>
+  <table class="trace" aria-label="Trace table for the first six readings">
+    <thead><tr><th>Min</th><th>Cover</th><th>Current</th><th>Best</th><th>Start</th></tr></thead>
+    <tbody>
+      <!-- trace:start -->
+      <tr><td>1</td><td>1</td><td></td><td></td><td></td></tr>
+      <tr><td>2</td><td>0</td><td></td><td></td><td></td></tr>
+      <tr><td>3</td><td>-1</td><td></td><td></td><td></td></tr>
+      <tr><td>4</td><td>2</td><td></td><td></td><td></td></tr>
+      <tr><td>5</td><td>0</td><td></td><td></td><td></td></tr>
+      <tr><td>6</td><td>1</td><td></td><td></td><td></td></tr>
+      <!-- trace:end -->
+    </tbody>
+  </table>
+  <p>Test both sides of the upper validity boundary. Give two adjacent integers and the expected classification of each. <b>[2]</b></p>
+  <div class="print-only lines"><div></div><div></div></div>
+</article>
+<article id="program">
+  <h2><span>08</span> Find a viewing window <small>10 marks</small></h2>
+  <p>Write a Python 3 program to analyse the full observation period.</p>
+  <ol>
+    <li>Read all 12 integers from <code>readings.txt</code> into a list, one value per line. <b>[2]</b></li>
+    <li>Pass the list to a function. Count invalid readings and find the longest clear run and its start, using the rules in Task 7. <b>[4]</b></li>
+    <li>Write those three labelled results to <code>summary.txt</code>. Reopen the file and display its contents. <b>[2]</b></li>
+    <li>Run two more tests. Use one list with no clear minutes and another with two equally long best runs. Record your inputs and outputs. <b>[2]</b></li>
+  </ol>
+  <p class="tip">Number minutes from 1, including invalid readings. Keep your original data file unchanged.</p>
+  <div class="print-only lines"><div></div><div></div><div></div><div></div></div>
+</article>
+</div>
+</section>
+<section class="sheet">
+<div class="identity print-only"><strong>Observatory shift · Paper 2</strong> &nbsp;&nbsp; Name _________________________ &nbsp;&nbsp; Class ____________</div>
+<div class="tasks">
+<article id="data">
+  <h2><span>09</span> Check the bookings <small>8 marks</small></h2>
+  <p>Run <a href="resources/practical/observatory/bookings.sql" download>bookings.sql ↓</a> in an empty SQLite database, or import <a href="resources/practical/observatory/bookings.csv" download>bookings.csv ↓</a> as <code>BOOKING</code>. A confirmed booking has <code>Confirmed = 1</code>.</p>
+  <table class="bookings" aria-label="BOOKING">
+    <thead><tr><th>SlotID</th><th>Club</th><th>Dome</th><th>Seats</th><th>Confirmed</th></tr></thead>
+    <tbody>
+      <!-- bookings:start -->
+      <tr><td>31</td><td>Vega</td><td>East</td><td>6</td><td>1</td></tr>
+      <tr><td>32</td><td>Lyra</td><td>West</td><td>8</td><td>1</td></tr>
+      <tr><td>33</td><td>Vega</td><td>East</td><td>5</td><td>0</td></tr>
+      <tr><td>34</td><td>Nova</td><td>East</td><td>3</td><td>1</td></tr>
+      <tr><td>35</td><td>Orbit</td><td>East</td><td>8</td><td>1</td></tr>
+      <tr><td>36</td><td>Lyra</td><td>West</td><td>7</td><td>0</td></tr>
+      <!-- bookings:end -->
+    </tbody>
+  </table>
+  <ol>
+    <li>Write and run a query listing only <code>SlotID</code> and <code>Club</code> for confirmed East dome bookings, largest number of seats first. <b>[4]</b></li>
+    <li>Write and run a second query for the total number of seats in all confirmed East dome bookings. <b>[2]</b></li>
+    <li>Use the records to explain why <code>SlotID</code> is a better primary key than <code>Club</code>. <b>[2]</b></li>
+  </ol>
+  <p class="tip">Record both queries and their results. Use SQLite ordering keywords.</p>
+  <div class="print-only lines"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+</article>
+<article id="logic">
+  <h2><span>10</span> Design the entry light <small>6 marks</small></h2>
+  <p>A visitor has permission (<code>P</code>) if their booking is confirmed (<code>B</code>), a guest pass is valid (<code>G</code>), or both. The entry light (<code>X</code>) turns on only for permitted visitors while maintenance (<code>M</code>) is off.</p>
+  <p>Complete both blank columns for all eight inputs. Use 1 for true and 0 for false. <b>[2]</b></p>
+  <table class="truth" aria-label="Entry light truth table">
+    <thead><tr><th>B</th><th>G</th><th>M</th><th>P</th><th>X</th></tr></thead>
+    <tbody>
+      <!-- truth:start -->
+      <tr><td>0</td><td>0</td><td>0</td><td></td><td></td></tr>
+      <tr><td>0</td><td>0</td><td>1</td><td></td><td></td></tr>
+      <tr><td>0</td><td>1</td><td>0</td><td></td><td></td></tr>
+      <tr><td>0</td><td>1</td><td>1</td><td></td><td></td></tr>
+      <tr><td>1</td><td>0</td><td>0</td><td></td><td></td></tr>
+      <tr><td>1</td><td>0</td><td>1</td><td></td><td></td></tr>
+      <tr><td>1</td><td>1</td><td>0</td><td></td><td></td></tr>
+      <tr><td>1</td><td>1</td><td>1</td><td></td><td></td></tr>
+      <!-- truth:end -->
+    </tbody>
+  </table>
+  <p>Write a Boolean expression for <code>X</code> using only <code>B</code>, <code>G</code> and <code>M</code>. Draw the matching logic circuit and label <code>P</code>. <b>[4]</b></p>
+  <div class="print-only drawing"></div>
+</article>
+</div>
+</section>
+</main>
+<script>document.getElementById('print').addEventListener('click', () => window.print());</script>
+</body>
+</html>

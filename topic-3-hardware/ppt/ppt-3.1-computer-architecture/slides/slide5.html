@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>第五页：冯·诺依曼体系结构特性</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=Roboto:wght@400;700&display=swap');
 
     body, html {
       margin: 0;
@@ -79,34 +78,31 @@
     }
 
     .diagram-container {
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
+      width: 430px;
+      min-width: 410px;
       margin-top: 10px;
-      padding: 15px 25px;
-      background-color: #34495E;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    
-    .diagram-container:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      font-size: 19px;
     }
 
-    .diagram-icon {
-      width: 28px;
-      height: 28px;
-      margin-right: 15px;
+    .architecture-map {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 5px;
+      table-layout: fixed;
+      text-align: center;
     }
 
-    .diagram-label {
-      font-size: 18px;
-      color: #ECF0F1;
-      font-weight: 400;
+    .architecture-map th, .architecture-map td {
+      padding: 16px 4px;
+      border-radius: 8px;
+      background: #38536d;
+      color: #f7faff;
     }
+
+    .architecture-map th { background: #d8ecff; color: #17395f; font-size: 22px; }
+    .architecture-map .bus { background: transparent; color:#c4def8; }
+    .architecture-map .memory { background:#d5f4e9; color:#134c42; }
+    .diagram-label { margin: 10px 0; color: #dae7f5; }
 
     .features-list {
       display: flex;
@@ -181,8 +177,16 @@
       </div>
       <div class="main-layout">
         <div class="diagram-container">
-          <img src="images/bilingual_hardware_ppt_0.svg" alt="Diagram Icon" class="diagram-icon">
-          <p class="diagram-label">Von Neumann Architecture Diagram</p>
+          <p class="diagram-label">Von Neumann architecture · 冯·诺依曼结构</p>
+          <table class="architecture-map" aria-label="CPU and shared memory">
+            <tbody>
+              <tr><th colspan="3">CPU · 中央处理器</th></tr>
+              <tr><td>CU<br>控制单元</td><td>ALU<br>算术逻辑单元</td><td>Registers<br>寄存器</td></tr>
+              <tr><td colspan="3" class="bus">↓　System bus · 系统总线　↑</td></tr>
+              <tr><th colspan="3" class="memory">Main memory · 主存</th></tr>
+              <tr><td colspan="3">Instructions + data · 指令与数据</td></tr>
+            </tbody>
+          </table>
         </div>
         <div class="features-list">
           <div class="feature-item">

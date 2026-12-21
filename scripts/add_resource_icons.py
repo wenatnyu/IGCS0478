@@ -1,131 +1,64 @@
-"""Add decorative, local SVG icons without changing link text or destinations.
+"""Validate explicit resource icons. Keep the former build command read-only.
 
-Run after regenerating the static chapter pages. Existing annotations are retained.
+Generators own their annotations and hand-authored pages declare their own.
+Inferring icons from button labels would change generated markup on every build.
 """
-from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
-import os
+import posixpath
 import re
+import sys
+from urllib.parse import urlsplit
+
+from lxml import html
 
 ROOT = Path(__file__).resolve().parents[1]
+STYLESHEET = "assets/resource-icons.css"
+RULE = re.compile(
+    r"""\[data-icon=["']([\w-]+)["']\]\s*\{\s*--resource-icon:\s*url\(["']?icons/([\w-]+)\.svg["']?\)"""
+)
 
 
-def icon_for(tag, attrs, label):
-    if 'data-icon' in attrs or 'skip' in attrs.get('class', '').split():
-        return None
-    href = unquote(urlsplit(attrs.get('href', '')).path).lower()
-    text = ' '.join(label.lower().split())
-    ident = attrs.get('id', '')
-    controls = {
-        'presentation-toggle': 'slides', 'slide-fullscreen': 'fullscreen',
-        'slide-answer': 'answers', 'slide-exit': 'list',
-        'expand-terms': 'expand', 'collapse-terms': 'collapse',
-        'bubble-reset': 'reset', 'array-reset': 'reset',
-    }
-    if ident in controls:
-        return controls[ident]
-    # Previous/next already have arrows. Keep a single clear navigation symbol.
-    if ident in ('slide-prev', 'slide-next') or re.match(r'^[←→⟵⟶]', text):
-        return None
-    # The actual resource takes precedence over a general label such as "PDF"
-    # or "Classroom glossary". A syllabus subsection can still link to a textbook.
-    if href.endswith('past-papers.html'):
-        return 'exam'
-    if href.endswith(('resource-library.html', 'resources.html')):
-        return 'practice' if '#pmt' in attrs.get('href', '') else 'resources'
-    if re.search(r'(key.?terms|keyword|definitions|glossary)', href):
-        return 'vocabulary'
-    if re.search(r'(answers|mark.scheme|(?:^|[_/-])ms(?:[_./-]|$))', href):
-        return 'answers'
-    if re.search(r'(textbook|/cup-\d|/hodder-\d)', href):
-        return 'textbook'
-    if 'programming-scenarios' in href:
-        return 'practice'
-    if re.search(r'(syllabus|conventions|command.words|考纲)', href + ' ' + text):
-        return 'syllabus'
-    if re.search(r'(answers|mark.scheme|(?:^|[_/-])ms(?:[_./-]|$)|答案)', href + ' ' + text):
-        return 'practice' if 'questions' in text or '题目' in text else 'answers'
-    if re.search(r'(\.pptx?$|/ppt[^/]*|^ppt-|lesson\.html$)', href) or re.search(r'(presentation|ppt|slides|classroom|课堂)', text):
-        return 'slides'
-    if re.search(r'(key.?terms|keyword|definitions|glossary|词表|词汇)', href + ' ' + text):
-        return 'vocabulary'
-    if re.search(r'(workbook|习题册|练习册)', href + ' ' + text):
-        return 'workbook'
-    if re.search(r'(textbook|课本|教材|/cup-\d|/hodder-\d)', href + ' ' + text):
-        return 'textbook'
-    if re.search(r'(worksheet|作业)', href + ' ' + text):
-        return 'worksheet'
-    if re.search(r'(past.papers|/past-papers/|(?:^|[_/])qp[_./]|真题)', href + ' ' + text):
-        return 'exam'
-    if re.search(r'(question|practice|exercise|quiz|practical|习题|练习)', href + ' ' + text):
-        return 'practice'
-    if re.search(r'(notes|review|revision|znotes|笔记)', href + ' ' + text):
-        return 'notes'
-    if re.search(r'(resource|library|catalog|资源)', href + ' ' + text):
-        return 'resources'
-    if re.search(r'(download|下载|\.zip$|\.pdf$|\.tsv$)', href + ' ' + text):
-        return 'download'
-    if tag == 'button':
-        if re.search(r'(reset|restart|重置)', text): return 'reset'
-        if re.search(r'(check|submit|检查|提交)', text): return 'answers'
-        if re.search(r'(show all|expand)', text): return 'expand'
-        if re.search(r'(hide all|collapse)', text): return 'collapse'
-        if re.search(r'(next|compare)', text): return 'next'
-        if text == 'grid': return 'grid'
-        if text == 'list': return 'list'
-    if re.search(r'topic-\d+-overview\.html$', href) or text == 'overview':
-        return 'chapter'
-    return None
-
-
-class IconParser(HTMLParser):
-    def __init__(self, source):
-        super().__init__(convert_charrefs=True)
-        self.starts = [0]
-        for match in re.finditer('\n', source):
-            self.starts.append(match.end())
-        self.edits = []
-        self.current = None
-        self.feed(source)
-
-    def handle_starttag(self, tag, attrs):
-        if tag in ('a', 'button'):
-            line, column = self.getpos()
-            self.current = [tag, dict(attrs), '', self.starts[line - 1] + column + len(tag) + 1, False]
-        elif self.current and tag in ('svg', 'img', 'i'):
-            self.current[4] = True
-
-    def handle_data(self, data):
-        if self.current:
-            self.current[2] += data
-
-    def handle_endtag(self, tag):
-        if self.current and self.current[0] == tag:
-            kind = icon_for(*self.current[:3])
-            if kind and not self.current[4]:
-                self.edits.append((self.current[3], f' data-icon="{kind}"'))
-            self.current = None
+def check_icons(documents):
+    """Return issues without rewriting HTML. Ignore slides' unrelated div[data-icon]."""
+    errors = []
+    css = (ROOT / STYLESHEET).read_text(encoding="utf-8")
+    names = set()
+    for name, file in RULE.findall(re.sub(r"/\*.*?\*/", "", css, flags=re.S)):
+        if name in names:
+            errors.append(f"{STYLESHEET}: duplicate icon rule for {name}")
+        names.add(name)
+        if file != name or not (ROOT / "assets/icons" / (file + ".svg")).is_file():
+            errors.append(f"{STYLESHEET}: expected local icons/{name}.svg for {name}")
+    pages = count = 0
+    for page, doc in documents.items():
+        icons = doc.xpath("//a/@data-icon | //button/@data-icon")
+        if not icons:
+            continue
+        pages += 1
+        count += len(icons)
+        for name in sorted(set(icons) - names):
+            errors.append(f"{page}: undefined resource icon {name!r}")
+        sheets = []
+        for link in doc.xpath("//link[@href]"):
+            ref = urlsplit(link.get("href"))
+            if not ref.scheme and not ref.netloc and "stylesheet" in link.get("rel", "").split():
+                sheets.append(posixpath.normpath(posixpath.join(posixpath.dirname(page), ref.path)).lstrip("/"))
+        if sheets.count(STYLESHEET) != 1:
+            errors.append(f"{page}: icon controls need exactly one local {STYLESHEET} stylesheet")
+    print(f"{count} explicit resource icons on {pages} pages, {len(names)} local SVG rules")
+    return errors
 
 
 def main():
-    changed = count = 0
-    pages = sorted(set(ROOT.glob('*.html')) | set(ROOT.glob('topic-*/*.html')))
-    for page in pages:
-        source = page.read_text()
-        parser = IconParser(source)
-        result = source
-        for position, addition in reversed(parser.edits):
-            result = result[:position] + addition + result[position:]
-        if ('data-icon=' in result and 'resource-icons.css' not in result):
-            css = os.path.relpath(ROOT / 'assets/resource-icons.css', page.parent)
-            result = result.replace('</head>', f'<link rel="stylesheet" href="{css}">\n</head>', 1)
-        if result != source:
-            page.write_text(result)
-            changed += 1
-            count += len(parser.edits)
-    print(f'Updated {changed} pages with {count} resource and action icons.')
+    from preview import site_files
+
+    documents = {name: html.fromstring(path.read_text(encoding="utf-8"))
+                 for name, path in site_files() if name.endswith(".html")}
+    issues = check_icons(documents)
+    for issue in issues:
+        print("ERROR:", issue, file=sys.stderr)
+    return int(bool(issues))
 
 
-if __name__ == '__main__':
-    main()
+if __name__ == "__main__":
+    sys.exit(main())

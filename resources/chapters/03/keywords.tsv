@@ -9,7 +9,7 @@ memory data register (MDR)	a register that stores data that has just been read f
 program counter (PC)	a register that stores the address where the next instruction to be read can be found
 control unit	the component of a computer’s CPU that ensures synchronisation of data flow and programs throughout the computer by sending out control signals along the control bus
 system clock	produces timing signals on the control bus to ensure synchronisation takes place
-clock cycle	clock speeds are measured in terms of GHz; this is the vibrational frequency of the system clock which sends out pulses along the control bus; for example, a
+clock cycle	One complete pulse cycle of the system clock. A 3.5 GHz clock runs through 3.5 billion cycles per second.
 immediate access store (IAS)	memory that holds all data and programs needed to be accessed by the control unit
 backing store	a secondary storage device (such as HDD or SSD) used to store data permanently even when the computer is powered down
 cache	is temporary memory using static RAM to hold frequently used data/instructions by the CPU thereby increasing CPU performance. More generally, cache means any area of storage used to quickly access frequently-used data - other examples include web cache, database cache, DNS cache
@@ -27,7 +27,7 @@ overclocking	changing the clock speed of a system clock to a value higher than t
 core	a unit on a CPU made up of an ALU, control unit and registers; a CPU may contain a number of cores
 dual core	a CPU containing two cores
 quad core	a CPU containing four cores
-Fetch–Execute–Decode	a cycle in which instructions and data are fetched from memory, decoded and finally executed
+Fetch–Decode–Execute	The CPU fetches an instruction from memory, decodes it and executes it. This cycle repeats for each instruction.
 Basic Input/Output System (BIOS)	a suite of programs on firmware that are used to perform the initialisation of a computer system during the boot-up process
 opcode	part of a machine code instruction that identifies what action the CPU has to perform
 operand	part of a machine code instruction that identifies what data is to be used
@@ -39,7 +39,7 @@ quick response (QR) code	a matrix of dark and light squares which represent data
 frame QR code	a type of QR code that includes a space for advertising
 DAC (digital to analogue converter)	device that converts digital data into electric currents that can drive motors, actuators and relays, for example
 ADC (analogue to digital converter)	a device that converts analogue data (for example, data read from sensors) into a form understood by a computer
-charge couple device (CCD)	a light sensitive cell made up of millions of tiny sensors acting as photodiodes
+charge-coupled device (CCD)	A light-sensitive image sensor that converts incoming light into electrical charge.
 virtual keyboard	an onscreen keyboard which uses the features of the touch screen to emulate a physical keyboard
 touch screen	a screen that allows the user to select or manipulate a screen image using the touch of a finger or stylus; touch screens most frequently use capacitive, infra- red or resistive technology
 repetitive strain injury (RSI)	pain felt in the muscles, nerves and tendons caused by a repetitive action (for example, excessive clicking of a mouse button over a period of time)
@@ -48,7 +48,7 @@ pointing device	an input device that allows the user to control the movement of 
 complementary metal oxide semi-conductor (CMOS)	a chip that generates an electric current (or pulses) when light falls on its surface
 digital signal processor (DSP)	a processor that calculates, for example, the coordinates of a pointing device based on the pulses of electricity received
 optical character recognition	technology that can convert hard copy text or images into a digital format to be stored in a computer memory
-computer sided design (CAD)	software used to create drawings (for example, to send to a 3D printer or to produce blue-prints of a microprocessor design)
+computer-aided design (CAD)	The use of computer software to create and modify drawings or models, such as a design for a 3D printer.
 computed tomographic (CT) scanner	technology that can create a 3D image of a solid object by slicing up the object into thin layers (tomography)
 capacitive touch screen	a type of touch screen that uses the change in the screen’s capacitance (the ability to store an electrical charge) when it is touched by a finger or stylus
 infra-red touch screen	a type of touch screen that uses infra-red beams and sensors to detect where the screen has been touched
@@ -60,7 +60,7 @@ piezoelectric crystal	a crystal located in an ink reservoir within an inkjet pri
 direct 3D printing	a 3D printing technique in which the print head moves in the x, y and z directions
 binder 3D printing	a 3D printing method that uses a two- stage pass; the first stage uses dry powder and second stage uses a binding agent
 cathode	a negative electrode
-snode	a positive electrode
+anode	The positive electrode in an OLED display.
 organic LED (OLED)	a light-emitting diode that uses the movement of electrons between a cathode and an anode to produce an on-screen image; it generates its own light so no backlighting is required
 loudspeaker	an output device that converts electric current into sound
 memory	the devices within the computer that are directly accessible by the CPU; there are two types of memory – RAM and ROM; memory is different to hard disk drives, for example, which are known as storage devices
@@ -82,7 +82,7 @@ data redundancy	the unnecessary storing of the same data on several storage devi
 cloud storage	a method of data storage where data is stored on offsite servers; the physical storage may be on hundreds of servers in many locations
 network interface card (NIC)	a hardware component (circuit board or chip) that is required to allow a device to connect to a network, such as the internet
 router	a device that enables data packets to be moved between different networks, for example, to join a LAN to a WAN
-static IP address	an IP address that doesn’t change
+static IP address	An IP address assigned to stay the same until it is deliberately changed.
 MAC address	a unique identifier which acts as a network address for a device; it takes the form NN-NN-NN-DD- DD-DD, where NN is the manufacturer code and DD is the device code
-dynamic IP address	a temporary IP address assigned to a device each time it logs onto a network
-dynamic host configuration protocol (DHCP)	a server that automatically provides and assigns an IP address
+dynamic IP address	An IP address leased to a device for a limited time. A device may keep the same address when it renews the lease or reconnects.
+dynamic host configuration protocol (DHCP)	A network protocol that lets a server automatically supply devices with an IP address and other network settings.

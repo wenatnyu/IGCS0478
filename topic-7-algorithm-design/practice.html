@@ -1,16 +1,39 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Topic 7: Algorithm Design and Problem Solving. IGCSE Computer Science revision, worked examples and practice."><title>Worked examples & practice | Topic 7 | IGCS0478</title><link rel="stylesheet" href="../assets/paper2.css"><script src="../assets/paper2.js" defer></script><link rel="stylesheet" href="../assets/resource-icons.css">
+<html lang="en"><head><script src="../assets/classroom-access.js" data-protected></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Topic 7: Algorithm Design and Problem Solving. IGCSE Computer Science revision, worked examples and practice."><title>Worked examples & practice | Topic 7 | IGCS0478</title><link rel="stylesheet" href="../assets/paper2.css"><script src="../assets/study-progress.js" defer></script>
+<script src="../assets/paper2.js" defer></script><link rel="stylesheet" href="../assets/resource-icons.css">
 <link rel="stylesheet" href="../assets/analytics.css">
 <script src="../assets/analytics-config.js" defer></script>
 <script src="../assets/analytics.js" defer></script>
+<link rel="stylesheet" href="../assets/chapter-check.css">
+<script>
+  // Keep the full paper out of view until the saved retry set has been selected.
+  if (new URLSearchParams(location.search).get('retry') === '1') {
+    document.documentElement.classList.add('loading-retry');
+    document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('loading-retry'));
+  }
+</script>
+<script src="../assets/chapter-check.js" defer></script>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/course-directory.js" defer></script><script src="../assets/site.js" defer></script>
 </head>
-<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="home" href="../index.html">IGCS0478 · All topics</a><p class="eyebrow">Paper 2 · Topic 7</p>
+<body data-topic="7"><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="home" href="../index.html">IGCS0478 · All topics</a><p class="eyebrow">Paper 2 · Topic 7</p>
 <h1>Algorithm Design and Problem Solving</h1>
 <p>Design solutions, trace algorithms, validate input and choose effective test data.</p>
 </div>
 </header>
 <nav class="wrap tabs" aria-label="Topic navigation"><a data-icon="chapter" href="topic-7-overview.html">Overview</a><a data-icon="slides" href="lesson.html">Classroom</a><a data-icon="notes" href="review.html">Revision</a><a data-icon="vocabulary" href="keywords.html">Key terms</a><a data-icon="practice" href="practice.html" aria-current="page">Practice</a></nav>
-<main id="main" class="wrap"><h2>Worked examples & practice</h2>
+<main id="main" class="wrap"><h2>Worked examples &amp; practice</h2>
+<section id="retry-intro" class="panel" hidden aria-labelledby="retry-title">
+<h2 id="retry-title" tabindex="-1">Retry mistakes</h2>
+<p id="retry-summary" role="status"></p>
+<nav class="study-tools" aria-label="Retry navigation">
+<a href="practice.html#quiz" data-icon="practice">Full practice</a>
+<a href="../study.html?topic=7" data-icon="vocabulary">Flashcards</a>
+<a href="../study.html?topic=7&amp;mode=mistakes" data-icon="list">My mistakes</a>
+<span class="storage-note"></span>
+</nav>
+</section>
+<nav class="controls" aria-label="Practice shortcuts"><a class="button" href="#quiz">Quick check · 12</a><a href="#challenge">Written practice · 8 marks</a><a class="button" href="resources.html#question-map">Find a PMT problem</a><a data-icon="vocabulary" href="resources.html#flashcards">Flashcard PDFs &amp; Quizlet</a><a data-icon="download" href="resources.html#classroom">Student downloads</a></nav>
 <article><h3>Trace a running total</h3>
 <p>The list is [4, 7, 2]. Initialise Total to zero. Each pass adds the current item and records the new value.</p>
 <pre><code>Total ← 0
@@ -53,29 +76,208 @@ OUTPUT Found, Position</code></pre>
 <p>For a class marks system: input names and marks; validate the marks; calculate total, average, highest and lowest; output the report; store results in a file. A structure diagram divides these tasks hierarchically. A flowchart shows execution order and decisions.</p>
 <p>Flowchart symbols: oval = start/stop; parallelogram = input/output; rectangle = process; diamond = decision; a rectangle with double vertical edges = subroutine; arrows = direction of control.</p>
 </article>
-<section class="panel"><h3>Quick check</h3>
-<p>Choose one answer for every question, then check your answers. You can revise and try again.</p>
-<form id="quiz"><fieldset data-answer="1"><legend>1. A mark must be an integer from 0 to 100. Which pair tests the upper boundary?</legend><div class="quiz-options"><label><input type="radio" name="q0" value="0">99 and 100</label><label><input type="radio" name="q0" value="1">100 and 101</label><label><input type="radio" name="q0" value="2">50 and 60</label></div>
+<section class="panel chapter-check" aria-labelledby="check-title">
+<form id="quiz" autocomplete="off" aria-labelledby="check-title">
+<h2 id="check-title">Quick check · 12 marks</h2>
+<nav class="study-tools" aria-label="Quick check study tools">
+<a href="../study.html?topic=7" data-icon="vocabulary">Flashcards</a>
+<a href="../study.html?topic=7&amp;mode=mistakes" data-icon="list">My mistakes</a>
+<a class="retry-link" href="practice.html?retry=1" hidden>Retry mistakes</a>
+<span class="storage-note"></span>
+</nav>
+<p class="quick-help">Choose one answer per question. Check your work, then use the numbered links to revisit any gaps. Lesson links open a new tab.</p>
+<nav class="question-jumps" aria-label="Jump to a question">
+<a href="#quiz-q1" aria-label="Question 1">1</a><a href="#quiz-q2" aria-label="Question 2">2</a><a href="#quiz-q3" aria-label="Question 3">3</a><a href="#quiz-q4" aria-label="Question 4">4</a><a href="#quiz-q5" aria-label="Question 5">5</a><a href="#quiz-q6" aria-label="Question 6">6</a><a href="#quiz-q7" aria-label="Question 7">7</a><a href="#quiz-q8" aria-label="Question 8">8</a><a href="#quiz-q9" aria-label="Question 9">9</a><a href="#quiz-q10" aria-label="Question 10">10</a><a href="#quiz-q11" aria-label="Question 11">11</a><a href="#quiz-q12" aria-label="Question 12">12</a>
+</nav>
+<div class="controls"><span id="answer-count" role="status"></span><a href="#quiz-actions">Go to marking ↓</a><a href="#challenge">Written practice</a></div>
+<noscript>Use the lesson links to review each answer. Enable JavaScript for automatic marking.</noscript>
+<h3>A · Core ideas</h3>
+<fieldset id="quiz-q1" tabindex="-1" data-answer="1"><legend>1. A mark must be an integer from 0 to 100. Which pair tests the upper boundary?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q0" value="0"><span>99 and 100</span></label>
+<label><input type="radio" name="q0" value="1"><span>100 and 101</span></label>
+<label><input type="radio" name="q0" value="2"><span>50 and 60</span></label>
+</div>
 <p class="feedback" hidden data-explanation="Boundary testing includes the largest accepted value and the next rejected value."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-22">Slide 22 · Normal, abnormal, extreme and boundary data <span aria-hidden="true">↗</span></a>
 </fieldset>
-<fieldset data-answer="2"><legend>2. Which check confirms that a copied value matches its source?</legend><div class="quiz-options"><label><input type="radio" name="q1" value="0">Range check</label><label><input type="radio" name="q1" value="1">Type check</label><label><input type="radio" name="q1" value="2">Verification</label></div>
+<fieldset id="quiz-q2" tabindex="-1" data-answer="2"><legend>2. Which check confirms that a copied value matches its source?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q1" value="0"><span>Range check</span></label>
+<label><input type="radio" name="q1" value="1"><span>Type check</span></label>
+<label><input type="radio" name="q1" value="2"><span>Verification</span></label>
+</div>
 <p class="feedback" hidden data-explanation="Verification checks copying accuracy. Validation checks allowability."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-21">Slide 21 · Verification checks <span aria-hidden="true">↗</span></a>
 </fieldset>
-<fieldset data-answer="0"><legend>3. Why initialise a minimum to the first list item?</legend><div class="quiz-options"><label><input type="radio" name="q2" value="0">So the minimum starts as an actual data value</label><label><input type="radio" name="q2" value="1">To make all values positive</label><label><input type="radio" name="q2" value="2">To skip the loop</label></div>
+<fieldset id="quiz-q3" tabindex="-1" data-answer="0"><legend>3. Why initialise a minimum to the first list item?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q2" value="0"><span>So the minimum starts as an actual data value</span></label>
+<label><input type="radio" name="q2" value="1"><span>To make all values positive</span></label>
+<label><input type="radio" name="q2" value="2"><span>To skip the loop</span></label>
+</div>
 <p class="feedback" hidden data-explanation="Starting at zero would fail for a list containing only positive values."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-10">Slide 10 · Maximum and minimum <span aria-hidden="true">↗</span></a>
 </fieldset>
-<fieldset data-answer="1"><legend>4. After one complete left-to-right ascending bubble-sort pass on [5, 2, 4, 1], what is the list?</legend><div class="quiz-options"><label><input type="radio" name="q3" value="0">1, 2, 4, 5</label><label><input type="radio" name="q3" value="1">2, 4, 1, 5</label><label><input type="radio" name="q3" value="2">2, 5, 1, 4</label></div>
+<fieldset id="quiz-q4" tabindex="-1" data-answer="1"><legend>4. After one complete left-to-right ascending bubble-sort pass on [5, 2, 4, 1], what is the list?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q3" value="0"><span>1, 2, 4, 5</span></label>
+<label><input type="radio" name="q3" value="1"><span>2, 4, 1, 5</span></label>
+<label><input type="radio" name="q3" value="2"><span>2, 5, 1, 4</span></label>
+</div>
 <p class="feedback" hidden data-explanation="Adjacent comparisons swap 5 with 2, then 4, then 1. The largest value reaches the end."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-15">Slide 15 · Bubble sort: the first pass <span aria-hidden="true">↗</span></a>
 </fieldset>
-<div class="controls"><button data-icon="answers" class="primary" type="submit">Check answers</button><button data-icon="reset" type="reset">Reset</button></div>
+<h3>B · Apply the rules</h3>
+<fieldset id="quiz-q5" tabindex="-1" data-answer="2"><legend>5. A club app has three modules for booking, payment and reports. Which diagram best shows how each module breaks into smaller tasks?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q4" value="0"><span>A trace table</span></label>
+<label><input type="radio" name="q4" value="1"><span>A flowchart of one booking</span></label>
+<label><input type="radio" name="q4" value="2"><span>A structure diagram</span></label>
+</div>
+<p class="feedback" hidden data-explanation="A structure diagram breaks a system into tasks and subtasks. A flowchart follows the order of execution."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-4">Slide 4 · Decomposition and design methods <span aria-hidden="true">↗</span></a>
+</fieldset>
+<fieldset id="quiz-q6" tabindex="-1" data-answer="0"><legend>6. A flowchart checks whether SeatsLeft &gt; 0. Which symbol should contain this test?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q5" value="0"><span>Diamond</span></label>
+<label><input type="radio" name="q5" value="1"><span>Rectangle</span></label>
+<label><input type="radio" name="q5" value="2"><span>Parallelogram</span></label>
+</div>
+<p class="feedback" hidden data-explanation="The decision has two possible exits. Rectangles represent processes and parallelograms represent input or output."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-6">Slide 6 · A flowchart shows the next step <span aria-hidden="true">↗</span></a>
+</fieldset>
+<fieldset id="quiz-q7" tabindex="-1" data-answer="1"><legend>7. Total and Count start at 0. For each positive value, add it to Total and increase Count by 1. After [6, −3, 0, 4], what are Total and Count?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q6" value="0"><span>7 and 4</span></label>
+<label><input type="radio" name="q6" value="1"><span>10 and 2</span></label>
+<label><input type="radio" name="q6" value="2"><span>10 and 3</span></label>
+</div>
+<p class="feedback" hidden data-explanation="Only 6 and 4 pass the positive test. Zero is neither positive nor negative."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-9">Slide 9 · A complete accumulator trace <span aria-hidden="true">↗</span></a>
+</fieldset>
+<fieldset id="quiz-q8" tabindex="-1" data-answer="2"><legend>8. A search stops as soon as it finds 9 in [4, 1, 9, 9, 3]. How many items does it compare with 9?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q7" value="0"><span>2</span></label>
+<label><input type="radio" name="q7" value="1"><span>4</span></label>
+<label><input type="radio" name="q7" value="2"><span>3</span></label>
+</div>
+<p class="feedback" hidden data-explanation="The search checks 4, then 1, then the first 9. The second 9 is never tested."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-12">Slide 12 · Linear search pseudocode <span aria-hidden="true">↗</span></a>
+</fieldset>
+<h3>C · Check the details</h3>
+<fieldset id="quiz-q9" tabindex="-1" data-answer="0"><legend>9. A holds 8 and B holds 3. After A ← B followed by B ← A, what do A and B contain?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q8" value="0"><span>3 and 3</span></label>
+<label><input type="radio" name="q8" value="1"><span>3 and 8</span></label>
+<label><input type="radio" name="q8" value="2"><span>8 and 8</span></label>
+</div>
+<p class="feedback" hidden data-explanation="The first assignment overwrites 8. The second copies the new 3 back to B. Save the original A before swapping."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-14">Slide 14 · Swapping preserves both values <span aria-hidden="true">↗</span></a>
+</fieldset>
+<fieldset id="quiz-q10" tabindex="-1" data-answer="1"><legend>10. A code ends with the remainder when the sum of its first three digits is divided by 10. Which code passes?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q9" value="0"><span>5820</span></label>
+<label><input type="radio" name="q9" value="1"><span>5825</span></label>
+<label><input type="radio" name="q9" value="2"><span>5826</span></label>
+</div>
+<p class="feedback" hidden data-explanation="5 + 8 + 2 = 15. The remainder after division by 10 is 5, so the code ends in 5."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-20">Slide 20 · Check digits detect some entry errors <span aria-hidden="true">↗</span></a>
+</fieldset>
+<fieldset id="quiz-q11" tabindex="-1" data-answer="0"><legend>11. A booking accepts 2 to 8 tickets inclusive. Which condition rejects an invalid integer N?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q10" value="0"><span>N &lt; 2 OR N &gt; 8</span></label>
+<label><input type="radio" name="q10" value="1"><span>N &lt; 2 AND N &gt; 8</span></label>
+<label><input type="radio" name="q10" value="2"><span>N &lt;= 2 OR N &gt;= 8</span></label>
+</div>
+<p class="feedback" hidden data-explanation="Either limit can be broken. AND cannot be true here. Using inclusive comparisons would also reject the valid limits 2 and 8."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-24">Slide 24 · Correcting a faulty condition <span aria-hidden="true">↗</span></a>
+</fieldset>
+<fieldset id="quiz-q12" tabindex="-1" data-answer="2"><legend>12. A program must accept the integer 8. During testing it rejects 8. Which test record is accurate?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q11" value="0"><span>Expected reject, actual reject, pass</span></label>
+<label><input type="radio" name="q11" value="1"><span>Expected accept, actual reject, pass</span></label>
+<label><input type="radio" name="q11" value="2"><span>Expected accept, actual reject, fail</span></label>
+</div>
+<p class="feedback" hidden data-explanation="The requirement determines the expected result. The recorded behaviour differs, so the test fails."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-23">Slide 23 · A test plan makes expectations explicit <span aria-hidden="true">↗</span></a>
+</fieldset>
+<div class="controls" id="quiz-actions">
+<button data-icon="answers" class="primary" type="submit">Check answers</button>
+<button data-icon="reset" type="reset">Reset questions</button>
+<a href="#quiz">Back to questions ↑</a></div>
 <p id="quiz-score" class="status" aria-live="polite"></p>
+<nav class="question-jumps" id="quiz-review" aria-label="Questions to revisit" hidden></nav>
+<div class="study-actions">
+<span class="retry-done" role="status" hidden>All caught up. <a href="practice.html#quiz">Full practice</a></span>
+<a href="#challenge">Continue to written practice →</a>
+<a class="retry-link" href="practice.html?retry=1" hidden>Retry mistakes</a>
+<a href="../study.html?topic=7&amp;mode=mistakes">My mistakes</a>
+</div>
 </form>
 </section>
-<section class="panel"><h3>Design a marks algorithm</h3>
-<p>Input five integer marks in the range 0–100. Reject and re-enter invalid marks. Output the total, average, maximum and minimum.</p>
-<details><summary>Reveal solution guidance</summary><p>Initialise Total to 0. Validate each input with a loop before using it. Set Min and Max from the first accepted mark; update them on subsequent marks. Add each mark to Total. Output Total, Total / 5, Max and Min. Test all-equal marks, extreme marks and invalid input.</p>
+<section id="scores" class="panel"><h3>Five scores · test before coding</h3>
+<p><a href="lesson.html#step-25">Revisit the task</a>. Collect five whole numbers from 0 to 20 inclusive. Report total, mean and highest. Validate the type before the range. In the model pseudocode, INPUT already supplies integers.</p>
+<p>Which inputs count towards the five? Predict the three outputs before opening each check.</p>
+<details><summary>−1, 0, 12.5, 20, 21, 7, 20, 3</summary><p>Reject −1 and 21 by range and 12.5 by type. Valid totals run 0 → 20 → 27 → 47 → 50. The mean is 10 and the highest is 20. Both twenties count.</p></details>
+<details><summary>0, 0, “zero”, 0, 0, 0</summary><p>Reject the text. The five accepted zeros give 0, 0, 0.</p></details>
+<details><summary>20, 20, 20, 20, 20</summary><p>The upper boundary is inclusive. Output 100, 20, 20. Repeated maxima do not increase the highest score.</p></details></section>
+<section id="challenge" class="panel chapter-check" aria-labelledby="writing-title">
+<h2 id="writing-title">Written practice · 8 marks</h2>
+<nav class="study-tools" aria-label="Written practice study tools">
+<a href="../study.html?topic=7" data-icon="vocabulary">Flashcards</a>
+<a href="../study.html?topic=7&amp;mode=mistakes" data-icon="list">My mistakes</a>
+<a class="retry-link" href="practice.html?retry=1" hidden>Retry mistakes</a>
+<span class="storage-note"></span>
+</nav>
+<p>Answer here or on paper. Open the guidance, tick each point you earned and record your score. Leave all boxes empty to record zero. Equivalent correct answers count.</p>
+<form id="written-work" autocomplete="off" aria-labelledby="writing-title">
+<div class="written-question" id="written-q1" tabindex="-1">
+<h3><label for="written-1">1. A different marks algorithm</label></h3>
+<p id="prompt-1">Read five valid integer marks from 0 to 100 inclusive. Reject and re-enter invalid marks. Write pseudocode to output the total, average, maximum and minimum. Assume each input is an integer.</p>
+<textarea rows="5" id="written-1" aria-describedby="prompt-1" spellcheck="false"></textarea>
+<details><summary>Reveal solution guidance · 4 marks</summary>
+<p>Initialise Total to 0. Validate each mark with a loop before using it. Set Min and Max from the first accepted mark, then update them as you go. Add each valid mark to Total. Output Total, Total / 5, Max and Min. Test all-equal marks, extreme marks and invalid input.</p>
+<p class="review-tip">Trace the inputs −1, 5, 7, 10, 9, 4. Only five values count. Check for a total of 35, mean of 7, maximum of 10 and minimum of 4.</p>
+<fieldset><legend>My marking checklist</legend>
+<label><input type="checkbox"> <span>Accept exactly five valid marks, retrying any outside 0 to 100.</span></label>
+<label><input type="checkbox"> <span>Initialise Total once and add each accepted mark once.</span></label>
+<label><input type="checkbox"> <span>Track both extremes from the first valid mark or suitable initial bounds.</span></label>
+<label><input type="checkbox"> <span>Output all four results using Total / 5 for the mean.</span></label>
+</fieldset>
+<div class="record-row">
+<button type="button" class="primary record-score">Record 0 / 4</button>
+<span class="record-note" role="status"></span>
+</div>
 </details>
-</section>
+<div class="written-foot"><a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-26">Slide 26 · Five scores: model algorithm <span aria-hidden="true">↗</span></a><span class="task-result">0 / 4</span></div>
+</div>
+<div class="written-question" id="written-q2" tabindex="-1">
+<h3><label for="written-2">2. Test the locker code</label></h3>
+<p id="prompt-2">A locker accepts a code only if it contains exactly four decimal digits. Leading zeros are allowed. Give one valid example starting with zero and three invalid examples. Test length on both sides of the limit and the character rule. State each expected result.</p>
+<textarea rows="5" id="written-2" aria-describedby="prompt-2" spellcheck="false"></textarea>
+<details><summary>Reveal solution guidance · 4 marks</summary>
+<p>The code is a string. Accept &quot;0123&quot;. Reject &quot;123&quot; for being short, &quot;12345&quot; for being long and &quot;12A4&quot; for containing a letter. Test one reason for failure at a time.</p>
+<p class="review-tip">Test one rule at a time. Keep four characters when testing a letter, and use only digits when testing length. Keep the code as a string to preserve the first zero.</p>
+<fieldset><legend>My marking checklist</legend>
+<label><input type="checkbox"> <span>Accept four digits starting with 0.</span></label>
+<label><input type="checkbox"> <span>Reject a three-digit string.</span></label>
+<label><input type="checkbox"> <span>Reject a five-digit string.</span></label>
+<label><input type="checkbox"> <span>Reject four characters containing a non-digit.</span></label>
+</fieldset>
+<div class="record-row">
+<button type="button" class="primary record-score">Record 0 / 4</button>
+<span class="record-note" role="status"></span>
+</div>
+</details>
+<div class="written-foot"><a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-23">Slide 23 · A test plan makes expectations explicit <span aria-hidden="true">↗</span></a><span class="task-result">0 / 4</span></div>
+</div>
+<p class="retry-done" role="status" hidden>All caught up. <a href="practice.html#quiz">Full practice</a></p>
+<div class="controls"><button type="reset">Reset written work</button>
+<span class="status" id="written-score" role="status">Self-assessed · 0 / 8</span><a href="#quiz">Quick check ↑</a>
+<a class="retry-link" href="practice.html?retry=1" hidden>Retry mistakes</a>
+<a href="../study.html?topic=7&amp;mode=mistakes">My mistakes</a></div>
+</form></section>
 </main><footer class="wrap"><nav class="pagination" aria-label="Adjacent topics"><a href="../topic-6/topic-6-overview.html">← Topic 6</a><a data-icon="chapter" href="../topic-8-programming/topic-8-overview.html">Topic 8 →</a></nav>
 <p>IGCS0478 · Study resources for the 2026–2028 syllabus. Practice questions are original study exercises.</p>
 </footer>

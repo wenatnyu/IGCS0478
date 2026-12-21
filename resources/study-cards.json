@@ -1,0 +1,1598 @@
+{
+  "1": {
+    "bit": [
+      "比特（二进制位）",
+      "A single binary digit. It can hold either 0 or 1."
+    ],
+    "binary number system": [
+      "二进制",
+      "A base-2 system with place values 1, 2, 4, 8 and so on, reading from right to left."
+    ],
+    "hexadecimal number system": [
+      "十六进制",
+      "A base-16 system using 0–9 and A–F. Each digit represents four binary bits."
+    ],
+    "error code": [
+      "错误代码",
+      "A value identifying a particular fault so someone can look up its cause."
+    ],
+    "MAC address": [
+      "媒体访问控制地址",
+      "An identifier for a network interface on a local link. A typical 48-bit address uses twelve hexadecimal digits."
+    ],
+    "IP address": [
+      "互联网协议地址",
+      "A logical address assigned to a network interface. Routers use the destination address to forward packets."
+    ],
+    "HTML": [
+      "超文本标记语言",
+      "HyperText Markup Language uses tags to structure web content such as headings, links and paragraphs."
+    ],
+    "overflow error": [
+      "溢出错误",
+      "A calculation produces a result outside the range the available bits can represent. For example, unsigned eight-bit addition cannot store 256."
+    ],
+    "logical shift": [
+      "逻辑移位",
+      "Move a bit pattern left or right, discard bits beyond the register and fill empty positions with zeros."
+    ],
+    "two’s complement": [
+      "二进制补码",
+      "A signed representation where the leftmost bit has a negative weight. With eight bits, the range is −128 to 127."
+    ],
+    "ASCII code": [
+      "美国信息交换标准代码",
+      "A seven-bit code for 128 characters, including letters, digits and control characters. Uppercase A has denary code 65."
+    ],
+    "character set": [
+      "字符集",
+      "A collection of characters a system can represent. A character code assigns each one a numeric value."
+    ],
+    "Unicode": [
+      "统一码",
+      "An international standard assigning code points to characters from many writing systems. Its first 128 values match ASCII."
+    ],
+    "sampling resolution": [
+      "采样分辨率",
+      "The number of bits used for one sound sample. More bits allow finer distinctions between amplitude levels."
+    ],
+    "bit depth": [
+      "位深度（音频）",
+      "In digital audio, the bits per sample determine how many amplitude levels are available. Eight bits give 256 levels."
+    ],
+    "colour depth": [
+      "色深",
+      "The number of bits allocated to each pixel’s colour. Four bits allow up to sixteen different colours."
+    ],
+    "sampling rate": [
+      "采样率",
+      "The number of measurements of a sound wave taken each second, measured in hertz."
+    ],
+    "bitmap image": [
+      "位图",
+      "A picture stored as a rectangular grid, with a colour value for each pixel."
+    ],
+    "pixel": [
+      "像素",
+      "One picture element in a bitmap. Each element occupies a specific row and column."
+    ],
+    "image resolution": [
+      "图像分辨率",
+      "The dimensions of an image in pixels. A 640 × 480 image contains 307,200 pixels."
+    ],
+    "pixelated (image)": [
+      "像素化（图像）",
+      "A blocky appearance caused by individual pixels becoming visible, often when a small bitmap is enlarged."
+    ],
+    "pixel density": [
+      "像素密度",
+      "How closely pixels are packed along a physical length, usually measured in pixels per inch (PPI)."
+    ],
+    "compression": [
+      "压缩",
+      "Encoding data in fewer bits to save storage space or reduce transmission time."
+    ],
+    "bandwidth": [
+      "带宽",
+      "The maximum data transfer rate of a communication link, usually expressed in bits per second."
+    ],
+    "lossy (file compression)": [
+      "有损压缩",
+      "Reduces file size by permanently discarding some information. Decompression can only approximate the original data."
+    ],
+    "lossless (file compression)": [
+      "无损压缩",
+      "Encodes data so decompression restores every original bit. This matters for programs and text files."
+    ],
+    "audio compression": [
+      "音频压缩",
+      "Reduces the bits needed to store sound by encoding patterns efficiently or discarding less audible detail."
+    ],
+    "MP3": [
+      "MP3 音频格式",
+      "A lossy audio format that saves space by discarding sound information listeners are less likely to notice."
+    ],
+    "MP4": [
+      "MP4 多媒体封装格式",
+      "A multimedia container that can hold compressed video, audio and subtitles together in one file."
+    ],
+    "JPEG": [
+      "JPEG 图像格式",
+      "A common image format for photographs. Typical encoders use lossy compression, which can blur fine detail."
+    ],
+    "run length encoding (RLE)": [
+      "行程长度编码（游程编码）",
+      "A lossless method that stores each run as a value and a count. For example, AAAAABBB can become 5A3B."
+    ]
+  },
+  "2": {
+    "data packet": [
+      "数据包",
+      "A unit of data sent across a network, often carrying one part of a larger message."
+    ],
+    "packet header": [
+      "数据包首部",
+      "Control information before the payload. It includes addressing details and may include a sequence number for reassembly."
+    ],
+    "packet trailer": [
+      "数据包尾部",
+      "Extra information placed after the payload, often including a value for detecting transmission errors."
+    ],
+    "cyclic redundancy check (CRC)": [
+      "循环冗余校验",
+      "An error check based on binary polynomial division. The receiver checks the transmitted remainder to detect changes in the data."
+    ],
+    "payload": [
+      "有效载荷",
+      "The content carried for delivery, such as part of a photograph, excluding the header and trailer."
+    ],
+    "node": [
+      "网络节点",
+      "A point on a network that can send, receive or forward data, such as a computer or router."
+    ],
+    "packet switching": [
+      "分组交换",
+      "A message travels in separate packets that may take different routes. The destination reassembles them in order."
+    ],
+    "router": [
+      "路由器",
+      "A device that uses the destination IP address and a routing table to forward packets between networks."
+    ],
+    "real time streaming": [
+      "实时流式传输",
+      "Audio or video is transmitted as an event happens, allowing playback while more data arrives."
+    ],
+    "hopping/hop number": [
+      "跳数与跳数限制",
+      "Each router reduces the remaining hop limit. When it reaches zero, the router discards the packet to prevent endless circulation."
+    ],
+    "simplex": [
+      "单工",
+      "Data travels in one direction only, as in a traditional radio broadcast."
+    ],
+    "half-duplex": [
+      "半双工",
+      "Both ends can transmit, but they take turns, as on a walkie-talkie."
+    ],
+    "full-duplex": [
+      "全双工",
+      "Both ends can transmit and receive simultaneously, as in a telephone conversation."
+    ],
+    "serial data transmission": [
+      "串行数据传输",
+      "Bits travel one after another over a single channel in each direction."
+    ],
+    "parallel data transmission": [
+      "并行数据传输",
+      "Several bits travel at the same time on separate channels, usually over a short distance."
+    ],
+    "skewed (data)": [
+      "数据时序偏斜",
+      "Bits sent together on parallel channels arrive at slightly different times, making the group harder to read correctly."
+    ],
+    "universal serial bus (USB)": [
+      "通用串行总线",
+      "A standard for connecting peripherals that supports serial data transfer and can also supply electrical power."
+    ],
+    "parity check": [
+      "奇偶校验",
+      "Checks whether the total number of ones follows an agreed even or odd rule. An even number of bit flips can go undetected."
+    ],
+    "parity bit": [
+      "奇偶校验位",
+      "An extra bit chosen to make the total number of ones even or odd as agreed."
+    ],
+    "parity block": [
+      "二维奇偶校验块",
+      "Data arranged in rows and columns with parity checks in both directions. One flipped bit lies at the failing row and column’s intersection."
+    ],
+    "parity byte": [
+      "奇偶校验字节",
+      "An additional byte whose bits provide a separate parity check for each column of a block of bytes."
+    ],
+    "checksum": [
+      "校验和",
+      "A value calculated from a block of data. The receiver recomputes it and compares the values to detect corruption."
+    ],
+    "automatic repeat request (ARQ)": [
+      "自动重传请求",
+      "A transmission method in which the sender resends data after a negative acknowledgement or a timeout."
+    ],
+    "acknowledgement": [
+      "确认消息",
+      "A reply from the receiver telling the sender that data has arrived. A positive reply indicates successful receipt."
+    ],
+    "timeout": [
+      "超时",
+      "The sender’s waiting period expires without the expected reply. In ARQ this triggers retransmission."
+    ],
+    "echo check": [
+      "回送校验",
+      "The receiver sends a copy of the data back. The original sender compares it with the data sent."
+    ],
+    "check digit": [
+      "校验数字",
+      "An extra digit calculated from the others in an identifier to detect common input errors."
+    ],
+    "eavesdropper": [
+      "窃听者",
+      "An unauthorised person who listens to communications or reads data in transit."
+    ],
+    "encryption": [
+      "加密",
+      "Using a key and an algorithm to turn readable data into ciphertext to protect confidentiality."
+    ],
+    "plaintext": [
+      "明文",
+      "The original data supplied to an encryption algorithm or recovered after successful decryption."
+    ],
+    "ciphertext": [
+      "密文",
+      "The encrypted form of a message. The intended receiver uses the appropriate key to recover the original."
+    ],
+    "encryption algorithm": [
+      "加密算法",
+      "A defined set of steps that uses a key to transform plaintext into ciphertext."
+    ],
+    "symmetric encryption": [
+      "对称加密",
+      "The sender and receiver share one secret key to encrypt and decrypt messages."
+    ],
+    "asymmetric encryption": [
+      "非对称加密",
+      "A method using a linked pair of keys. For confidentiality, the sender encrypts with the recipient’s public key."
+    ],
+    "public key": [
+      "公钥",
+      "The shareable half of a key pair. Others can use it to encrypt messages for its owner."
+    ],
+    "private key": [
+      "私钥",
+      "The secret half of a key pair. Its owner can decrypt messages encrypted with the corresponding public key."
+    ],
+    "quantum computer": [
+      "量子计算机",
+      "A computer that processes quantum bits called qubits. Quantum effects can speed up certain kinds of calculation."
+    ]
+  },
+  "3": {
+    "central processing unit (CPU)": [
+      "中央处理器",
+      "The processor that fetches, decodes and executes program instructions while coordinating operations across the computer."
+    ],
+    "integrated circuit": [
+      "集成电路",
+      "A miniature electronic circuit with many connected components formed on a single semiconductor chip."
+    ],
+    "von Neumann architecture": [
+      "冯·诺依曼体系结构",
+      "A stored-program design in which instructions and data share the same main memory."
+    ],
+    "Arithmetic & Logic Unit (ALU)": [
+      "算术逻辑单元",
+      "The part of a processor that performs calculations, comparisons and logical operations such as AND."
+    ],
+    "accumulator (ACC)": [
+      "累加器",
+      "A CPU register that holds intermediate values and results produced by the ALU."
+    ],
+    "memory address register (MAR)": [
+      "存储器地址寄存器",
+      "Holds the address of the memory location the processor is about to read or write."
+    ],
+    "current instruction register (CIR)": [
+      "当前指令寄存器",
+      "Holds the instruction while the control unit decodes it and the processor carries it out."
+    ],
+    "memory data register (MDR)": [
+      "存储器数据寄存器",
+      "Temporarily holds a value arriving from memory or a value waiting to be written there."
+    ],
+    "program counter (PC)": [
+      "程序计数器",
+      "Holds the address of the next instruction to fetch. A jump can change this address."
+    ],
+    "control unit": [
+      "控制单元",
+      "Decodes instructions and sends signals that coordinate the work of the processor and other components."
+    ],
+    "system clock": [
+      "系统时钟",
+      "Produces regular timing pulses to synchronise operations within the computer."
+    ],
+    "clock cycle": [
+      "时钟周期",
+      "One complete period of the clock signal. A 3 GHz clock completes three billion such periods each second."
+    ],
+    "immediate access store (IAS)": [
+      "即时访问存储器（主存）",
+      "Main memory holding the instructions and data currently needed by the processor."
+    ],
+    "backing store": [
+      "辅助存储器",
+      "Secondary storage that keeps files and programs when power is off, such as an SSD."
+    ],
+    "cache": [
+      "高速缓存",
+      "Small, fast memory near the processor that keeps copies of frequently needed instructions and data to reduce access time."
+    ],
+    "register": [
+      "寄存器",
+      "A very small, fast storage location inside the processor for an instruction, address or value."
+    ],
+    "address": [
+      "存储地址",
+      "A number identifying a particular memory location so the processor can access it."
+    ],
+    "memory location": [
+      "存储单元",
+      "A place in memory that holds a value and has its own address."
+    ],
+    "system buses": [
+      "系统总线",
+      "Communication paths linking the processor, memory and other components. They carry addresses, data and control signals."
+    ],
+    "address bus": [
+      "地址总线",
+      "Carries the address of the location the processor wants to access, usually from the processor to memory."
+    ],
+    "data bus": [
+      "数据总线",
+      "A two-way path carrying data and instructions between the processor, memory and other devices."
+    ],
+    "control bus": [
+      "控制总线",
+      "Carries signals that coordinate operations, including read and write requests and interrupt signals."
+    ],
+    "unidirectional": [
+      "单向的",
+      "Signals can travel along the connection in only one direction."
+    ],
+    "bidirectional": [
+      "双向的",
+      "A connection allows information to travel from either end to the other."
+    ],
+    "word": [
+      "机器字",
+      "A group of bits the processor handles as a single unit, for example 32 or 64 bits."
+    ],
+    "overclocking": [
+      "超频",
+      "Running a processor above its rated clock speed, which can increase heat output and reduce stability."
+    ],
+    "core": [
+      "处理器核心",
+      "An individual processing unit within a CPU that can execute its own sequence of instructions."
+    ],
+    "dual core": [
+      "双核",
+      "A processor with two cores that can run two instruction streams in parallel."
+    ],
+    "quad core": [
+      "四核",
+      "A processor with four cores. Performance gains depend on how well the workload can be divided."
+    ],
+    "Fetch–Decode–Execute": [
+      "取指令、译码、执行",
+      "The processor reads an instruction from memory, determines the required operation and carries it out before repeating the cycle."
+    ],
+    "Basic Input/Output System (BIOS)": [
+      "基本输入输出系统",
+      "Startup firmware that checks and initialises hardware, then begins the process of loading the operating system."
+    ],
+    "opcode": [
+      "操作码",
+      "The part of a machine instruction specifying the operation to perform, such as adding or loading."
+    ],
+    "operand": [
+      "操作数",
+      "A value an instruction acts on, or a reference to where that value is stored."
+    ],
+    "instruction set": [
+      "指令集",
+      "The collection of machine instructions a particular processor is designed to recognise and execute."
+    ],
+    "embedded system": [
+      "嵌入式系统",
+      "A computer built into a larger product for a dedicated task, such as controlling a washing machine."
+    ],
+    "barcode": [
+      "条形码",
+      "A machine-readable pattern of bars and spaces whose widths encode data, such as a product identifier."
+    ],
+    "key field": [
+      "关键字段",
+      "A field whose unique value lets the system locate a specific record, such as a product code."
+    ],
+    "quick response (QR) code": [
+      "快速响应码（二维码）",
+      "A two-dimensional pattern of squares that a camera can scan to retrieve data such as a web address."
+    ],
+    "frame QR code": [
+      "带画框的二维码",
+      "A QR code with a designated area for an image or message, such as a company logo."
+    ],
+    "DAC (digital to analogue converter)": [
+      "数模转换器",
+      "Converts a digital value into a corresponding analogue signal, for example to reproduce recorded sound."
+    ],
+    "ADC (analogue to digital converter)": [
+      "模数转换器",
+      "Samples an analogue signal, such as a sensor voltage, and converts the measurements into digital values."
+    ],
+    "charge-coupled device (CCD)": [
+      "电荷耦合器件",
+      "An image sensor that collects electrical charge according to light intensity and transfers it across the chip for reading."
+    ],
+    "virtual keyboard": [
+      "虚拟键盘",
+      "An on-screen set of keys that accepts input through touch or a pointing device."
+    ],
+    "touch screen": [
+      "触摸屏",
+      "A display that also detects where a user touches it, combining output and input in one device."
+    ],
+    "repetitive strain injury (RSI)": [
+      "重复性劳损",
+      "Discomfort or injury linked to repeating the same movement over time, such as frequent mouse clicks."
+    ],
+    "optical mouse": [
+      "光电鼠标",
+      "Uses a light source and sensor to compare successive images of a surface and detect movement."
+    ],
+    "pointing device": [
+      "指点设备",
+      "An input device such as a mouse or touchpad used to move a pointer and select objects."
+    ],
+    "complementary metal oxide semi-conductor (CMOS)": [
+      "互补金属氧化物半导体",
+      "A chip technology used in processors and image sensors. In a camera, each sensor pixel converts light into an electrical signal."
+    ],
+    "digital signal processor (DSP)": [
+      "数字信号处理器",
+      "A specialised processor that rapidly processes digitised signals, for example to estimate mouse movement from successive images."
+    ],
+    "optical character recognition": [
+      "光学字符识别",
+      "Software identifies characters in an image of a document and converts them into searchable, editable text."
+    ],
+    "computer-aided design (CAD)": [
+      "计算机辅助设计",
+      "Using software to draw, adjust and test designs, such as a three-dimensional model of a machine part."
+    ],
+    "computed tomographic (CT) scanner": [
+      "计算机断层扫描仪",
+      "Collects X-ray measurements from several angles. A computer reconstructs cross-sectional images that can form a three-dimensional model."
+    ],
+    "capacitive touch screen": [
+      "电容式触摸屏",
+      "Detects a finger or compatible stylus by measuring local changes in capacitance across the screen."
+    ],
+    "infra-red touch screen": [
+      "红外式触摸屏",
+      "Uses a grid of invisible light beams. Sensors identify which beams a touch interrupts to locate it."
+    ],
+    "resistive touch screen": [
+      "电阻式触摸屏",
+      "Pressure brings two conductive layers into contact, allowing the controller to calculate the touch position."
+    ],
+    "actuator": [
+      "执行器",
+      "An output component that converts a control signal into physical action, such as opening a valve."
+    ],
+    "digital micromirror device (DMD)": [
+      "数字微镜器件",
+      "A projector chip with tiny tilting mirrors that direct light towards or away from the lens to form an image."
+    ],
+    "thermal bubble": [
+      "热气泡喷墨技术",
+      "A heater creates a vapour bubble in an inkjet chamber. The expanding bubble pushes an ink droplet through the nozzle."
+    ],
+    "piezoelectric crystal": [
+      "压电晶体",
+      "Changes shape when a voltage is applied. In an inkjet printer, this change forces a droplet through the nozzle."
+    ],
+    "direct 3D printing": [
+      "直接式三维打印",
+      "A print head deposits building material directly in successive layers to form a solid object."
+    ],
+    "binder 3D printing": [
+      "黏结剂三维打印",
+      "The printer spreads powder, then adds liquid binder to selected areas. Repeating these steps builds the object layer by layer."
+    ],
+    "cathode": [
+      "阴极",
+      "The negative electrode in a working OLED that supplies electrons to the organic layers."
+    ],
+    "anode": [
+      "阳极",
+      "The positive electrode in a working OLED that draws electrons away, leaving positive charge carriers called holes."
+    ],
+    "organic LED (OLED)": [
+      "有机发光二极管",
+      "A display component whose organic layers emit light when current flows, allowing each pixel to light up without a backlight."
+    ],
+    "loudspeaker": [
+      "扬声器",
+      "An output device that turns electrical signals into vibrations of a diaphragm, producing sound waves in the air."
+    ],
+    "memory": [
+      "主存储器",
+      "Primary storage accessible directly by the processor for instructions and data. Examples include RAM and ROM."
+    ],
+    "random access memory (RAM)": [
+      "随机存取存储器",
+      "Read/write working memory for programs and data in use. Ordinary system RAM loses its contents when power is removed."
+    ],
+    "read only memory (ROM)": [
+      "只读存储器",
+      "Non-volatile memory holding instructions that normally remain unchanged, such as startup firmware."
+    ],
+    "dynamic RAM (DRAM)": [
+      "动态随机存取存储器",
+      "Stores each bit as charge in a capacitor. Charge gradually leaks away, so the memory needs regular refreshing."
+    ],
+    "static RAM (SRAM)": [
+      "静态随机存取存储器",
+      "Stores bits in electronic circuits that hold their state while powered without periodic refresh. Often used for CPU cache."
+    ],
+    "volatile": [
+      "易失性的",
+      "Describes memory that requires power to keep its contents, such as ordinary RAM."
+    ],
+    "refresh": [
+      "存储器刷新",
+      "Periodically restoring the charge in DRAM cells to preserve their stored bits."
+    ],
+    "flip flop": [
+      "触发器",
+      "An electronic circuit with two stable states that can store one bit of information."
+    ],
+    "latency": [
+      "延迟",
+      "The delay between requesting data and the start of its delivery, such as waiting for a disk sector to rotate into position."
+    ],
+    "SSD endurance": [
+      "固态硬盘写入耐久度",
+      "The amount of writing a solid-state drive is rated to withstand, often expressed in total terabytes written."
+    ],
+    "optical storage": [
+      "光存储",
+      "Storage that uses a laser to read patterns on discs such as CDs, DVDs or Blu-ray discs."
+    ],
+    "dual layering": [
+      "双层存储技术",
+      "An optical disc uses two recording layers to increase capacity. The laser focuses at different depths to read each layer."
+    ],
+    "virtual memory": [
+      "虚拟内存",
+      "The operating system can move less-used memory pages to secondary storage to free RAM for active pages."
+    ],
+    "disk thrashing (HDD)": [
+      "硬盘抖动（频繁换页）",
+      "Excessive movement of pages between RAM and disk leaves little time for useful processing and greatly slows the system."
+    ],
+    "thrash point": [
+      "抖动临界点",
+      "The stage at which demand for memory causes so much paging that application performance drops sharply."
+    ],
+    "data redundancy": [
+      "数据冗余",
+      "Storing duplicate copies of data. Unnecessary copies waste space, while deliberate duplication can protect against storage failure."
+    ],
+    "cloud storage": [
+      "云存储",
+      "Files are held on remote servers and accessed through a network, typically over the internet."
+    ],
+    "network interface card (NIC)": [
+      "网络接口卡（网卡）",
+      "Hardware that connects a computer to a network and sends and receives frames over a wired or wireless link."
+    ],
+    "router": [
+      "路由器",
+      "Connects different networks and chooses where to send each packet using its destination IP address."
+    ],
+    "static IP address": [
+      "静态 IP 地址",
+      "A fixed network address that stays the same until reconfigured, useful for a server other devices need to locate."
+    ],
+    "MAC address": [
+      "媒体访问控制地址",
+      "An identifier used to deliver frames to a network interface on a local link, often written as six hexadecimal pairs."
+    ],
+    "dynamic IP address": [
+      "动态 IP 地址",
+      "An address allocated for a limited lease. The device may receive the same address when the lease renews."
+    ],
+    "dynamic host configuration protocol (DHCP)": [
+      "动态主机配置协议",
+      "Lets a network server automatically assign an IP address and supply settings such as a default gateway and DNS server."
+    ]
+  },
+  "4": {
+    "utility programs (utilities)": [
+      "实用程序",
+      "System tools that maintain, protect or manage a computer, for example backup and disk-cleaning programs."
+    ],
+    "malware": [
+      "恶意软件",
+      "Software designed to cause harm, disrupt operations or gain unauthorised access to data or systems."
+    ],
+    "anti-virus software": [
+      "防病毒软件",
+      "Scans files or running programs for signs of infection and can isolate or remove suspected threats."
+    ],
+    "heuristic checking": [
+      "启发式检测",
+      "Uses rules to recognise suspicious characteristics or behaviour, helping security software identify previously unseen threats."
+    ],
+    "quarantine": [
+      "隔离",
+      "Keeping a suspected file in a restricted area so it cannot run normally while it is assessed."
+    ],
+    "defragmentation": [
+      "磁盘碎片整理",
+      "Rearranges scattered file blocks on a hard disk into neighbouring positions, reducing movement of the read/write head."
+    ],
+    "contiguous": [
+      "连续存放的",
+      "Stored in neighbouring locations with no gaps between successive blocks of data."
+    ],
+    "back-up": [
+      "备份",
+      "A separate copy of data that can be used to restore the original after loss or damage."
+    ],
+    "screensaver": [
+      "屏幕保护程序",
+      "A program that blanks the display or shows changing images after a period of inactivity."
+    ],
+    "device driver": [
+      "设备驱动程序",
+      "Software that translates operating system requests into commands a particular hardware device understands."
+    ],
+    "descriptor": [
+      "USB 设备描述符",
+      "Structured information supplied by a USB device, such as its manufacturer ID, product ID and supported functions."
+    ],
+    "operating system": [
+      "操作系统",
+      "System software that manages hardware and software resources, provides a user interface and supports applications."
+    ],
+    "boot up/bootstrap loader": [
+      "系统启动与引导加载程序",
+      "During startup, a small loader brings the operating system kernel into memory and passes control to it."
+    ],
+    "EEPROM": [
+      "电可擦可编程只读存储器",
+      "Non-volatile memory that can be erased and reprogrammed electrically, allowing stored settings or firmware to be updated."
+    ],
+    "human computer interface (HCI)": [
+      "人机界面",
+      "The means by which a user gives instructions to a computer and receives feedback."
+    ],
+    "command line interface (CLI)": [
+      "命令行界面",
+      "A text-based interface where users type commands and parameters at a prompt to perform tasks."
+    ],
+    "graphical user interface (GUI)": [
+      "图形用户界面",
+      "An interface that lets users interact with graphical elements such as buttons, icons and menus."
+    ],
+    "windows icons menu and pointing device (WIMP)": [
+      "窗口、图标、菜单和指点设备",
+      "A desktop interface in which users control windows and select icons or menu items with a pointer."
+    ],
+    "post-WIMP": [
+      "超越传统桌面的交互界面",
+      "An interface that supports interactions such as pinching to zoom, swiping or rotating an object with two fingers."
+    ],
+    "memory management": [
+      "内存管理",
+      "The operating system allocates memory to processes, tracks which areas are in use and releases memory when tasks finish."
+    ],
+    "security management": [
+      "安全管理",
+      "The operating system checks user identities and enforces permissions to control access to files and other resources."
+    ],
+    "hardware management": [
+      "硬件管理",
+      "The operating system coordinates access to devices through drivers and manages shared equipment such as printers."
+    ],
+    "buffer": [
+      "缓冲区",
+      "Temporary storage for data being transferred between components that may operate at different speeds."
+    ],
+    "file management": [
+      "文件管理",
+      "The operating system organises data into files and folders and supports operations such as copying, renaming and deleting."
+    ],
+    "interrupt": [
+      "中断",
+      "A signal requesting the processor’s attention, for example when an input device has data ready."
+    ],
+    "multitasking": [
+      "多任务处理",
+      "The operating system keeps multiple tasks progressing by sharing processor time or running tasks on different cores."
+    ],
+    "administrator": [
+      "系统管理员",
+      "A user with elevated permissions to manage accounts, software, hardware and system settings."
+    ],
+    "user account": [
+      "用户账户",
+      "A system identity linked to a user’s access rights, personal settings and files."
+    ],
+    "error handling routine": [
+      "错误处理例程",
+      "Code that responds to a fault, for example by displaying a useful message and requesting new input."
+    ],
+    "firmware": [
+      "固件",
+      "Software kept in non-volatile memory that controls the basic operations of a hardware device."
+    ],
+    "interrupt priority": [
+      "中断优先级",
+      "A ranking that helps the processor decide which pending interrupt to handle first."
+    ],
+    "service (an interrupt)": [
+      "处理中断",
+      "Respond to an accepted interrupt by saving the necessary processor state, running the handler and restoring the state for resumption."
+    ],
+    "interrupt service routine (ISR)": [
+      "中断服务例程",
+      "A block of code the processor executes to handle a specific interrupt, such as a key press."
+    ],
+    "machine code": [
+      "机器码",
+      "Binary instructions that a particular processor can decode and execute directly."
+    ],
+    "high-level language (HLL)": [
+      "高级语言",
+      "A programming language such as Python that uses human-readable constructs and hides many processor-specific details."
+    ],
+    "low-level language (LLL)": [
+      "低级语言",
+      "A language closely tied to a processor’s instruction set, such as assembly language or machine code."
+    ],
+    "assembly language": [
+      "汇编语言",
+      "A processor-specific language that uses mnemonics such as ADD to represent machine instructions."
+    ],
+    "assembler": [
+      "汇编程序",
+      "A translator that converts assembly instructions and symbolic addresses into machine code for a target processor."
+    ],
+    "compiler": [
+      "编译器",
+      "Translates a source program into target code before execution. The resulting code can be reused without recompiling unchanged source."
+    ],
+    "translator": [
+      "翻译程序",
+      "Software that converts instructions from one programming language into another form that a computer can process."
+    ],
+    "interpreter": [
+      "解释器",
+      "Processes and executes a program one statement at a time, reporting errors as it reaches them."
+    ],
+    "Integrated Development Environment (IDE)": [
+      "集成开发环境",
+      "Combines programming tools such as a code editor, translator and debugger in one application."
+    ],
+    "debugging": [
+      "程序调试",
+      "Finding, investigating and fixing errors in a program, then checking that the correction works."
+    ],
+    "prettyprinting": [
+      "代码美化排版",
+      "Formats source code using features such as indentation and colour highlighting to make its structure easier to read."
+    ],
+    "report window": [
+      "报告窗口",
+      "An IDE panel that shows information such as current variable values while a program runs or is stepped through."
+    ]
+  },
+  "5": {
+    "internet": [
+      "互联网",
+      "A global network of interconnected networks that exchange data using agreed protocols such as IP."
+    ],
+    "World Wide Web": [
+      "万维网",
+      "The collection of linked pages and resources that people access over the internet using a browser."
+    ],
+    "(web) browser": [
+      "网页浏览器",
+      "An application that requests web resources, interprets page code and displays the resulting pages."
+    ],
+    "hypertext mark-up language (HTML)": [
+      "超文本标记语言",
+      "The language that labels the structure of a web page with elements such as headings, links and paragraphs."
+    ],
+    "uniform resource locator (URL)": [
+      "统一资源定位符",
+      "The address of a resource, including the protocol, host and often a path such as /books."
+    ],
+    "hypertext transfer protocol secure (https)": [
+      "超文本传输安全协议",
+      "A web protocol that uses TLS to protect data in transit between the browser and the server."
+    ],
+    "hyperlink": [
+      "超链接",
+      "A selectable reference that takes the reader to a resource or another position in a document."
+    ],
+    "domain name server (DNS)": [
+      "域名服务器",
+      "A server that answers queries about domain names, for example by returning the IP address for a host."
+    ],
+    "cookie": [
+      "网站存储的小块数据",
+      "A small item of data a browser stores for a website and sends back with matching requests."
+    ],
+    "user preferences": [
+      "用户偏好",
+      "Settings such as a chosen language or theme that tailor the experience for an individual."
+    ],
+    "session cookie": [
+      "会话 Cookie",
+      "A piece of browser data intended to last only for the current browsing session."
+    ],
+    "persistent cookies": [
+      "持久性 Cookie",
+      "Items of browser data with a specified lifetime that can remain available across visits."
+    ],
+    "virtual shopping basket": [
+      "虚拟购物车",
+      "An online store’s temporary list of selected products and quantities before the customer checks out."
+    ],
+    "digital currency": [
+      "数字货币",
+      "A form of money represented electronically that can be stored and transferred using digital systems."
+    ],
+    "cryptocurrency": [
+      "加密货币",
+      "A digital currency whose transactions rely on cryptography and often a shared ledger."
+    ],
+    "cryptography": [
+      "密码学",
+      "The study of methods for protecting information, including techniques for keeping messages confidential and checking authenticity."
+    ],
+    "blockchain": [
+      "区块链",
+      "A ledger that groups records into blocks and links each block to the previous one using a hash."
+    ],
+    "timestamp": [
+      "时间戳",
+      "A recorded date and time associated with an event, such as adding an entry to a ledger."
+    ],
+    "proof-of-work": [
+      "工作量证明",
+      "A consensus mechanism in which participants demonstrate computational work before a proposed block can be accepted."
+    ],
+    "brute force attack": [
+      "穷举攻击",
+      "An attempt to gain access by trying many possible credentials. Long, unique passwords make guessing harder."
+    ],
+    "word list": [
+      "候选词表",
+      "A collection of common words or likely passwords. Predictable choices are easier to guess."
+    ],
+    "data interception": [
+      "数据拦截",
+      "The unauthorised capture of information while it travels between a sender and a receiver."
+    ],
+    "packet sniffing": [
+      "数据包分析",
+      "Capturing and inspecting network packets. Administrators can use this technique to diagnose network problems."
+    ],
+    "wardriving": [
+      "驾车搜寻无线网络",
+      "Searching for nearby wireless networks while moving through an area, often in a vehicle."
+    ],
+    "Wired Equivalent Privacy (WEP)": [
+      "有线等效保密协议",
+      "An obsolete protection scheme for early wireless networks. Its weaknesses make it unsuitable for current networks."
+    ],
+    "denial of service (DoS) attack": [
+      "拒绝服务攻击",
+      "An attempt to exhaust a service’s resources so legitimate users cannot access it."
+    ],
+    "distributed denial of service (DDoS) attack": [
+      "分布式拒绝服务攻击",
+      "A disruption in which traffic from many different devices overwhelms a service."
+    ],
+    "spam": [
+      "垃圾信息",
+      "Unwanted messages sent in bulk, often for advertising or deception."
+    ],
+    "hacking": [
+      "非法入侵",
+      "In this syllabus, gaining unauthorised access to a computer system or its data."
+    ],
+    "malware": [
+      "恶意软件",
+      "Software designed to cause harm, steal information or disrupt normal operation."
+    ],
+    "virus": [
+      "计算机病毒",
+      "Malicious code that attaches to a host file or program and can replicate when the host runs."
+    ],
+    "active host": [
+      "活动宿主程序",
+      "An infected program whose execution allows the attached virus code to run."
+    ],
+    "worm": [
+      "蠕虫",
+      "A standalone malicious program that can copy itself across a network without attaching to a host file."
+    ],
+    "Trojan horse": [
+      "特洛伊木马",
+      "A program that appears useful or harmless but conceals an unwanted or harmful function."
+    ],
+    "spyware": [
+      "间谍软件",
+      "Software that secretly monitors activity or collects information about a user."
+    ],
+    "adware": [
+      "广告软件",
+      "Software that displays advertisements, sometimes intrusively or alongside another application."
+    ],
+    "ransomware": [
+      "勒索软件",
+      "Malware that blocks access to a system or its data and demands payment to restore access."
+    ],
+    "phishing": [
+      "网络钓鱼",
+      "A deceptive message that impersonates a trusted sender to trick someone into sharing information or taking an unsafe action."
+    ],
+    "spear phishing": [
+      "鱼叉式网络钓鱼",
+      "A deceptive message tailored to a specific individual or group using information about that target."
+    ],
+    "pharming": [
+      "域名劫持诱骗",
+      "Redirecting a user to a fraudulent website even when the intended address is entered correctly."
+    ],
+    "DNS cache poisoning": [
+      "DNS 缓存投毒",
+      "False records in a resolver’s temporary store cause a domain name to resolve to an incorrect address."
+    ],
+    "social engineering": [
+      "社会工程",
+      "Manipulating people into revealing sensitive information or taking actions that compromise security."
+    ],
+    "access levels": [
+      "访问权限级别",
+      "Permission groups that control which resources a user can read, modify or administer."
+    ],
+    "anti-spyware": [
+      "反间谍软件",
+      "Software that detects, blocks or removes programs that monitor users without their knowledge."
+    ],
+    "authentication": [
+      "身份验证",
+      "Checking that a person or system is who it claims to be before granting access."
+    ],
+    "biometrics": [
+      "生物特征识别",
+      "Using measurable physical or behavioural characteristics, such as fingerprint patterns, to recognise a person."
+    ],
+    "two-step verification": [
+      "两步验证",
+      "An identity check requiring two successive steps, for example a password followed by a code."
+    ],
+    "patch": [
+      "补丁",
+      "A software update that fixes a particular defect or security weakness."
+    ],
+    "typo squatting": [
+      "域名抢注（拼写仿冒）",
+      "Registering a domain similar to a familiar one to attract people who mistype its address."
+    ],
+    "firewall": [
+      "防火墙",
+      "Hardware or software that allows or blocks network traffic according to a set of rules."
+    ],
+    "proxy server": [
+      "代理服务器",
+      "An intermediary that forwards requests for clients and may filter content or cache responses."
+    ],
+    "privacy settings": [
+      "隐私设置",
+      "Controls that let users choose what information is shared and who can see it."
+    ],
+    "secure sockets layer (SSL)": [
+      "安全套接层协议",
+      "A historical protocol for securing network connections. Modern HTTPS uses its successor, TLS."
+    ],
+    "SSL certificate": [
+      "网站数字证书",
+      "A signed document that links a public key to a domain. Browsers check it when establishing an HTTPS connection."
+    ]
+  },
+  "6": {
+    "automated system": [
+      "自动化系统",
+      "A system that uses inputs and programmed decisions to carry out a process with little or no human intervention."
+    ],
+    "distributed control system (DCS)": [
+      "分布式控制系统",
+      "Several networked controllers manage different parts of one process, such as separate production stages in a factory."
+    ],
+    "adaptive cruise control": [
+      "自适应巡航控制",
+      "A vehicle system that adjusts speed using sensor data to maintain a chosen distance from traffic ahead."
+    ],
+    "accelerometer": [
+      "加速度传感器",
+      "A sensor that measures changes in velocity and can help a phone determine its orientation."
+    ],
+    "robotics": [
+      "机器人学",
+      "The field concerned with designing, building, programming and operating robots."
+    ],
+    "robot": [
+      "机器人",
+      "A programmable machine with mechanical components that can perform physical tasks under computer control."
+    ],
+    "autonomous": [
+      "自主的",
+      "Able to make operational decisions and perform tasks without continuous human direction."
+    ],
+    "controller": [
+      "控制器",
+      "The component that processes input data, applies rules and sends signals to output devices."
+    ],
+    "WebCrawler/search bot": [
+      "网络爬虫",
+      "Software that automatically visits web pages and follows links to collect information for an index."
+    ],
+    "chatbots": [
+      "聊天机器人",
+      "Programs that interact with people through text or speech, for example to answer common support questions."
+    ],
+    "end-effector": [
+      "末端执行器",
+      "The tool at the end of a robotic arm that interacts with its surroundings, such as a gripper."
+    ],
+    "LiDaR": [
+      "激光雷达",
+      "A sensor that uses reflected laser light to measure distances and map the surrounding area."
+    ],
+    "drone": [
+      "无人机",
+      "An uncrewed aircraft that can be remotely controlled or follow a programmed route."
+    ],
+    "phenotyping": [
+      "表型分析",
+      "Measuring observable traits of organisms, for example using images to compare plant height and leaf area."
+    ],
+    "cognitive": [
+      "认知的",
+      "Relating to mental processes such as learning, reasoning, understanding or making decisions."
+    ],
+    "artificial intelligence (AI)": [
+      "人工智能",
+      "The field of creating computer systems that perform tasks such as recognising patterns, learning and reasoning."
+    ],
+    "expert system": [
+      "专家系统",
+      "A program that uses specialist knowledge and rules to provide advice or reach a conclusion in a specific domain."
+    ],
+    "explanation system": [
+      "解释系统",
+      "The component that shows which facts and rules led an expert system to its conclusion."
+    ],
+    "inference engine": [
+      "推理引擎",
+      "The component that matches facts to rules, draws conclusions and can request more information."
+    ],
+    "inference rules": [
+      "推理规则",
+      "Conditional statements describing which conclusions can be drawn when specified conditions hold."
+    ],
+    "knowledge base": [
+      "知识库",
+      "The stored facts and specialist knowledge about a domain that an expert system consults."
+    ],
+    "object": [
+      "对象",
+      "An entity represented in a knowledge base, such as a particular plant being identified."
+    ],
+    "attribute": [
+      "属性",
+      "A property describing an object, for example the flower colour of a plant."
+    ],
+    "rules base": [
+      "规则库",
+      "The collection of IF–THEN statements an expert system uses to reason about stored facts."
+    ],
+    "machine learning": [
+      "机器学习",
+      "An approach in which a model learns patterns from data and uses them to make predictions or decisions."
+    ],
+    "web scraping": [
+      "网页数据提取",
+      "Using software to extract selected information from web pages and organise it for further processing."
+    ]
+  },
+  "7": {
+    "analysis": [
+      "分析",
+      "The stage of identifying the problem, user requirements, inputs, processes and expected outputs."
+    ],
+    "design": [
+      "设计",
+      "Planning how a solution will work, including its data structures and algorithms, before writing the program."
+    ],
+    "coding": [
+      "编码",
+      "Translating a planned solution into instructions in a programming language."
+    ],
+    "testing": [
+      "测试",
+      "Running a solution with chosen data and comparing actual results with expected results."
+    ],
+    "abstraction": [
+      "抽象",
+      "Keeping the important features of a problem and leaving out details irrelevant to the solution."
+    ],
+    "decomposition": [
+      "分解",
+      "Breaking a complex problem into smaller tasks that can be solved and tested separately."
+    ],
+    "top-down design": [
+      "自顶向下设计",
+      "Starting with the overall task and repeatedly dividing it into more detailed subtasks."
+    ],
+    "inputs": [
+      "输入",
+      "The values supplied to a system for processing, such as temperatures read by a sensor."
+    ],
+    "processes": [
+      "处理过程",
+      "The operations performed on data, such as sorting values or calculating an average."
+    ],
+    "output": [
+      "输出",
+      "The result a system produces, such as a displayed total or a signal to an actuator."
+    ],
+    "storage": [
+      "存储",
+      "Keeping data for later use, for example saving the day’s readings in a file."
+    ],
+    "structure diagram": [
+      "结构图",
+      "A hierarchy showing how the main task is divided into modules and their subtasks."
+    ],
+    "flowchart": [
+      "流程图",
+      "A diagram using standard symbols and arrows to show the order of steps and decisions in an algorithm."
+    ],
+    "algorithm": [
+      "算法",
+      "A finite sequence of unambiguous steps for solving a problem."
+    ],
+    "pseudocode": [
+      "伪代码",
+      "A structured way to express an algorithm without the exact syntax of a particular programming language."
+    ],
+    "linear search": [
+      "线性查找",
+      "Inspecting items in order until the target is found or all items have been checked."
+    ],
+    "bubble sort": [
+      "冒泡排序",
+      "Repeatedly comparing neighbouring items and swapping those in the wrong order until the list is sorted."
+    ],
+    "validation": [
+      "有效性检查",
+      "Testing data against rules to see whether it is acceptable. An accepted value can still be factually wrong."
+    ],
+    "verification": [
+      "核对",
+      "Checking that data has been copied accurately from its source, for example by entering it twice and comparing."
+    ],
+    "set of test data": [
+      "一组测试数据",
+      "A planned collection of input values used with expected results to check different behaviours."
+    ],
+    "normal data": [
+      "正常数据",
+      "Typical valid input that a program is expected to accept, such as 45 for a range of 0 to 100."
+    ],
+    "abnormal data": [
+      "异常数据",
+      "Input that should be rejected, such as a negative value for a person’s age."
+    ],
+    "extreme data": [
+      "极端数据",
+      "The smallest or largest valid value, such as 0 and 100 for an inclusive mark range of 0 to 100."
+    ],
+    "boundary data": [
+      "边界数据",
+      "Values at and immediately outside acceptance limits. For integer marks 0 to 100, try −1, 0, 100 and 101."
+    ],
+    "range check": [
+      "范围检查",
+      "Testing whether a value falls within specified limits, such as an integer mark between 0 and 100 inclusive."
+    ],
+    "length check": [
+      "长度检查",
+      "Testing whether the number of characters meets a stated requirement, such as exactly four digits."
+    ],
+    "type check": [
+      "类型检查",
+      "Testing whether a value has the required data type, such as an integer for a count."
+    ],
+    "presence check": [
+      "非空检查",
+      "Testing that a required field contains a value before accepting the entry."
+    ],
+    "format check": [
+      "格式检查",
+      "Testing whether characters follow a required pattern, such as two letters followed by three digits."
+    ],
+    "check digit": [
+      "校验位",
+      "An extra digit calculated from the other digits in a code to help detect data entry errors."
+    ],
+    "Program development life cycle": [
+      "程序开发生命周期",
+      "A process that takes a program through analysis, design, coding and testing. Stages may be revisited."
+    ],
+    "System decomposition": [
+      "系统分解",
+      "Breaking a system into parts and identifying the inputs, processing, outputs and storage needed for each."
+    ],
+    "Totalling": [
+      "累加",
+      "Adding each value to a running sum. A total usually starts at zero."
+    ],
+    "Counting": [
+      "计数",
+      "Increasing a counter by one each time a particular event occurs."
+    ],
+    "Finding a minimum or maximum": [
+      "求最小值或最大值",
+      "Start with the first item, then replace the stored value each time a smaller or larger item is found."
+    ],
+    "Finding an average": [
+      "求平均数",
+      "For the arithmetic mean, divide the total by the number of included values. Check the count is positive first."
+    ],
+    "Visual check": [
+      "目视核对",
+      "A person compares the entered data with the original source to spot copying mistakes."
+    ],
+    "Double entry check": [
+      "双重输入核对",
+      "Enter the same data twice and compare the entries. Identical mistakes in both entries can pass this check."
+    ],
+    "Dry run": [
+      "手动模拟执行",
+      "Work through an algorithm by hand using test data, following each instruction and recording changes."
+    ],
+    "Trace table": [
+      "追踪表",
+      "A table that records changing variable values, conditions and outputs as an algorithm runs."
+    ],
+    "Syntax error": [
+      "语法错误",
+      "An instruction breaks a rule of the programming language, such as a missing closing bracket."
+    ],
+    "Logic error": [
+      "逻辑错误",
+      "A mistake in an algorithm that allows execution but can produce an incorrect result."
+    ],
+    "Runtime error": [
+      "运行时错误",
+      "A failure during execution, for example trying to open a missing file without handling the error."
+    ],
+    "Program code": [
+      "程序代码",
+      "Instructions written in a programming language that can be translated and executed."
+    ]
+  },
+  "8": {
+    "variable": [
+      "变量",
+      "A named storage location whose value can change as a program runs."
+    ],
+    "constant": [
+      "常量",
+      "A named value that remains fixed while the program runs."
+    ],
+    "declare": [
+      "声明",
+      "To introduce an identifier and specify its data type before using it in pseudocode."
+    ],
+    "integer": [
+      "整数",
+      "A whole number with no fractional part. Examples include −3, 0 and 42."
+    ],
+    "real number": [
+      "实数",
+      "A numeric data type that can represent values with a fractional part, such as 3.75."
+    ],
+    "char": [
+      "字符",
+      "A data type that holds a single character, such as the letter 'A' or the digit '7'."
+    ],
+    "string": [
+      "字符串",
+      "A sequence of characters treated as text, such as a name or an identifier with leading zeros."
+    ],
+    "sequence": [
+      "顺序结构",
+      "Executing instructions one after another in the order they appear."
+    ],
+    "selection": [
+      "选择结构",
+      "Choosing which instructions to execute based on a condition, for example using IF or CASE."
+    ],
+    "iteration": [
+      "循环结构",
+      "Executing a set of instructions repeatedly using a loop."
+    ],
+    "counting": [
+      "计数",
+      "Increasing a counter by one for each item or event that meets a condition."
+    ],
+    "totalling": [
+      "累加",
+      "Adding each relevant value to a running total, usually initialised to zero."
+    ],
+    "operator": [
+      "运算符",
+      "A symbol or keyword that acts on one or more values to produce a result."
+    ],
+    "arithmetic operator": [
+      "算术运算符",
+      "A symbol or keyword that performs a numerical calculation, such as addition or multiplication."
+    ],
+    "logical operator": [
+      "逻辑运算符",
+      "An operation on truth values, such as AND, OR or NOT. Also called a Boolean operator."
+    ],
+    "Boolean operator": [
+      "布尔运算符",
+      "Another name for a logical operator. It combines or negates truth values to produce TRUE or FALSE."
+    ],
+    "nesting": [
+      "嵌套",
+      "Placing a complete construct inside another, such as an IF statement inside a loop."
+    ],
+    "procedure": [
+      "过程",
+      "A named subroutine called to perform a task without returning a value through its name."
+    ],
+    "function": [
+      "函数",
+      "A named subroutine that returns a value and can be used in an expression."
+    ],
+    "parameters": [
+      "参数",
+      "Names in a subroutine definition that receive values or references when the subroutine is called."
+    ],
+    "MOD": [
+      "取余",
+      "MOD(a, b) returns the remainder when a is divided by b. For example, MOD(17, 5) = 2."
+    ],
+    "DIV": [
+      "整除",
+      "DIV(a, b) returns the quotient (whole number part) when a is divided by b. For example, DIV(17, 5) = 3."
+    ],
+    "ROUND": [
+      "四舍五入",
+      "A library routine that gives a number rounded to a specified number of decimal places."
+    ],
+    "RANDOM": [
+      "随机数函数",
+      "A library routine that generates a pseudo-random number. Check the specified range before using its result."
+    ],
+    "array": [
+      "数组",
+      "A collection of elements of the same data type under one identifier, accessed by position."
+    ],
+    "index": [
+      "下标",
+      "A value that identifies an element’s position in an array. Its lower bound depends on the declaration."
+    ],
+    "file": [
+      "文件",
+      "A named collection of data in secondary storage that can be opened, read, written and closed."
+    ],
+    "BOOLEAN": [
+      "布尔型",
+      "A data type with two possible values, TRUE and FALSE."
+    ],
+    "Count-controlled loop": [
+      "计数控制循环",
+      "A loop that repeats a specified number of times, commonly written with FOR and NEXT."
+    ],
+    "Pre-condition loop": [
+      "前条件循环",
+      "The condition is tested before the loop body runs. A WHILE loop can execute zero times."
+    ],
+    "Post-condition loop": [
+      "后条件循环",
+      "The body runs before the first condition check. REPEAT … UNTIL always runs at least once."
+    ],
+    "Local variable": [
+      "局部变量",
+      "A variable whose scope is limited to the routine or block in which it is declared."
+    ],
+    "Global variable": [
+      "全局变量",
+      "A variable declared at program level that may be accessed by multiple routines in the program."
+    ],
+    "2D array": [
+      "二维数组",
+      "An array in which two indices identify each element, often representing a row and a column."
+    ],
+    "File handling": [
+      "文件处理",
+      "Opening a file in the appropriate mode, reading or writing its contents, then closing it."
+    ],
+    "Library routine": [
+      "库例程",
+      "A reusable procedure or function provided by a library, such as a routine for rounding a number."
+    ],
+    "Maintainability": [
+      "可维护性",
+      "The ease of understanding, correcting and adapting code. Meaningful names, modular design and clear comments help."
+    ]
+  },
+  "9": {
+    "database": [
+      "数据库",
+      "An organised collection of related data that can be searched, updated and managed."
+    ],
+    "single-table database": [
+      "单表数据库",
+      "A database in which all records are stored in one table with a common set of fields."
+    ],
+    "table": [
+      "表",
+      "A structure that organises data into rows and columns."
+    ],
+    "record": [
+      "记录",
+      "One row of related field values describing a single item, such as one book."
+    ],
+    "field": [
+      "字段",
+      "A named column representing one attribute of each record, such as a book’s title."
+    ],
+    "data type": [
+      "数据类型",
+      "A classification that determines which values a field can store and the operations available on them."
+    ],
+    "primary key": [
+      "主键",
+      "A field or combination of fields that uniquely identifies each record and cannot contain a null value."
+    ],
+    "Structured Query Language (SQL)": [
+      "结构化查询语言",
+      "The language used to define, query and modify data in relational databases."
+    ],
+    "SQL scripts": [
+      "SQL 脚本",
+      "Saved sequences of database statements that can be executed together to perform a task."
+    ],
+    "SELECT": [
+      "选择列",
+      "The SQL clause that specifies which columns or calculated results to return."
+    ],
+    "FROM": [
+      "指定数据表",
+      "The SQL clause that names the table supplying the records for a query."
+    ],
+    "WHERE": [
+      "筛选条件",
+      "The SQL clause that keeps only rows satisfying a specified condition."
+    ],
+    "ORDER BY": [
+      "排序",
+      "The SQL clause that arranges query results by one or more columns in ascending or descending order."
+    ],
+    "SUM": [
+      "求和",
+      "An aggregate function that adds the non-null numeric values in a column for the selected rows."
+    ],
+    "COUNT": [
+      "计数函数",
+      "An aggregate function that counts rows with * or counts only non-null values when given a column name."
+    ],
+    "Validation": [
+      "有效性检查",
+      "Checking whether field values meet rules before accepting them, such as a non-negative price."
+    ],
+    "Text / alphanumeric": [
+      "文本型",
+      "A data type for sequences of characters. Storing a code as text preserves its leading zeros."
+    ],
+    "Date / time": [
+      "日期与时间型",
+      "A data type representing calendar dates, times or both, allowing chronological sorting and comparisons."
+    ],
+    "AND / OR": [
+      "与条件和或条件",
+      "AND requires both conditions to hold. OR accepts either or both. Use parentheses to group combined conditions."
+    ]
+  },
+  "10": {
+    "logic gate": [
+      "逻辑门",
+      "A component that applies a Boolean operation to one or more binary inputs to produce a binary output."
+    ],
+    "logic circuit": [
+      "逻辑电路",
+      "A connected arrangement of gates whose combined behaviour determines the final output."
+    ],
+    "truth table": [
+      "真值表",
+      "A table that lists every possible input combination and the corresponding output of a logic expression or circuit."
+    ],
+    "Boolean algebra": [
+      "布尔代数",
+      "A system of mathematical rules for working with truth values and operations such as AND, OR and NOT."
+    ],
+    "NOT": [
+      "非门",
+      "A single input is inverted. Input 0 gives output 1 and input 1 gives output 0."
+    ],
+    "AND": [
+      "与门",
+      "Output is 1 only when both inputs are 1."
+    ],
+    "OR": [
+      "或门",
+      "Output is 1 when at least one input is 1, including when both inputs are 1."
+    ],
+    "NAND": [
+      "与非门",
+      "Output is 0 only when both inputs are 1. All other input pairs give 1."
+    ],
+    "NOR": [
+      "或非门",
+      "Output is 1 only when both inputs are 0. All other input pairs give 0."
+    ],
+    "XOR": [
+      "异或门",
+      "Output is 1 exactly when the two inputs differ. This gate is also called EOR."
+    ],
+    "Logic expression": [
+      "逻辑表达式",
+      "A combination of inputs and Boolean operations that specifies how an output is calculated."
+    ],
+    "Intermediate result": [
+      "中间结果",
+      "A value produced by an earlier gate and used as an input to another gate in the circuit."
+    ],
+    "Input combinations": [
+      "输入组合",
+      "The possible binary patterns for a circuit. With n independent inputs there are 2ⁿ patterns, one per truth-table row."
+    ]
+  }
+}

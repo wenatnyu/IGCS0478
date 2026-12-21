@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>知识总结 / Summary</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap');
 
     body {
       margin: 0;
@@ -36,7 +35,7 @@
 
     .header {
       background-color: #1a237e;
-      padding: 18px 60px;
+      padding: 12px 40px;
       color: white;
     }
 
@@ -55,7 +54,7 @@
     .content {
       display: flex;
       flex: 1;
-      padding: 30px 50px;
+      padding: 18px 30px;
       gap: 30px;
     }
 
@@ -64,7 +63,7 @@
       border: 1px solid #e0e0e0;
       border-radius: 8px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-      padding: 25px 30px;
+      padding: 15px 22px;
       animation: slideUp 0.6s ease-out forwards;
       opacity: 0;
     }
@@ -96,7 +95,7 @@
       color: #1a237e;
       border-bottom: 3px solid #ffc107;
       padding-bottom: 12px;
-      margin-bottom: 25px;
+      margin: 0 0 16px;
       display: flex;
       align-items: center;
     }
@@ -122,14 +121,14 @@
     }
     
     .item {
-        margin-bottom: 22px;
+        margin-bottom: 10px;
     }
     
     .item-title {
         font-size: 18px;
         font-weight: 700;
         color: #1a237e;
-        margin-bottom: 10px;
+        margin: 8px 0 4px;
     }
     
     .item-title .icon-format {
@@ -140,20 +139,20 @@
     .item-detail {
         font-size: 16px;
         color: #333;
-        line-height: 1.6;
+        line-height: 1.25;
         margin-left: 10px;
         padding-left: 10px;
         border-left: 2px solid #e0e0e0;
     }
     
     .item-detail p {
-        margin: 5px 0;
+        margin: 3px 0;
     }
     
     .item-detail .subtext {
         font-size: 14px;
         color: #666;
-        margin-top: 2px;
+        margin-top: 0;
     }
     
     .item-detail strong {
@@ -180,8 +179,12 @@
           <span class="subtext">Different file types serve different application scenarios</span>
         </p>
         <p>
-          选择适合的格式可以优化性能和质量
-          <span class="subtext">Choosing the right format optimizes performance and quality</span>
+          同一段演奏，文件大小取决于事件数量、时长和比特率等因素。
+          <span class="subtext">The file size depends on the event data or on the duration and bit rate of the recording.</span>
+        </p>
+        <p>
+          比较文件大小时，MIDI 的事件数据、音源库和播放内存要分别计算。
+          <span class="subtext">Separate the MIDI file from the instrument library and RAM used for playback.</span>
         </p>
       </div>
       <div class="column column-right">
@@ -191,8 +194,8 @@
           <div class="item-detail">
             <p><strong>原理:</strong> 存储音乐指令而非音频数据</p>
             <p class="subtext"><strong>Principle:</strong> Stores musical instructions, not audio data</p>
-            <p><strong>优势:</strong> 文件小、可编辑性强、精确控制</p>
-            <p class="subtext"><strong>Advantages:</strong> Small files, highly editable, precise control</p>
+            <p><strong>优势:</strong> 事件文件通常较小，可逐音符编辑</p>
+            <p class="subtext"><strong>Advantages:</strong> Usually compact, with note-by-note editing</p>
             <p><strong>应用:</strong> 音乐创作、电子乐器控制</p>
             <p class="subtext"><strong>Applications:</strong> Music creation, electronic instrument control</p>
           </div>
@@ -200,10 +203,10 @@
         <div class="item">
           <h3 class="item-title"><span class="icon-format">🎵</span> MP3 - 有损音频压缩格式</h3>
           <div class="item-detail">
-            <p><strong>原理:</strong> 感知音乐塑形, 移除人耳不敏感的声音</p>
-            <p class="subtext"><strong>Principle:</strong> Perceptual music shaping, removes sounds inaudible to humans</p>
-            <p><strong>压缩率:</strong> 90%文件大小减少</p>
-            <p class="subtext"><strong>Compression:</strong> 90% file size reduction</p>
+            <p><strong>原理:</strong> 利用听觉掩蔽，舍弃较难听出的细节</p>
+            <p class="subtext"><strong>Principle:</strong> Perceptual coding discards less audible details</p>
+            <p><strong>压缩率:</strong> 取决于原始格式和目标比特率</p>
+            <p class="subtext"><strong>Compression:</strong> Depends on source format and target bit rate</p>
             <p><strong>特点:</strong> 有损格式, 原始数据不可恢复</p>
             <p class="subtext"><strong>Feature:</strong> Lossy format, original data irreversible</p>
           </div>
@@ -213,8 +216,8 @@
           <div class="item-detail">
             <p><strong>能力:</strong> 存储音频、视频、照片和动画</p>
             <p class="subtext"><strong>Capability:</strong> Stores audio, video, photos and animations</p>
-             <p><strong>流媒体:</strong> 支持流式传输, 不损失可识别质量</p>
-            <p class="subtext"><strong>Streaming:</strong> Supports streaming without discernible quality loss</p>
+             <p><strong>流媒体:</strong> 音画质量取决于编码和比特率</p>
+            <p class="subtext"><strong>Streaming:</strong> Quality depends on codec and bit rate</p>
             <p><strong>应用:</strong> 网络视频、多媒体制作</p>
             <p class="subtext"><strong>Applications:</strong> Web videos, multimedia production</p>
           </div>

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head><script src="../../assets/classroom-access.js" data-protected></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topic 2 · Data transmission | IGCS0478 classroom quiz</title>
+  <link rel="stylesheet" href="../../assets/unit-quiz.css">
+  <link rel="stylesheet" href="../../assets/analytics.css">
+  <script src="../../assets/study-progress.js" defer></script>
+  <script src="../../assets/unit-quiz.js" defer></script>
+  <script src="../../assets/analytics-config.js" defer></script>
+  <script src="../../assets/analytics.js" defer></script>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/course-directory.js" defer></script><script src="../../assets/site.js" defer></script>
+</head>
+<body data-topic="2">
+  <a class="skip" href="#questions">Skip to questions</a>
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <a id="hub" href="../topic-2-overview.html">← Back to Topic 2</a>
+        <a href="../../study.html?topic=2">Flashcards</a>
+        <a href="../../study.html?topic=2&amp;mode=mistakes">My mistakes</a>
+        <button id="print" type="button">Print blank quiz</button>
+      </div>
+      <p class="eyebrow">IGCS0478 &nbsp; / &nbsp; Paper 1 &nbsp; / &nbsp; Topic 2</p>
+      <h1>Data transmission</h1>
+      <p class="meta">Classroom practice &nbsp; · &nbsp; 10 questions &nbsp; · &nbsp; 10 marks &nbsp; · &nbsp; 12 min</p>
+      <p class="print-only">Name ______________________________________ &nbsp; Date ___________________</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <aside aria-label="Progress">
+      <div class="score-bar">
+        <strong id="status" role="status"></strong>
+        <span id="progress-text"></span>
+      </div>
+      <progress max="10" value="0" aria-label="Questions marked"></progress>
+      <div id="breakdown"></div>
+      <nav aria-label="Jump to a question" id="jump"></nav>
+      <button class="finish" type="button">Check answers &amp; review</button>
+      <div class="review-tools">
+        <a class="retry" href="?retry=1" hidden>Retry mistakes</a>
+        <a class="full-quiz" href="index.html" hidden>Full quiz</a>
+        <p id="storage-note"></p>
+      </div>
+    </aside>
+    <div class="paper">
+      <div class="intro">
+        <p class="paper-context">Choose one answer for each situation.<span class="screen-only"> Check your choice to see the reason and open the related lesson for revision.</span></p>
+        <p lang="zh-Hans">每题单选。提交后查看原因，点击题目下方的链接可复习对应课程。</p>
+      </div>
+      <noscript>Enable JavaScript to load the quiz and check your answers.</noscript>
+      <div id="questions"></div>
+      <div class="end">
+        <button class="finish" type="button">Check answers &amp; review</button>
+        <a href="#jump">Back to progress ↑</a>
+      </div>
+      <section id="results" hidden tabindex="-1" aria-labelledby="results-title">
+        <h2 id="results-title">Your results</h2>
+        <div id="report"></div>
+        <div class="report-actions">
+          <a class="retry" href="?retry=1" hidden>Retry mistakes</a>
+          <a class="full-quiz" href="index.html" hidden>Full quiz</a>
+          <a href="../../study.html?topic=2&amp;mode=mistakes">My mistakes</a>
+        </div>
+        <div class="end">
+          <button type="button" id="restart">Start again</button>
+          <a href="../topic-2-overview.html">Back to Topic 2 →</a>
+        </div>
+      </section>
+      <p class="reminder">Your answers stay on this page. Reloading clears them. Manage progress in <a href="../../study.html?topic=2&amp;mode=mistakes">My mistakes</a>.</p>
+    </div>
+  </main>
+  <footer></footer>
+  <script id="quiz-data" type="application/json">
+[
+  {
+    "section": "Transport choices",
+    "lesson": "2.1",
+    "prompt": "An intercom lets either person speak, but one person must release the talk button before the other can speak. Which mode is this?",
+    "marks": 1,
+    "options": [
+      "Simplex",
+      "Half-duplex",
+      "Full-duplex"
+    ],
+    "answer": 1,
+    "why": "Both directions are possible, but only one is active at a time. Simplex allows one direction only. Full-duplex allows both at once.",
+    "tip": ""
+  },
+  {
+    "section": "Transport choices",
+    "lesson": "2.1",
+    "prompt": "A sensor is a long way from its controller. Which method avoids the need to synchronise several data wires carrying different bits of the same byte?",
+    "marks": 1,
+    "options": [
+      "Parallel transmission on eight wires",
+      "Full-duplex parallel transmission",
+      "Serial transmission on a single data channel"
+    ],
+    "answer": 2,
+    "why": "Serial transmission sends bits one after another on the channel. With parallel transmission, differences in arrival time across wires can cause skew.",
+    "tip": ""
+  },
+  {
+    "section": "Transport choices",
+    "lesson": "2.1",
+    "prompt": "Packets arrive by different routes. Which packet field helps the receiver put them back in the correct order?",
+    "marks": 1,
+    "options": [
+      "Packet number in the header",
+      "Destination address in the header",
+      "Payload length"
+    ],
+    "answer": 0,
+    "why": "The packet number indicates the position in the message. The destination identifies the receiver. Size alone cannot show the order.",
+    "tip": ""
+  },
+  {
+    "section": "USB connections",
+    "lesson": "2.2",
+    "prompt": "A USB cable powers a scanner and transfers its scans to a computer. Which statement describes this connection?",
+    "marks": 1,
+    "options": [
+      "It sends an entire byte on eight parallel data wires.",
+      "It can carry power and transfer data serially.",
+      "Power from the cable means there is no data channel."
+    ],
+    "answer": 1,
+    "why": "A suitable USB connection provides power and a serial data path. A charge-only cable would not transfer these scans.",
+    "tip": ""
+  },
+  {
+    "section": "Checking a delivery",
+    "lesson": "2.3",
+    "prompt": "The seven data bits are 1011001. Which bit must be added for odd parity?",
+    "marks": 1,
+    "options": [
+      "0",
+      "1"
+    ],
+    "answer": 1,
+    "why": "The data contains four 1s. Adding 1 brings the total to five, which is odd.",
+    "tip": ""
+  },
+  {
+    "section": "Checking a delivery",
+    "lesson": "2.3",
+    "prompt": "A four-bit group including its parity bit changes from 1100 to 1010. The receiver checks even parity only. What does it report?",
+    "marks": 1,
+    "options": [
+      "It identifies both changed bits.",
+      "It detects an odd number of 1s.",
+      "The parity test passes despite the changes."
+    ],
+    "answer": 2,
+    "why": "Both groups contain two 1s. Two bits changed, so a single even-parity check misses this error. Passing the check does not prove that every bit arrived unchanged.",
+    "tip": ""
+  },
+  {
+    "section": "Checking a delivery",
+    "lesson": "2.3",
+    "prompt": "A stop-and-wait ARQ sender transmits packet 4 at 0 ms. A positive acknowledgement for packet 4 arrives at 18 ms. The timeout is 30 ms. What should it do at 18 ms?",
+    "marks": 1,
+    "options": [
+      "Cancel the timer and proceed to packet 5.",
+      "Wait until 30 ms and repeat packet 4.",
+      "Resend packet 3."
+    ],
+    "answer": 0,
+    "why": "A valid acknowledgement arrived before the deadline, so the sender can advance without waiting for a timeout.",
+    "tip": ""
+  },
+  {
+    "section": "Checking a delivery",
+    "lesson": "2.3",
+    "prompt": "The next packet leaves at 20 ms. Its timeout interval is 30 ms. No reply arrives. At what time should the sender first retransmit it?",
+    "marks": 1,
+    "options": [
+      "30 ms",
+      "40 ms",
+      "50 ms"
+    ],
+    "answer": 2,
+    "why": "The timer starts when this packet is sent. 20 ms + 30 ms = 50 ms. A lost acknowledgement can also cause a timeout.",
+    "tip": ""
+  },
+  {
+    "section": "Checking a delivery",
+    "lesson": "2.3",
+    "prompt": "A receiver finds an error in packet 6. Its negative acknowledgement reaches the sender before the timer expires. What should the sender do?",
+    "marks": 1,
+    "options": [
+      "Send packet 7 immediately.",
+      "Repeat packet 6 and restart its timer.",
+      "Assume the packet was delivered correctly."
+    ],
+    "answer": 1,
+    "why": "The negative acknowledgement requests another copy. There is no need to wait for the old timer to expire.",
+    "tip": ""
+  },
+  {
+    "section": "Confidential messages",
+    "lesson": "2.4",
+    "prompt": "A lesson compares a shared secret key with a public and private key pair. Which statement describes symmetric encryption?",
+    "marks": 1,
+    "options": [
+      "The same secret key is used to encrypt and decrypt.",
+      "The sender publishes its private key.",
+      "A parity bit makes the message confidential."
+    ],
+    "answer": 0,
+    "why": "Symmetric encryption uses a shared secret key. A public and private key pair belongs to asymmetric encryption. Parity helps detect errors.",
+    "tip": ""
+  }
+]
+  </script>
+</body>
+</html>

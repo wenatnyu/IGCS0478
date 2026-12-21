@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="../assets/classroom-access.js" data-protected></script>
+<title>Topic 2 glossary | IGCS0478</title>
+<link rel="stylesheet" href="../assets/paper2.css"><link rel="stylesheet" href="../assets/classroom.css">
+<link rel="stylesheet" href="../assets/resource-icons.css"><link rel="stylesheet" href="../assets/analytics.css">
+<script src="../assets/paper2.js" defer></script><script src="../assets/analytics-config.js" defer></script><script src="../assets/analytics.js" defer></script>
+<style>header{background:linear-gradient(120deg,#176057,#30667a)}.term small{font-weight:400;color:#606883}#term-search{width:min(100%,330px);padding:10px;font:inherit}.term{overflow-wrap:anywhere}.term[hidden]{display:none}</style><link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/course-directory.js" defer></script><script src="../assets/site.js" defer></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="home" href="topic-2-overview.html#revision">← Topic 2</a>
+<p class="eyebrow">IGCS0478 · Glossary</p><h1>Data Transmission</h1><p>37 Hodder key terms · 课堂词表</p></div></header>
+<main class="wrap" id="main"><section class="panel"><h2>Find a term</h2><p>Search the terms and definitions. Open a term to check its meaning. Classroom changes are marked separately.</p>
+<div class="controls"><label for="term-search">Search</label><input type="search" id="term-search" autocomplete="off">
+<button id="expand-terms" type="button">Expand results</button><button type="button" id="collapse-terms">Collapse all</button></div>
+<p id="term-count" role="status">37 of 37 terms</p>
+<div class="controls"><a href="../study.html?topic=2">Flashcards</a><a href="../study.html?topic=2&amp;mode=check">5-question check</a><a href="../resources/chapters/02/keywords.tsv" data-icon="download">Study TSV</a><a href="../resources/chapters/02/hodder-key-terms.pdf" data-icon="textbook">Original PDF</a><a href="../resources/chapters/02/hodder-keywords-source.tsv">Original transcription</a></div></section>
+<details class="term"><summary>data packet</summary><p>a small part of a message/data that is transmitted over a network; after transmission all the data packets are reassembled to form the original message/data</p></details>
+<details class="term"><summary>packet header</summary><p>the part of the data packet that contains the IP addresses of the sender and receiver, and includes the packet number which allows reassembly of the data packets</p></details>
+<details class="term"><summary>packet trailer</summary><p>the part of a data packet that indicates the end of the data packet and cyclic redundancy check error check</p></details>
+<details class="term"><summary>cyclic redundancy check (CRC)</summary><p>an error checking method in which all the 1-bits in the data packet payload are added and the total is stored in the packet trailer; the same calculation is repeated at the receiving station</p></details>
+<details class="term"><summary>payload</summary><p>the actual data being carried in a data packet</p></details>
+<details class="term"><summary>node</summary><p>stages in a network that can receive and transmit data packets; routers are nodes in communication networks</p></details>
+<details class="term"><summary>packet switching</summary><p>a method of transmission in which a message is broken into many data packets which can then be sent along pathways independently of each other</p></details>
+<details class="term"><summary>router</summary><p>a device that enables data packets to be moved between different networks, for example to join a LAN to a WAN</p></details>
+<details class="term"><summary>real time streaming</summary><p>the transmission of data over a network for live events where the data is sent as soon as it is received or generated</p></details>
+<details class="term"><summary>hopping/hop number</summary><p>a number in a data packet header used to stop data packets that never reach their destination from ‘clogging up’ the data paths/routes</p></details>
+<details class="term"><summary>simplex</summary><p>data that can be sent on one direction only</p></details>
+<details class="term"><summary>half-duplex</summary><p>data that can be sent in both directions but not at the same time</p></details>
+<details class="term"><summary>full-duplex</summary><p>data that can be sent in both directions at the same time (simultaneously)</p></details>
+<details class="term"><summary>serial data transmission</summary><p>sending data down one channel/wire one bit at a time</p></details>
+<details class="term"><summary>parallel data transmission</summary><p>sending data down several channels/wires several bits at a time (usually 1 byte)</p></details>
+<details class="term"><summary>skewed (data)</summary><p>data that arrives at the destination with the bits no longer synchronised</p></details>
+<details class="term"><summary>universal serial bus (USB)</summary><p>a type of serial data transmission which has become the industry standard for connecting computers to devices via a USB port</p></details>
+<details class="term"><summary>parity check</summary><p>a method used to check if data has been transferred correctly; it makes use of even parity (an even number of 1-bits) or odd parity (an odd number of 1-bits)</p></details>
+<details class="term"><summary>parity bit</summary><p>a bit (either 0 or 1) added to a byte of data in the most significant bit position; this ensures that the byte follows the correct even parity or odd parity protocol</p></details>
+<details class="term"><summary>parity block</summary><p>a horizontal and vertical parity check on a block of data being transmitted</p></details>
+<details class="term"><summary>parity byte</summary><p>an extra byte of data sent at the end of a parity block; it is composed of the parity bits generated from a vertical parity check of the data block</p></details>
+<details class="term"><summary>checksum</summary><p>a verification method used to check if data transferred has been altered or corrupted; calculated from the block of data of data being sent; the checksum value is sent after each data block</p></details>
+<details class="term"><summary>automatic repeat request (ARQ)</summary><p>a method of checking transmitted data for errors; it makes use of acknowledgement and timeout to automatically request re-sending of data if the time interval before positive acknowledgement is too long</p></details>
+<details class="term"><summary>acknowledgement</summary><p>a message sent to the receiver indicating that data has been received correctly (used in the ARQ error detection method)</p></details>
+<details class="term"><summary>timeout</summary><p>the time interval allowed to elapse before an acknowledgement is received (in the ARQ error detection method)</p></details>
+<details class="term"><summary>echo check</summary><p>a method used to check if data has been transferred correctly; data is sent to a receiver and then immediately sent back to the sender; the sender then checks if the received data matches the sent data</p></details>
+<details class="term"><summary>check digit <small>· Classroom edit</small></summary><p>An extra digit calculated from the other digits and checked to detect some data-entry errors; it cannot detect every error.</p></details>
+<details class="term"><summary>eavesdropper</summary><p>another name for a hacker who intercepts data being transmitted on a wired or wireless network</p></details>
+<details class="term"><summary>encryption</summary><p>the process of making data meaningless using encryption keys; without the correct decryption key the data cannot be decoded (unscrambled)</p></details>
+<details class="term"><summary>plaintext</summary><p>the original text/message before it is put through an encryption algorithm</p></details>
+<details class="term"><summary>ciphertext</summary><p>encrypted data that is the result of putting a plaintext message through an encryption algorithm</p></details>
+<details class="term"><summary>encryption algorithm</summary><p>a complex piece of software that takes plaintext and generates an encrypted string known as ciphertext</p></details>
+<details class="term"><summary>symmetric encryption</summary><p>a type of encryption in which the same encryption key is used both to encrypt and decrypt a message</p></details>
+<details class="term"><summary>asymmetric encryption</summary><p>a type of encryption that uses public keys and private keys to ensure data is secure</p></details>
+<details class="term"><summary>public key</summary><p>a type of encryption key that is known to all users</p></details>
+<details class="term"><summary>private key</summary><p>a type of encryption key which is known only to the single computer/user</p></details>
+<details class="term"><summary>quantum computer</summary><p>a computer that can perform very fast calculations; it can perform calculations that are based on probability rather than simple 0 or 1 values; this gives a quantum computer the potential to process considerably more data than existing computers</p></details>
+</main><footer class="wrap"><a href="topic-2-overview.html#revision">Back to revision</a> · <a href="../privacy.html">Privacy &amp; visitor statistics</a></footer></body></html>

@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Computer Ports</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=Open+Sans:wght@400;700&display=swap');
     body {
       margin: 0;
       padding: 0;
@@ -19,19 +18,19 @@
       color: #E0E0E0;
     }
     .slide {
-      width: 1140px;
+      width: 1200px;
       height: auto;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 40px 0;
+      padding: 18px 0;
     }
     .main-title {
       font-size: 36px;
       font-weight: bold;
       color: #FFFFFF;
       margin: 0;
-      margin-bottom: 40px;
+      margin-bottom: 20px;
       padding-bottom: 10px;
       border-bottom: 2px solid #4A5070;
       text-align: center;
@@ -39,7 +38,7 @@
     .container {
       display: flex;
       justify-content: center;
-      align-items: flex-start;
+      align-items: stretch;
       width: 100%;
       gap: 40px;
     }
@@ -47,7 +46,7 @@
       flex: 1;
       background-color: #212540;
       border-radius: 15px;
-      padding: 30px;
+      padding: 18px 24px;
       border: 1px solid #4A5070;
       display: flex;
       flex-direction: column;
@@ -55,8 +54,7 @@
     .column-header {
       display: flex;
       align-items: center;
-      padding-bottom: 15px;
-      margin-bottom: 20px;
+      padding-bottom: 12px;
     }
     .usb-header {
       border-bottom: 2px solid #589AF2;
@@ -71,7 +69,8 @@
       flex-shrink: 0;
     }
     .column-title {
-      font-size: 24px;
+      font-size: 22px;
+      margin: 0;
       font-weight: bold;
     }
     .usb-title-color {
@@ -84,14 +83,13 @@
       font-size: 20px;
       font-weight: bold;
       color: #A9B2D3;
-      margin-top: 20px;
-      margin-bottom: 15px;
+      margin: 13px 0 6px;
     }
     .content-p {
       font-size: 16px;
       color: #C5CBE6;
       line-height: 1.6;
-      margin: 5px 0;
+      margin: 3px 0;
     }
     .list {
       padding: 0;
@@ -101,7 +99,7 @@
     .list-item {
       display: flex;
       align-items: flex-start;
-      margin-bottom: 12px;
+      margin-bottom: 4px;
     }
     .list-marker {
       font-weight: bold;
@@ -111,9 +109,6 @@
     }
     .check {
       color: #7ED321;
-    }
-    .cross {
-      color: #D0021B;
     }
     .list-text {
       font-size: 16px;
@@ -136,8 +131,8 @@
           <h2 class="column-title usb-title-color">USB (Universal Serial Bus)</h2>
         </div>
         <div>
-          <h3 class="sub-heading">Structure / 结构</h3>
-          <p class="content-p">4-wired shielded cable / 4线屏蔽电缆</p>
+          <h3 class="sub-heading">USB 2.0 cable example / 线缆示例</h3>
+          <p class="content-p">Four shielded conductors / 四芯屏蔽线</p>
           <p class="content-p">2 wires: Power and earth / 电源和接地</p>
           <p class="content-p">2 wires: Data transmission / 数据传输</p>
         </div>
@@ -145,18 +140,18 @@
           <h3 class="sub-heading">USB Benefits / USB优点</h3>
           <ul class="list">
             <li class="list-item"><strong class="list-marker check">✓</strong><p class="list-text">Auto-detection of devices / 自动检测设备</p></li>
-            <li class="list-item"><strong class="list-marker check">✓</strong><p class="list-text">Automatic driver loading / 自动加载驱动程序</p></li>
+            <li class="list-item"><strong class="list-marker check">✓</strong><p class="list-text">Can load available drivers / 可自动加载已有驱动</p></li>
             <li class="list-item"><strong class="list-marker check">✓</strong><p class="list-text">Industry standard / 行业标准</p></li>
             <li class="list-item"><strong class="list-marker check">✓</strong><p class="list-text">Multiple transmission rates / 多种传输速率</p></li>
-            <li class="list-item"><strong class="list-marker check">✓</strong><p class="list-text">Backward compatible / 向后兼容</p></li>
+            <li class="list-item"><strong class="list-marker check">✓</strong><p class="list-text">Older devices can use a shared mode / 可协商兼容模式</p></li>
           </ul>
         </div>
         <div>
-          <h3 class="sub-heading">USB Drawbacks / USB缺点</h3>
+          <h3 class="sub-heading">Transfer limits / 速率与限制</h3>
           <ul class="list">
-            <li class="list-item"><strong class="list-marker cross">✗</strong><p class="list-text">Limited to &lt;500 Mbps / 限制&lt;500 Mbps</p></li>
-            <li class="list-item"><strong class="list-marker cross">✗</strong><p class="list-text">Max cable length ~5 meters / 最大电缆长度约5米</p></li>
-            <li class="list-item"><strong class="list-marker cross">✗</strong><p class="list-text">Older USB 1.1 may not be supported / 旧版USB 1.1可能不受支持</p></li>
+            <li class="list-item"><strong class="list-marker">•</strong><p class="list-text">USB 2.0 Hi-Speed 理论速率 / Theoretical rate<br><strong>480 Mb/s ÷ 8 = 60 MB/s</strong></p></li>
+            <li class="list-item"><strong class="list-marker">•</strong><p class="list-text">Protocol overhead lowers file throughput / 协议开销降低实际速率</p></li>
+            <li class="list-item"><strong class="list-marker">•</strong><p class="list-text">Check the device, port and cable / 设备、端口和线缆均需支持该速率</p></li>
           </ul>
         </div>
       </div>
@@ -173,11 +168,18 @@
           <h3 class="sub-heading">HDMI Features / HDMI特性</h3>
           <ul class="list">
             <li class="list-item"><strong class="list-marker check">✓</strong><p class="list-text">Supports audio and video output / 支持音频和视频输出</p></li>
-            <li class="list-item"><strong class="list-marker check">✓</strong><p class="list-text">Widescreen format (16:9) / 宽屏格式（16:9）</p></li>
-            <li class="list-item"><strong class="list-marker check">✓</strong><p class="list-text">High resolution (1920×1080 pixels) / 高分辨率（1920×1080像素）</p></li>
-            <li class="list-item"><strong class="list-marker check">✓</strong><p class="list-text">Fast refresh rate (120 Hz) / 快速刷新率（120 Hz）</p></li>
-            <li class="list-item"><strong class="list-marker check">✓</strong><p class="list-text">Bandwidth: 10 Gbps / 带宽：10 Gbps</p></li>
+            <li class="list-item"><strong class="list-marker check">✓</strong><p class="list-text">Can carry 16:9 video / 可传输 16∶9 宽屏视频</p></li>
+            <li class="list-item"><strong class="list-marker check">✓</strong><p class="list-text">Example resolution / 分辨率示例　1920 × 1080 pixels</p></li>
+            <li class="list-item"><strong class="list-marker check">✓</strong><p class="list-text">Example refresh rate / 刷新率示例　60 Hz</p></li>
+            <li class="list-item"><strong class="list-marker check">✓</strong><p class="list-text">Check both ports and the cable / 带宽取决于两端接口与线缆</p></li>
           </ul>
+        </div>
+        <div>
+          <h3 class="sub-heading">Choose a connection / 选择连接方式</h3>
+          <p class="content-p">Connect a keyboard to a computer via USB.</p>
+          <p class="content-p">用 USB 将键盘连到计算机，传输按键数据。</p>
+          <p class="content-p">Use HDMI to send sound and video to a display.</p>
+          <p class="content-p">用 HDMI 将声音与画面传送到显示器。</p>
         </div>
       </div>
     </div>

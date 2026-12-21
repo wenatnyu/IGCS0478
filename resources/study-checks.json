@@ -1,0 +1,572 @@
+{
+  "1": [
+    {
+      "term": "two’s complement",
+      "prompt": "An 8-bit temperature register uses two’s complement. It holds 11111011. What temperature does it represent?",
+      "options": [
+        "-4 °C",
+        "-5 °C",
+        "251 °C"
+      ],
+      "answer": 1,
+      "why": "The first bit contributes −128 and the remaining bits total 123. Adding them gives −5. Reading the byte as unsigned would give 251."
+    },
+    {
+      "term": "logical shift",
+      "prompt": "A robot performs a logical right shift by two places on the byte 10010111. Which byte remains?",
+      "options": [
+        "00100101",
+        "11100101",
+        "01011100"
+      ],
+      "answer": 0,
+      "why": "Discard the two rightmost bits and fill the two spaces on the left with zeros. A logical shift always fills with zeros."
+    },
+    {
+      "term": "colour depth",
+      "prompt": "A map uses exactly 19 distinct colours. What is the smallest fixed number of bits needed to code each pixel’s colour?",
+      "options": [
+        "4 bits",
+        "19 bits",
+        "5 bits"
+      ],
+      "answer": 2,
+      "why": "Four bits offer only 16 patterns. Five bits offer 32, enough for 19 colours."
+    },
+    {
+      "term": "ASCII code",
+      "prompt": "In ASCII, uppercase A has denary code 65 and uppercase letters have consecutive codes. Which letter has code 70?",
+      "options": [
+        "E",
+        "F",
+        "G"
+      ],
+      "answer": 1,
+      "why": "Code 70 is five places after 65. Start at A and advance through B, C, D, E and F."
+    },
+    {
+      "term": "sampling rate",
+      "prompt": "A recorder takes one sample every millisecond. How many samples does it take in 2.5 seconds?",
+      "options": [
+        "250",
+        "1,000",
+        "2,500"
+      ],
+      "answer": 2,
+      "why": "Each second has 1,000 milliseconds. The recorder takes 1,000 samples per second, so 2.5 seconds gives 2,500 samples."
+    }
+  ],
+  "2": [
+    {
+      "term": "payload",
+      "prompt": "A packet occupies 512 bytes including a 20-byte header and a 4-byte trailer. How many bytes carry the message itself?",
+      "options": [
+        "488",
+        "492",
+        "536"
+      ],
+      "answer": 0,
+      "why": "Both the header and trailer are overhead. Subtract 20 and 4 from the total of 512 to get 488 bytes."
+    },
+    {
+      "term": "full-duplex",
+      "prompt": "Two musicians can hear each other live while both play at once over a data link. Which mode supports this?",
+      "options": [
+        "Simplex",
+        "Full-duplex",
+        "Half-duplex"
+      ],
+      "answer": 1,
+      "why": "Both ends send and receive at the same time. Half-duplex would require them to take turns."
+    },
+    {
+      "term": "parity block",
+      "prompt": "A block uses even parity in every row and column. Exactly one data bit flipped. Only row 3 and column 5 fail. Where is the error?",
+      "options": [
+        "Row 5, column 3",
+        "Every bit in row 3",
+        "Row 3, column 5"
+      ],
+      "answer": 2,
+      "why": "A single error changes the parity of its row and its column. Their intersection identifies the bit to correct."
+    },
+    {
+      "term": "echo check",
+      "prompt": "A display controller returns the full code it received to the sender. What should the sender compare with the returned code?",
+      "options": [
+        "The original code it sent",
+        "The packet’s destination address",
+        "The time spent waiting for a reply"
+      ],
+      "answer": 0,
+      "why": "The sender compares the returned data with its original copy. A difference indicates a change on the outward or return journey."
+    },
+    {
+      "term": "private key",
+      "prompt": "Noor encrypts a message with Lee’s public key. In the classroom asymmetric encryption model, which key does Lee use to read it?",
+      "options": [
+        "Noor’s private key",
+        "Lee’s public key",
+        "Lee’s private key"
+      ],
+      "answer": 2,
+      "why": "The recipient’s private key matches the public key Noor used. Lee keeps that private key secret."
+    }
+  ],
+  "3": [
+    {
+      "term": "operand",
+      "prompt": "In this computer, LOAD 420 copies the contents of memory location 420 into the accumulator. Which part of the instruction is the operand?",
+      "options": [
+        "LOAD",
+        "420",
+        "The value currently stored at location 420"
+      ],
+      "answer": 1,
+      "why": "LOAD is the operation. The instruction supplies the address 420 as its operand, and the processor reads the value from there."
+    },
+    {
+      "term": "ADC (analogue to digital converter)",
+      "prompt": "A light sensor produces a continuously varying voltage. What must convert the voltage before a processor can compare it with a stored number?",
+      "options": [
+        "A DAC",
+        "An actuator",
+        "An ADC"
+      ],
+      "answer": 2,
+      "why": "An ADC samples the analogue voltage and produces digital values. A DAC converts in the opposite direction."
+    },
+    {
+      "term": "optical character recognition",
+      "prompt": "A museum has photographs of printed letters. Which process will let staff search the words in the photographs?",
+      "options": [
+        "Recognise the characters and store them as text",
+        "Save each photograph as a smaller JPEG",
+        "Read the barcode on each storage box"
+      ],
+      "answer": 0,
+      "why": "Character recognition converts images of letters into searchable text. Compressing the image changes its storage size but leaves the letters as pixels."
+    },
+    {
+      "term": "virtual memory",
+      "prompt": "A laptop runs low on RAM and starts paging. Where can the operating system put less-used memory pages to make room?",
+      "options": [
+        "In the processor’s registers",
+        "On secondary storage",
+        "In the computer’s ROM"
+      ],
+      "answer": 1,
+      "why": "The operating system can move pages to an SSD or hard disk. Fetching those pages back usually takes longer than accessing RAM."
+    },
+    {
+      "term": "dynamic host configuration protocol (DHCP)",
+      "prompt": "A tablet reconnects to school Wi-Fi and receives the same IP address from the DHCP server as yesterday. What follows?",
+      "options": [
+        "The server may have offered the same address again.",
+        "This proves the address was set manually.",
+        "The tablet must now have a different MAC address."
+      ],
+      "answer": 0,
+      "why": "A server can renew a lease or offer a previously used address. An unchanged address alone does not prove a static configuration."
+    }
+  ],
+  "4": [
+    {
+      "term": "buffer",
+      "prompt": "A computer sends audio samples in bursts, but a speaker system needs them at a steady rate. What bridges the speed difference?",
+      "options": [
+        "A boot loader",
+        "An assembler",
+        "A buffer"
+      ],
+      "answer": 2,
+      "why": "A buffer temporarily holds arriving samples so the output device can take them at its own rate."
+    },
+    {
+      "term": "device driver",
+      "prompt": "A design app sends a standard print request. Which software translates it into commands for a particular printer model?",
+      "options": [
+        "The printer driver",
+        "The application’s debugger",
+        "A disk utility"
+      ],
+      "answer": 0,
+      "why": "A driver understands the device’s command format. This lets applications use the operating system’s common printing interface."
+    },
+    {
+      "term": "defragmentation",
+      "prompt": "A large video file occupies many widely separated blocks on a magnetic hard disk. Which maintenance task could reduce head movement when reading it?",
+      "options": [
+        "Recompile the video player",
+        "Reorganise the file into adjacent blocks",
+        "Make a backup on another disk"
+      ],
+      "answer": 1,
+      "why": "Defragmentation moves file blocks closer together. The disk head then travels less between successive parts of the file."
+    },
+    {
+      "term": "assembler",
+      "prompt": "A programmer has written instructions using mnemonics such as ADD and SUB for a specific CPU. Which tool converts them into machine code?",
+      "options": [
+        "A text editor",
+        "A high-level language interpreter",
+        "An assembler"
+      ],
+      "answer": 2,
+      "why": "Mnemonics identify assembly language instructions. The assembler translates them into the binary instructions for the target processor."
+    },
+    {
+      "term": "interrupt priority",
+      "prompt": "A processor is ready to handle two pending interrupts. A timer has priority 7 and a printer has priority 2. Higher numbers mean greater urgency. Which runs first?",
+      "options": [
+        "The printer routine",
+        "The timer routine",
+        "Both routines on the same core at the same instant"
+      ],
+      "answer": 1,
+      "why": "The processor selects the higher-priority request. Here 7 outranks 2, so the timer routine runs first."
+    }
+  ],
+  "5": [
+    {
+      "term": "uniform resource locator (URL)",
+      "prompt": "In https://museum.example/art/boats.html, which part is the host name?",
+      "options": [
+        "museum.example",
+        "https",
+        "/art/boats.html"
+      ],
+      "answer": 0,
+      "why": "The host appears after the double slash and before the path. The scheme is https and the path identifies the resource on that host."
+    },
+    {
+      "term": "World Wide Web",
+      "prompt": "A school’s web server goes offline, but pupils can still exchange email over the internet. Why can email still work?",
+      "options": [
+        "Email requires every web server to be running.",
+        "The Web and the internet are the same service.",
+        "Email and the Web are separate services using the internet."
+      ],
+      "answer": 2,
+      "why": "The internet connects networks. It carries many services, so losing a web server need not interrupt the school’s separate mail service."
+    },
+    {
+      "term": "persistent cookies",
+      "prompt": "A website uses a cookie to remember a visitor’s language for 30 days across browser restarts. Which type fits this requirement?",
+      "options": [
+        "A session cookie with no expiry date",
+        "A persistent cookie with a future expiry date",
+        "A temporary entry in the current page’s memory"
+      ],
+      "answer": 1,
+      "why": "A persistent cookie can remain on the device between sessions until it expires or is removed."
+    },
+    {
+      "term": "access levels",
+      "prompt": "Pupils may read a shared timetable. Only the teacher should be able to change it. Which permissions meet both requirements?",
+      "options": [
+        "Give everyone editing rights.",
+        "Give everyone read-only access.",
+        "Give pupils read-only access and the teacher editing rights."
+      ],
+      "answer": 2,
+      "why": "Read-only permission lets pupils view the timetable. The teacher’s separate permission allows changes while limiting who can edit."
+    },
+    {
+      "term": "biometrics",
+      "prompt": "A tablet checks a pupil’s identity before opening a personal account. Which check uses a physical characteristic?",
+      "options": [
+        "Matching a fingerprint",
+        "Entering a PIN",
+        "Presenting an ID card"
+      ],
+      "answer": 0,
+      "why": "A fingerprint is a physical feature. A PIN tests what the pupil knows, and an ID card tests what the pupil possesses."
+    }
+  ],
+  "6": [
+    {
+      "term": "adaptive cruise control",
+      "prompt": "A car is below its set cruising speed, but its gap to a slower car ahead is becoming too small. What should adaptive cruise control do first?",
+      "options": [
+        "Accelerate towards the set speed",
+        "Reduce speed to restore the safe gap",
+        "Hold its speed until the gap reaches zero"
+      ],
+      "answer": 1,
+      "why": "The controller uses distance readings as feedback. The safe following gap takes priority over reaching the chosen cruising speed."
+    },
+    {
+      "term": "end-effector",
+      "prompt": "A robot arm must change from painting panels to lifting glass sheets. Which part should be replaced with a suction gripper?",
+      "options": [
+        "The tool at the end of the arm",
+        "The arm’s position sensor",
+        "The controller that stores the program"
+      ],
+      "answer": 0,
+      "why": "The end-effector acts directly on the workpiece. A gripper can hold glass where the spray tool previously applied paint."
+    },
+    {
+      "term": "LiDaR",
+      "prompt": "A mapping robot emits laser pulses towards a wall. Their return time doubles as it moves. What has happened to the distance to the wall?",
+      "options": [
+        "It has halved.",
+        "It has stayed the same.",
+        "It has doubled."
+      ],
+      "answer": 2,
+      "why": "Light travels at a fixed speed in the same medium. Doubling the round-trip time doubles the round-trip distance and hence the distance to the wall."
+    },
+    {
+      "term": "explanation system",
+      "prompt": "An expert system recommends watering a greenhouse. A grower asks which facts and rules led to this advice. Which component provides the reasoning?",
+      "options": [
+        "The knowledge base",
+        "The explanation system",
+        "The soil sensor"
+      ],
+      "answer": 1,
+      "why": "The explanation system shows how facts and rules led to the recommendation. The knowledge base stores facts for the system to use."
+    },
+    {
+      "term": "autonomous",
+      "prompt": "Which drone behaviour shows that it can make a navigation decision without a person directing that action?",
+      "options": [
+        "It detects an obstacle and chooses a safe detour.",
+        "It displays a live video feed for a pilot.",
+        "It turns only when an operator moves a joystick."
+      ],
+      "answer": 0,
+      "why": "Choosing a detour from sensor readings shows independent decision-making. A live feed can still leave the decision to the pilot."
+    }
+  ],
+  "7": [
+    {
+      "term": "abstraction",
+      "prompt": "A route planner needs the shortest walking distance between rooms. Which map keeps the essential details while omitting unnecessary ones?",
+      "options": [
+        "A list of room colours and floor materials",
+        "A list of room names without connections",
+        "A network of rooms, walkable links and their lengths"
+      ],
+      "answer": 2,
+      "why": "A route planner needs to know which rooms connect and how long each link is. Decorative details do not affect distance."
+    },
+    {
+      "term": "decomposition",
+      "prompt": "A team divides a sports app into registering players, recording scores and producing results. Which technique is it using?",
+      "options": [
+        "Breaking a large problem into smaller tasks",
+        "Removing duplicate data values",
+        "Checking entered scores against a range"
+      ],
+      "answer": 0,
+      "why": "Decomposition creates manageable subproblems. The team can design and test each task separately before combining them."
+    },
+    {
+      "term": "format check",
+      "prompt": "A parcel code must have two uppercase letters followed by three digits. The code AB1C3 has the correct length. Which check detects the misplaced C?",
+      "options": [
+        "A presence check",
+        "A format check",
+        "A length check"
+      ],
+      "answer": 1,
+      "why": "A format check tests the required pattern at each position. The fourth character must be a digit, so C fails."
+    },
+    {
+      "term": "linear search",
+      "prompt": "A list contains five unsorted ticket numbers. A search examines entries from the start and finds no match. How many entries must it compare to confirm absence?",
+      "options": [
+        "Four",
+        "One",
+        "Five"
+      ],
+      "answer": 2,
+      "why": "Any unchecked entry might hold the target. A sequential search must inspect every entry before it can report absence."
+    },
+    {
+      "term": "normal data",
+      "prompt": "A machine accepts whole numbers of items from 1 to 12 inclusive. Which value tests typical valid input away from both limits?",
+      "options": [
+        "6",
+        "12",
+        "13"
+      ],
+      "answer": 0,
+      "why": "Six is a valid value well inside the range. Twelve tests the upper extreme and thirteen lies outside the accepted range."
+    }
+  ],
+  "8": [
+    {
+      "term": "DIV",
+      "prompt": "A teacher packs 38 pencils into boxes of 6. Which expression gives the number of completely filled boxes?",
+      "options": [
+        "MOD(38, 6)",
+        "DIV(38, 6)",
+        "ROUND(38 / 6, 1)"
+      ],
+      "answer": 1,
+      "why": "DIV(38, 6) gives six complete groups. MOD(38, 6) gives the two pencils left over. Rounding 38 / 6 to one decimal place gives 6.3."
+    },
+    {
+      "term": "constant",
+      "prompt": "The number of lanes in a race is fixed at eight throughout a program. How should the programmer represent this fixed value by name?",
+      "options": [
+        "A variable overwritten after every lap",
+        "A counter increased after each race",
+        "A constant called Lanes"
+      ],
+      "answer": 2,
+      "why": "A named constant makes the value meaningful and prevents the program from assigning it a different value during execution."
+    },
+    {
+      "term": "nesting",
+      "prompt": "A program repeats a loop three times. Inside it, a second loop prints four stars on each pass of the outer loop. How many stars appear in total?",
+      "options": [
+        "7",
+        "4",
+        "12"
+      ],
+      "answer": 2,
+      "why": "The inner loop runs in full for each of the three outer iterations. Three groups of four produce twelve stars."
+    },
+    {
+      "term": "parameters",
+      "prompt": "A procedure is declared as PROCEDURE ShowScore(Name : STRING, Points : INTEGER). It is called with CALL ShowScore(\"Mia\", 14). What value does Points receive?",
+      "options": [
+        "14",
+        "Mia",
+        "Name"
+      ],
+      "answer": 0,
+      "why": "Arguments here match parameters by position. The second argument, 14, supplies the second parameter, Points."
+    },
+    {
+      "term": "file",
+      "prompt": "A weather station opens an existing file with OPENFILE \"log.txt\" FOR WRITE, writes one new line and closes the file. What does the file now contain?",
+      "options": [
+        "The old lines only",
+        "Only the new line",
+        "All the old lines followed by the new line"
+      ],
+      "answer": 1,
+      "why": "In exam pseudocode, WRITE creates a fresh file and replaces any previous contents. Read and preserve the original data first if it is still needed."
+    }
+  ],
+  "9": [
+    {
+      "term": "field",
+      "prompt": "A school adds an EmergencyContact value for every pupil in a table that already contains one row per pupil. What should it add?",
+      "options": [
+        "A new record for each contact",
+        "A new field in the pupil table",
+        "A new table for each pupil"
+      ],
+      "answer": 1,
+      "why": "A field stores one attribute across records. The new column gives each existing pupil a place for a contact value."
+    },
+    {
+      "term": "primary key",
+      "prompt": "A table uses BusID as its primary key. It already contains IDs 14, 19 and 25. Which new ID can be inserted?",
+      "options": [
+        "19",
+        "A missing value",
+        "20"
+      ],
+      "answer": 2,
+      "why": "A primary key must have a value and be unique. Twenty is unused, whereas nineteen already identifies a record."
+    },
+    {
+      "term": "ORDER BY",
+      "prompt": "Runners finish in 52, 48 and 51 seconds. Which clause places the fastest runner first in the classroom SQL notation?",
+      "options": [
+        "ORDER BY Seconds ASCENDING",
+        "ORDER BY Seconds DESCENDING",
+        "WHERE Seconds > 50"
+      ],
+      "answer": 0,
+      "why": "The fastest runner has the lowest time. Ascending order places 48 before 51 and 52, while WHERE only filters rows. In a SQL database the equivalent direction keyword is ASC."
+    },
+    {
+      "term": "COUNT",
+      "prompt": "A table lists one row per bus with a Seats field. Which expression gives the number of buses, regardless of how many seats each has?",
+      "options": [
+        "SUM(Seats)",
+        "COUNT(*)",
+        "SELECT Seats"
+      ],
+      "answer": 1,
+      "why": "COUNT(*) counts rows. SUM(Seats) adds the capacities, and selecting Seats returns the individual values."
+    },
+    {
+      "term": "WHERE",
+      "prompt": "A club admits pupils aged 12 to 15 inclusive. Which condition selects exactly that age range?",
+      "options": [
+        "Age >= 12 AND Age <= 15",
+        "Age > 12 AND Age < 15",
+        "Age >= 12 OR Age <= 15"
+      ],
+      "answer": 0,
+      "why": "Both inclusive limits must hold. Strict comparisons exclude ages 12 and 15, and OR would even include age 16."
+    }
+  ],
+  "10": [
+    {
+      "term": "XOR",
+      "prompt": "A scoreboard lights a lamp when exactly one of two teams presses a button. Simultaneous presses must leave it dark. Which gate fits?",
+      "options": [
+        "AND",
+        "XOR",
+        "OR"
+      ],
+      "answer": 1,
+      "why": "XOR gives 1 for inputs 01 and 10 only. OR would also light the lamp for 11."
+    },
+    {
+      "term": "NAND",
+      "prompt": "A door has two bolts. Each sensor gives 1 when its bolt is locked. A warning must be on unless both bolts are locked. Which gate generates the warning?",
+      "options": [
+        "NAND",
+        "AND",
+        "NOR"
+      ],
+      "answer": 0,
+      "why": "AND detects both bolts being locked. Inverting that result leaves the warning on for 00, 01 and 10 and off for 11."
+    },
+    {
+      "term": "NOT",
+      "prompt": "A sensor outputs 0 in darkness and 1 in daylight. A lamp needs 1 in darkness and 0 in daylight. What should connect the sensor to the lamp?",
+      "options": [
+        "A direct wire",
+        "Two NOT gates in series",
+        "One NOT gate"
+      ],
+      "answer": 2,
+      "why": "The lamp needs the opposite of the sensor value. One inversion changes 0 to 1 and 1 to 0. Two inversions cancel."
+    },
+    {
+      "term": "truth table",
+      "prompt": "A truth table for two inputs already includes the rows 10, 00 and 11. Which row is missing?",
+      "options": [
+        "01",
+        "10",
+        "00"
+      ],
+      "answer": 0,
+      "why": "Two binary inputs give four combinations. Listing 00, 01, 10 and 11 makes the missing row easy to spot."
+    },
+    {
+      "term": "logic circuit",
+      "prompt": "A circuit first computes P = A AND B, then X = P OR C. Which input forces X to 1 regardless of the other two inputs?",
+      "options": [
+        "A = 1",
+        "C = 1",
+        "B = 1"
+      ],
+      "answer": 1,
+      "why": "A 1 at either input of the final OR gate guarantees a 1 output. A or B alone cannot guarantee that P is 1."
+    }
+  ]
+}

@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=1280, initial-scale=1.0">
     <title>二进制补码 / Two's Complement</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap');
 
         :root {
             --main-blue: #0d47a1;
@@ -40,7 +39,7 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            border: 1px solid var(--border-color);
+            box-sizing: border-box;
         }
 
         .header {
@@ -63,14 +62,14 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 30px;
-            padding: 20px 40px;
+            padding: 16px 40px;
             color: var(--dark-text);
         }
 
         .column {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 10px;
         }
         
         section {
@@ -88,7 +87,7 @@
 
         p, li {
             font-size: 15px;
-            line-height: 1.6;
+            line-height: 1.45;
             margin: 0 0 4px 0;
         }
         
@@ -144,13 +143,14 @@
         .advantages-list {
             list-style: none;
             padding-left: 0;
+            margin: 0;
             counter-reset: advantage-counter;
         }
 
         .advantages-list li {
             position: relative;
             padding-left: 30px;
-            margin-bottom: 10px;
+            margin-bottom: 6px;
         }
 
         .advantages-list li::before {
@@ -177,13 +177,15 @@
             font-size: 14px;
         }
 
-        .visual-reference img {
-            width: 100%;
-            max-height: 200px;
-            object-fit: cover;
-            object-position: top;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
+        .range-table td, .range-table th {
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        .range-table code {
+            background-color: transparent;
+            font-size: 18px;
+            letter-spacing: 2px;
         }
 
         .info-box, .example-box {
@@ -241,8 +243,8 @@
             <div class="column left-column">
                 <section>
                     <h2>补码概念 / Concept</h2>
-                    <p class="concept-text">二进制补码是一种用于在二进制中表示 <span class="negative-color">负值</span> 的方法。<br>
-                    Two's complement is a method used to represent <span class="negative-color">negative values</span> in binary.</p>
+                    <p class="concept-text">8 位补码可以表示从 −128 到 +127 的整数，包括 0。<br>
+                    The 8-bit two’s complement range is −128 to +127, including zero.</p>
                 </section>
                 <section>
                     <h2>关键变化 / Key Changes</h2>
@@ -277,17 +279,25 @@
                 </section>
             </div>
             <div class="column right-column">
-                <section class="visual-reference">
-                    <img src="images/twos_complement.jpg" alt="Visual representation of Two's Complement calculations">
-                </section>
                 <section>
                     <div class="info-box">
-                       <h2>MSB 作为符号位 / MSB as Sign Bit</h2>
+                        <h2>最高位与符号 / The sign bit</h2>
                         <ul>
-                           <li><code style="background-color: #c8e6c9;">MSB = 0</code>: 表示正数 / Represents a positive number.</li>
-                           <li><code style="background-color: #ffcdd2;">MSB = 1</code>: 表示负数 / Represents a negative number.</li>
+                            <li><code style="background-color: #c8e6c9;">MSB = 0</code> 非负数（零或正数） / Non-negative (zero or positive)</li>
+                            <li><code style="background-color: #ffcdd2;">MSB = 1</code> 负数 / Negative</li>
                         </ul>
                     </div>
+                </section>
+                <section>
+                    <h2>零与两个端点 / Zero and the limits</h2>
+                    <table class="weight-table range-table">
+                        <thead><tr><th>8 位补码 / Binary</th><th>十进制 / Denary</th><th>含义 / Meaning</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>10000000</code></td><td class="negative-color">−128</td><td>最小值 / Minimum</td></tr>
+                            <tr><td><code>00000000</code></td><td>0</td><td>零 / Zero</td></tr>
+                            <tr><td><code>01111111</code></td><td>+127</td><td>最大值 / Maximum</td></tr>
+                        </tbody>
+                    </table>
                 </section>
                 <section>
                      <div class="example-box">
@@ -295,8 +305,7 @@
                         <ul>
                             <li><strong>-1:</strong> <code>11111111</code><br><span class="calculation">-128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = -1</span></li>
                             <li><strong>-70:</strong> <code>10111010</code><br><span class="calculation">-128 + 32 + 16 + 8 + 2 = -70</span></li>
-                            <li><strong>-128:</strong> <code>10000000</code><br><span class="calculation">-128 + 0 = -128 (最小值/Min)</span></li>
-                             <li><strong>+127:</strong> <code>01111111</code><br><span class="calculation">0 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = +127 (最大值/Max)</span></li>
+                            <li><strong>+127</strong>　<code>01111111</code><br><span class="calculation">64 + 32 + 16 + 8 + 4 + 2 + 1 = 127</span></li>
                         </ul>
                     </div>
                 </section>

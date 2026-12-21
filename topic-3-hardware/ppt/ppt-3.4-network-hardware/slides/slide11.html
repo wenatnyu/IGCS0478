@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wired vs Wireless Networks</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
     
     body {
       margin: 0;
@@ -24,7 +23,7 @@
       background-color: #f8f9fa;
       display: flex;
       flex-direction: column;
-      padding: 40px;
+      padding: 32px 40px;
       box-sizing: border-box;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
       overflow: hidden;
@@ -51,7 +50,7 @@
       flex: 1;
       background-color: #ffffff;
       border-radius: 12px;
-      padding: 20px;
+      padding: 14px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
       display: flex;
       flex-direction: column;
@@ -63,8 +62,10 @@
     .card-icon {
         width: 48px;
         height: 48px;
-        margin-bottom: 16px;
+        margin-bottom: 10px;
     }
+
+    .card-icon svg { display: block; }
 
     .card-title {
       font-size: 18px;
@@ -101,7 +102,8 @@
     
     .table-body {
       flex-grow: 1;
-      max-height: 350px;
+      display: grid;
+      grid-template-rows: repeat(7, 1fr);
       overflow-y: auto;
       background-color: #fff;
     }
@@ -138,7 +140,8 @@
     }
 
     .table-cell {
-      padding: 14px 20px;
+      box-sizing: border-box;
+      padding: 6px 14px;
       display: flex;
       align-items: center;
       font-size: 15px;
@@ -146,7 +149,7 @@
     }
     
     .table-header .table-cell {
-        padding: 16px 20px;
+        padding: 10px 14px;
     }
     
     .table-cell.factor {
@@ -173,6 +176,7 @@
     }
     
     .table-header .table-cell.wireless, .table-header .table-cell.wired {
+        color: #fff;
         border-left: 1px solid #3d8bfd;
     }
   </style>
@@ -206,7 +210,7 @@
         </div>
         <h3 class="card-title">Fibre Optic Cable / 光纤电缆</h3>
         <p class="card-description">Uses light signals / 使用光信号</p>
-        <p class="card-description">Highest speed and security / 最高速度和安全性</p>
+        <p class="card-description">High bandwidth over long distances / 远距离高带宽</p>
       </div>
     </div>
 
@@ -219,7 +223,7 @@
       <div class="table-body">
         <div class="table-row">
           <div class="table-cell factor"><strong>Mobility / 移动性</strong></div>
-          <div class="table-cell wireless">Easy to expand, devices can move within range / 易于扩展，设备可在范围内移动</div>
+          <div class="table-cell wireless">Move within coverage / 可在覆盖范围内移动</div>
           <div class="table-cell wired">Must stay near cables / 必须靠近电缆</div>
         </div>
         <div class="table-row">
@@ -229,23 +233,23 @@
         </div>
         <div class="table-row">
           <div class="table-cell factor"><strong>Speed / 速度</strong></div>
-          <div class="table-cell wireless">Slower (but improving) / 较慢（但正在改进）</div>
-          <div class="table-cell wired">Faster data transfer, no dead spots / 更快的数据传输，无死角</div>
+          <div class="table-cell wireless">Varies with signal strength / 受信号强度影响</div>
+          <div class="table-cell wired">Depends on cable and ports / 取决于线缆与端口</div>
         </div>
         <div class="table-row">
           <div class="table-cell factor"><strong>Security / 安全性</strong></div>
-          <div class="table-cell wireless">Less secure, needs encryption (WEP, WPA2) / 安全性较低，需要加密</div>
-          <div class="table-cell wired">More secure, harder to intercept / 更安全，更难拦截</div>
+          <div class="table-cell wireless">Use WPA3 where supported / 支持时优先使用 WPA3</div>
+          <div class="table-cell wired">Protect access to network ports / 限制网络端口的物理接入</div>
         </div>
         <div class="table-row">
           <div class="table-cell factor"><strong>Cost / 成本</strong></div>
-          <div class="table-cell wireless">Higher setup cost / 更高的设置成本</div>
-          <div class="table-cell wired">Cheaper overall / 总体更便宜</div>
+          <div class="table-cell wireless">Access points and coverage / 接入点与覆盖成本</div>
+          <div class="table-cell wired">Cables and installation / 线缆和布线成本</div>
         </div>
         <div class="table-row">
           <div class="table-cell factor"><strong>Hazards / 危险</strong></div>
           <div class="table-cell wireless">No cable hazards / 无电缆危险</div>
-          <div class="table-cell wired">Tripping, overheating, disconnection risks / 绊倒、过热、断开风险</div>
+          <div class="table-cell wired">Loose cables can trip people / 松散的线缆可能绊倒人</div>
         </div>
         <div class="table-row">
           <div class="table-cell factor"><strong>Installation / 安装</strong></div>

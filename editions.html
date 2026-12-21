@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head><script src="assets/classroom-access.js" data-protected></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editions &amp; sources · IGCS0478</title>
+<link rel="stylesheet" href="assets/course.css">
+<link rel="stylesheet" href="assets/editions.css">
+<link rel="stylesheet" href="assets/analytics.css">
+<script src="assets/analytics-config.js" defer></script>
+<script src="assets/analytics.js" defer></script>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/course-directory.js" defer></script><script src="assets/site.js" defer></script>
+<script src="assets/editions.js" defer></script>
+</head>
+<body>
+<a href="#find" class="skip">Skip to search</a>
+<main class="wrap catalogue">
+  <div class="intro-row">
+    <div><a class="crumb" href="resource-library.html">Resources / 资料库</a>
+      <h1>Editions &amp; sources <span lang="zh">版本与来源</span></h1>
+    </div>
+    <div class="links"><a href="past-papers.html#latest">2026 papers ↗</a><a href="resource-library.html#paper2-supplements">Paper 2 notes ↗</a></div>
+  </div>
+  <section class="edition" aria-label="Teaching syllabus">
+    <span class="version">V6</span>
+    <div><h2>0478 <i>·</i> 2026–2028</h2>
+      <p lang="zh">本课采用 2026 年 9 月版。第 41 页更新了 ROUND 的参数说明。</p></div>
+    <div class="links">
+      <a href="resources/syllabus/0478-2026-2028-v6-update.pdf" target="_blank" rel="noopener">Update · 更新说明</a>
+      <a href="resources/syllabus/0478-2026-2028-v6.pdf" target="_blank" rel="noopener" class="primary">Full syllabus ↗</a>
+    </div>
+  </section>
+  <form id="edition-filters" role="search" autocomplete="off">
+    <div class="topline">
+      <div class="views" aria-label="Catalogue view" role="group">
+        <button type="button" value="study" aria-pressed="true">For study</button>
+        <button type="button" value="archive" aria-pressed="false">Archive</button>
+        <button type="button" value="all" aria-pressed="false">All files</button>
+      </div>
+      <span id="totals"></span>
+    </div>
+    <div class="fields">
+      <label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input aria-label="Search editions and sources" id="find" name="find" type="search" placeholder="Title, edition, 0478/22, 教材…" maxlength="150"></label>
+      <select name="category" id="category" aria-label="Material type"><option value="">All types · 类型</option></select>
+      <select name="topic" id="topic" aria-label="Topic"><option value="">All topics · 章节</option></select>
+      <button type="reset">Reset</button>
+    </div>
+  </form>
+  <div class="results-bar" id="listing"><p role="status" id="matches">Loading catalogue…</p><div class="paging">
+    <button id="prev" type="button" aria-label="Previous page" disabled>←</button><span id="current"></span>
+    <button id="next" type="button" aria-label="Next page" disabled>→</button>
+  </div></div>
+  <div class="list">
+    <div class="columns titles"><span>Resource · 资料</span><span>Edition · 版本</span><span>Length</span><span>File</span></div>
+    <div id="records"></div>
+  </div>
+  <noscript>Use the <a href="resource-library.html">chapter library</a> to browse without JavaScript.</noscript>
+  <div class="foot"><p lang="zh">展开条目可核对原件、PDF 页序与书本页码。未标年份的资料供参考。仅供本地学习，请遵守原件的使用范围。</p><a href="resources/catalog.json">Catalogue JSON ↓</a></div>
+</main>
+</body></html>

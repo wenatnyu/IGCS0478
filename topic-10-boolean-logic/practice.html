@@ -1,18 +1,107 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Topic 10: Boolean Logic. IGCSE Computer Science revision, worked examples and practice."><title>Worked examples & practice | Topic 10 | IGCS0478</title><link rel="stylesheet" href="../assets/paper2.css"><script src="../assets/paper2.js" defer></script><link rel="stylesheet" href="../assets/resource-icons.css">
+<html lang="en"><head><script src="../assets/classroom-access.js" data-protected></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Topic 10: Boolean Logic. IGCSE Computer Science revision, worked examples and practice."><title>Worked examples & practice | Topic 10 | IGCS0478</title><link rel="stylesheet" href="../assets/paper2.css"><script src="../assets/study-progress.js" defer></script>
+<script src="../assets/paper2.js" defer></script><link rel="stylesheet" href="../assets/resource-icons.css">
 <link rel="stylesheet" href="../assets/analytics.css">
 <script src="../assets/analytics-config.js" defer></script>
 <script src="../assets/analytics.js" defer></script>
+<link rel="stylesheet" href="../assets/practical-labs.css">
+<script src="../assets/practical-labs.js" defer></script>
+<link rel="stylesheet" href="../assets/chapter-check.css">
+<script>
+  // Keep the full paper out of view until the saved retry set has been selected.
+  if (new URLSearchParams(location.search).get('retry') === '1') {
+    document.documentElement.classList.add('loading-retry');
+    document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('loading-retry'));
+  }
+</script>
+<script src="../assets/chapter-check.js" defer></script>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/course-directory.js" defer></script><script src="../assets/site.js" defer></script>
 </head>
-<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="home" href="../index.html">IGCS0478 · All topics</a><p class="eyebrow">Paper 2 · Topic 10</p>
+<body data-topic="10"><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="home" href="../index.html">IGCS0478 · All topics</a><p class="eyebrow">Paper 2 · Topic 10</p>
 <h1>Boolean Logic</h1>
 <p>Recognise logic gates and connect expressions, circuits and truth tables.</p>
 </div>
 </header>
 <nav class="wrap tabs" aria-label="Topic navigation"><a data-icon="chapter" href="topic-10-overview.html">Overview</a><a data-icon="slides" href="lesson.html">Classroom</a><a data-icon="notes" href="review.html">Revision</a><a data-icon="vocabulary" href="keywords.html">Key terms</a><a data-icon="practice" href="practice.html" aria-current="page">Practice</a></nav>
-<main id="main" class="wrap"><h2>Worked examples & practice</h2>
+<main id="main" class="wrap"><h2>Worked examples &amp; practice</h2>
+<section id="retry-intro" class="panel" hidden aria-labelledby="retry-title">
+<h2 id="retry-title" tabindex="-1">Retry mistakes</h2>
+<p id="retry-summary" role="status"></p>
+<nav class="study-tools" aria-label="Retry navigation">
+<a href="practice.html#quiz" data-icon="practice">Full practice</a>
+<a href="../study.html?topic=10" data-icon="vocabulary">Flashcards</a>
+<a href="../study.html?topic=10&amp;mode=mistakes" data-icon="list">My mistakes</a>
+<span class="storage-note"></span>
+</nav>
+</section>
+<nav class="controls" aria-label="Practice shortcuts"><a class="button" href="#quiz">Quick check · 12</a><a href="#challenge">Written practice · 8 marks</a><a class="button" href="practice.html#circuits">Three new circuits</a><a data-icon="vocabulary" href="resources.html#flashcards">Flashcard PDFs &amp; Quizlet</a><a data-icon="download" href="resources.html#classroom">Student downloads</a></nav><!-- activity --><section class="panel lab circuits" id="circuits">
+<p class="source">10 · Boolean logic</p><h2>From tables to circuits and back</h2>
+<p>All three tasks use 1 for true and 0 for false. Show your intermediate signals before checking your work.</p><form class="task" data-predict>
+<h3>1 · Read the truth table</h3>
+<p>A printer has two job requests A and B and a ready signal C. P is an intermediate output. Reconstruct the expression for the print signal X.</p><div class="table-wrap bits"><table><caption>Observed signals from the printer</caption><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">P</th><th scope="col">X</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr></tbody></table></div>
+<div class="pair"><label>P<select required data-right="2"><option value="">Select a prediction</option><option value="0">A OR B</option><option value="1">A AND B</option><option value="2">A XOR B</option></select></label><label>X<select required data-right="0"><option value="">Select a prediction</option><option value="0">P AND C</option><option value="1">P OR C</option><option value="2">P XOR C</option></select></label></div>
+<div class="controls"><button type="submit" class="primary">Check prediction</button><button type="reset">Reset</button></div>
+<div class="feedback" role="status"></div>
+<details><summary>See the working</summary><p>P is 1 when A and B differ. X also needs C to be 1. Therefore <strong>X = (A XOR B) AND C</strong>. When A and B are both 1 the printer waits.</p></details>
+</form><form class="task" data-predict>
+<h3>2 · Draw a circuit</h3>
+<p>A display wakes when a visitor is present (A) during opening hours (B), or the sleep switch (C) is off.</p><div class="entry"><strong>X = (A AND B) OR (NOT C)</strong></div><p>Draw the circuit on paper. Name the outputs of the first two gates P and Q. Then choose the three gates in your diagram.</p>
+<div class="pair"><label>A and B → P<select required data-right="0"><option value="">Select a prediction</option><option value="0">AND</option><option value="1">OR</option><option value="2">XOR</option></select></label><label>C → Q<select required data-right="1"><option value="">Select a prediction</option><option value="0">AND</option><option value="1">NOT</option><option value="2">OR</option></select></label><label>P and Q → X<select required data-right="1"><option value="">Select a prediction</option><option value="0">AND</option><option value="1">OR</option><option value="2">NAND</option></select></label></div>
+<div class="controls"><button type="submit" class="primary">Check prediction</button><button type="reset">Reset</button></div>
+<div class="feedback" role="status"></div>
+<details><summary>See the working</summary><p>Connect A and B to AND. Invert C. Both intermediate signals feed OR.</p><svg viewBox="0 0 425 185" class="diagram" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circuit diagram. A and B feed the first gate. P and inverted C feed the second gate, producing X.">
+<g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none" stroke-linejoin="round">
+<path d="M28 36 H100 M28 66 H100 M155 51 H204 V81 H267 M28 142 H120 M322 96 H388"/>
+<g transform="translate(100 51)"><path d="M0 -26 H29 A26 26 0 0 1 29 26 H0Z"/></g><g transform="translate(267 96)"><path d="M-9 -25 Q10 0 -9 25 Q34 25 55 0 Q34 -25 -9 -25Z"/></g><path d="M120 120 L160 142 L120 164Z"/><circle cx="166" cy="142" r="6"/><path d="M172 142 H235 V111 H267"/></g>
+<g font-family="system-ui" font-size="17" fill="currentColor" font-weight="600">
+<text x="6" y="42">A</text><text x="6" y="72">B</text><text x="6" y="149">C</text>
+<text x="174" y="40">P</text><text x="398" y="102">X</text><text x="201" y="132">Q</text></g></svg><div class="table-wrap bits"><table><caption>P = A AND B, Q = NOT C, X = P OR Q</caption><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">P</th><th scope="col">Q</th><th scope="col">X</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr></tbody></table></div></details>
+</form><form class="task" data-predict>
+<h3>3 · Complete the table</h3>
+<p>Two counters A and B detect arrivals at a gallery. A control unit compares their combined signal against a camera signal C. Read each gate, then fill the P and X columns.</p><svg viewBox="0 0 425 185" class="diagram" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circuit diagram. A and B feed the first gate. P and C feed the second gate, producing X.">
+<g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none" stroke-linejoin="round">
+<path d="M28 36 H100 M28 66 H100 M155 51 H204 V81 H267 M28 142 H235 V111 H267 M322 96 H388"/>
+<g transform="translate(100 51)"><path d="M-9 -25 Q10 0 -9 25 Q34 25 55 0 Q34 -25 -9 -25Z"/></g><g transform="translate(267 96)"><path d="M-9 -25 Q10 0 -9 25 Q34 25 55 0 Q34 -25 -9 -25Z"/><path d="M-17 -25 Q2 0 -17 25"/></g></g>
+<g font-family="system-ui" font-size="17" fill="currentColor" font-weight="600">
+<text x="6" y="42">A</text><text x="6" y="72">B</text><text x="6" y="149">C</text>
+<text x="174" y="40">P</text><text x="398" y="102">X</text></g></svg>
+<div class="table-wrap bits"><table><caption>Fill the intermediate and output columns.</caption><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">P</th><th scope="col">X</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td><select aria-label="Input 000 · P" required data-right="0"><option value="">–</option><option value="0">0</option><option value="1">1</option></select></td><td><select aria-label="Input 000 · X" required data-right="0"><option value="">–</option><option value="0">0</option><option value="1">1</option></select></td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td><select aria-label="Input 001 · P" required data-right="0"><option value="">–</option><option value="0">0</option><option value="1">1</option></select></td><td><select aria-label="Input 001 · X" required data-right="1"><option value="">–</option><option value="0">0</option><option value="1">1</option></select></td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td><select aria-label="Input 010 · P" required data-right="1"><option value="">–</option><option value="0">0</option><option value="1">1</option></select></td><td><select aria-label="Input 010 · X" required data-right="1"><option value="">–</option><option value="0">0</option><option value="1">1</option></select></td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td><select aria-label="Input 011 · P" required data-right="1"><option value="">–</option><option value="0">0</option><option value="1">1</option></select></td><td><select aria-label="Input 011 · X" required data-right="0"><option value="">–</option><option value="0">0</option><option value="1">1</option></select></td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td><select aria-label="Input 100 · P" required data-right="1"><option value="">–</option><option value="0">0</option><option value="1">1</option></select></td><td><select aria-label="Input 100 · X" required data-right="1"><option value="">–</option><option value="0">0</option><option value="1">1</option></select></td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td><select aria-label="Input 101 · P" required data-right="1"><option value="">–</option><option value="0">0</option><option value="1">1</option></select></td><td><select aria-label="Input 101 · X" required data-right="0"><option value="">–</option><option value="0">0</option><option value="1">1</option></select></td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td><select aria-label="Input 110 · P" required data-right="1"><option value="">–</option><option value="0">0</option><option value="1">1</option></select></td><td><select aria-label="Input 110 · X" required data-right="1"><option value="">–</option><option value="0">0</option><option value="1">1</option></select></td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td><select aria-label="Input 111 · P" required data-right="1"><option value="">–</option><option value="0">0</option><option value="1">1</option></select></td><td><select aria-label="Input 111 · X" required data-right="0"><option value="">–</option><option value="0">0</option><option value="1">1</option></select></td></tr></tbody></table></div>
+<div class="controls"><button type="submit" class="primary">Check all 16 cells</button><button type="reset">Reset</button></div>
+<div class="feedback" role="status"></div>
+<details><summary>See the working</summary><p>The first gate is OR. The extra curved line identifies the second gate as XOR. When P and C match the output is 0.</p><div class="table-wrap bits"><table><caption>P = A OR B, X = P XOR C</caption><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">P</th><th scope="col">X</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></tbody></table></div></details>
+</form><p><a href="keywords.html#gates">Review all six symbols →</a></p></section><!-- /activity -->
+
 <article><h3>Recognise the six gate symbols</h3>
-<div class="gate-grid"><figure><svg class="gate-symbol" viewBox="0 0 180 100" role="img" aria-label="NOT gate symbol"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M 12 50 H 50"/><path d="M 50 20 L 110 50 L 50 80 Z"/><circle cx="116" cy="50" r="6"/><path d="M 122 50 H 165"/></g></svg><figcaption>NOT</figcaption></figure><figure><svg class="gate-symbol" viewBox="0 0 180 100" role="img" aria-label="AND gate symbol"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M 12 32 H 52 M 12 68 H 52"/><path d="M 50 20 L 80 20 A 30 30 0 0 1 80 80 L 50 80 Z"/><path d="M 110 50 H 165"/></g></svg><figcaption>AND</figcaption></figure><figure><svg class="gate-symbol" viewBox="0 0 180 100" role="img" aria-label="OR gate symbol"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M 12 32 H 52 M 12 68 H 52"/><path d="M 45 20 Q 70 50 45 80 Q 95 80 120 50 Q 95 20 45 20 Z"/><path d="M 120 50 H 165"/></g></svg><figcaption>OR</figcaption></figure><figure><svg class="gate-symbol" viewBox="0 0 180 100" role="img" aria-label="NAND gate symbol"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M 12 32 H 52 M 12 68 H 52"/><path d="M 50 20 L 80 20 A 30 30 0 0 1 80 80 L 50 80 Z"/><circle cx="116" cy="50" r="6"/><path d="M 122 50 H 165"/></g></svg><figcaption>NAND</figcaption></figure><figure><svg class="gate-symbol" viewBox="0 0 180 100" role="img" aria-label="NOR gate symbol"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M 12 32 H 52 M 12 68 H 52"/><path d="M 45 20 Q 70 50 45 80 Q 95 80 120 50 Q 95 20 45 20 Z"/><circle cx="126" cy="50" r="6"/><path d="M 132 50 H 165"/></g></svg><figcaption>NOR</figcaption></figure><figure><svg class="gate-symbol" viewBox="0 0 180 100" role="img" aria-label="XOR gate symbol"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M 12 32 H 52 M 12 68 H 52"/><path d="M 45 20 Q 70 50 45 80 Q 95 80 120 50 Q 95 20 45 20 Z"/><path d="M 36 20 Q 61 50 36 80"/><path d="M 120 50 H 165"/></g></svg><figcaption>XOR</figcaption></figure></div>
+<div class="gate-grid"><figure><svg class="gate-symbol" viewBox="0 0 180 100" role="img" aria-label="NOT gate symbol"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M 12 50 H 50"/><path d="M 50 20 L 110 50 L 50 80 Z"/><circle cx="116" cy="50" r="6"/><path d="M 122 50 H 165"/></g></svg><figcaption>NOT</figcaption></figure><figure><svg class="gate-symbol" viewBox="0 0 180 100" role="img" aria-label="AND gate symbol"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M 12 32 H 50 M 12 68 H 50"/><path d="M 50 20 L 80 20 A 30 30 0 0 1 80 80 L 50 80 Z"/><path d="M 110 50 H 165"/></g></svg><figcaption>AND</figcaption></figure><figure><svg class="gate-symbol" viewBox="0 0 180 100" role="img" aria-label="OR gate symbol"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M 12 32 H 53 M 12 68 H 53"/><path d="M 45 20 Q 70 50 45 80 Q 95 80 120 50 Q 95 20 45 20 Z"/><path d="M 120 50 H 165"/></g></svg><figcaption>OR</figcaption></figure><figure><svg class="gate-symbol" viewBox="0 0 180 100" role="img" aria-label="NAND gate symbol"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M 12 32 H 50 M 12 68 H 50"/><path d="M 50 20 L 80 20 A 30 30 0 0 1 80 80 L 50 80 Z"/><circle cx="116" cy="50" r="6"/><path d="M 122 50 H 165"/></g></svg><figcaption>NAND</figcaption></figure><figure><svg class="gate-symbol" viewBox="0 0 180 100" role="img" aria-label="NOR gate symbol"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M 12 32 H 53 M 12 68 H 53"/><path d="M 45 20 Q 70 50 45 80 Q 95 80 120 50 Q 95 20 45 20 Z"/><circle cx="126" cy="50" r="6"/><path d="M 132 50 H 165"/></g></svg><figcaption>NOR</figcaption></figure><figure><svg class="gate-symbol" viewBox="0 0 180 100" role="img" aria-label="XOR gate symbol"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M 12 32 H 53 M 12 68 H 53"/><path d="M 45 20 Q 70 50 45 80 Q 95 80 120 50 Q 95 20 45 20 Z"/><path d="M 36 20 Q 61 50 36 80"/><path d="M 120 50 H 165"/></g></svg><figcaption>XOR</figcaption></figure></div>
 <h3>A complete two-input truth table</h3>
 <div class="table-wrap"><table><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">AND</th><th scope="col">OR</th><th scope="col">NAND</th><th scope="col">NOR</th><th scope="col">XOR</th></tr>
 </thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
@@ -31,29 +120,202 @@
 <p id="logic-result" class="status" aria-live="polite"></p>
 <div id="logic-table"></div>
 </article>
-<section class="panel"><h3>Quick check</h3>
-<p>Choose one answer for every question, then check your answers. You can revise and try again.</p>
-<form id="quiz"><fieldset data-answer="0"><legend>1. For A = 1 and B = 1, what does A XOR B produce?</legend><div class="quiz-options"><label><input type="radio" name="q0" value="0">0</label><label><input type="radio" name="q0" value="1">1</label><label><input type="radio" name="q0" value="2">2</label></div>
+<section class="panel chapter-check" aria-labelledby="check-title">
+<form id="quiz" autocomplete="off" aria-labelledby="check-title">
+<h2 id="check-title">Quick check · 12 marks</h2>
+<nav class="study-tools" aria-label="Quick check study tools">
+<a href="../study.html?topic=10" data-icon="vocabulary">Flashcards</a>
+<a href="../study.html?topic=10&amp;mode=mistakes" data-icon="list">My mistakes</a>
+<a class="retry-link" href="practice.html?retry=1" hidden>Retry mistakes</a>
+<span class="storage-note"></span>
+</nav>
+<p class="quick-help">Choose one answer per question. Check your work, then use the numbered links to revisit any gaps. Lesson links open a new tab.</p>
+<nav class="question-jumps" aria-label="Jump to a question">
+<a href="#quiz-q1" aria-label="Question 1">1</a><a href="#quiz-q2" aria-label="Question 2">2</a><a href="#quiz-q3" aria-label="Question 3">3</a><a href="#quiz-q4" aria-label="Question 4">4</a><a href="#quiz-q5" aria-label="Question 5">5</a><a href="#quiz-q6" aria-label="Question 6">6</a><a href="#quiz-q7" aria-label="Question 7">7</a><a href="#quiz-q8" aria-label="Question 8">8</a><a href="#quiz-q9" aria-label="Question 9">9</a><a href="#quiz-q10" aria-label="Question 10">10</a><a href="#quiz-q11" aria-label="Question 11">11</a><a href="#quiz-q12" aria-label="Question 12">12</a>
+</nav>
+<div class="controls"><span id="answer-count" role="status"></span><a href="#quiz-actions">Go to marking ↓</a><a href="#challenge">Written practice</a></div>
+<noscript>Use the lesson links to review each answer. Enable JavaScript for automatic marking.</noscript>
+<h3>A · Core ideas</h3>
+<fieldset id="quiz-q1" tabindex="-1" data-answer="0"><legend>1. For A = 1 and B = 1, what does A XOR B produce?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q0" value="0"><span>0</span></label>
+<label><input type="radio" name="q0" value="1"><span>1</span></label>
+<label><input type="radio" name="q0" value="2"><span>2</span></label>
+</div>
 <p class="feedback" hidden data-explanation="XOR is true only when the inputs differ."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-5">Slide 5 · XOR gate <span aria-hidden="true">↗</span></a>
 </fieldset>
-<fieldset data-answer="1"><legend>2. Which gate outputs 1 only when both inputs are 0?</legend><div class="quiz-options"><label><input type="radio" name="q1" value="0">NAND</label><label><input type="radio" name="q1" value="1">NOR</label><label><input type="radio" name="q1" value="2">OR</label></div>
-<p class="feedback" hidden data-explanation="NOR reverses OR: OR is 0 only for input 00."></p>
+<fieldset id="quiz-q2" tabindex="-1" data-answer="1"><legend>2. Which gate outputs 1 only when both inputs are 0?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q1" value="0"><span>NAND</span></label>
+<label><input type="radio" name="q1" value="1"><span>NOR</span></label>
+<label><input type="radio" name="q1" value="2"><span>OR</span></label>
+</div>
+<p class="feedback" hidden data-explanation="NOR inverts OR. The only input pair for which OR gives 0 is 00."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-7">Slide 7 · NOR gate <span aria-hidden="true">↗</span></a>
 </fieldset>
-<fieldset data-answer="2"><legend>3. How many rows does a complete three-input truth table need?</legend><div class="quiz-options"><label><input type="radio" name="q2" value="0">3</label><label><input type="radio" name="q2" value="1">6</label><label><input type="radio" name="q2" value="2">8</label></div>
+<fieldset id="quiz-q3" tabindex="-1" data-answer="2"><legend>3. How many rows does a complete three-input truth table need?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q2" value="0"><span>3</span></label>
+<label><input type="radio" name="q2" value="1"><span>6</span></label>
+<label><input type="radio" name="q2" value="2"><span>8</span></label>
+</div>
 <p class="feedback" hidden data-explanation="There are 2³ = 8 input combinations."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-9">Slide 9 · Truth-table input combinations <span aria-hidden="true">↗</span></a>
 </fieldset>
-<fieldset data-answer="1"><legend>4. For A = 1, B = 0 and C = 1, what is (A OR B) AND NOT C?</legend><div class="quiz-options"><label><input type="radio" name="q3" value="0">1</label><label><input type="radio" name="q3" value="1">0</label><label><input type="radio" name="q3" value="2">Cannot be determined</label></div>
-<p class="feedback" hidden data-explanation="A OR B is 1; NOT C is 0; 1 AND 0 is 0."></p>
+<fieldset id="quiz-q4" tabindex="-1" data-answer="1"><legend>4. For A = 1, B = 0 and C = 1, what is (A OR B) AND NOT C?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q3" value="0"><span>1</span></label>
+<label><input type="radio" name="q3" value="1"><span>0</span></label>
+<label><input type="radio" name="q3" value="2"><span>Cannot be determined</span></label>
+</div>
+<p class="feedback" hidden data-explanation="A OR B is 1. NOT C is 0, so the final AND gives 0."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-11">Slide 11 · Alarm: intermediate values <span aria-hidden="true">↗</span></a>
 </fieldset>
-<div class="controls"><button data-icon="answers" class="primary" type="submit">Check answers</button><button data-icon="reset" type="reset">Reset</button></div>
+<h3>B · Apply the rules</h3>
+<fieldset id="quiz-q5" tabindex="-1" data-answer="2"><legend>5. Which sequence does A NAND B produce for inputs 00, 01, 10, 11 in that order?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q4" value="0"><span>0, 0, 0, 1</span></label>
+<label><input type="radio" name="q4" value="1"><span>1, 0, 0, 0</span></label>
+<label><input type="radio" name="q4" value="2"><span>1, 1, 1, 0</span></label>
+</div>
+<p class="feedback" hidden data-explanation="AND gives 1 only for 11. NAND inverts all four output values."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-6">Slide 6 · NAND gate <span aria-hidden="true">↗</span></a>
+</fieldset>
+<fieldset id="quiz-q6" tabindex="-1" data-answer="0"><legend>6. Which input pair distinguishes OR from XOR?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q5" value="0"><span>11</span></label>
+<label><input type="radio" name="q5" value="1"><span>10</span></label>
+<label><input type="radio" name="q5" value="2"><span>00</span></label>
+</div>
+<p class="feedback" hidden data-explanation="For 11, OR gives 1 and XOR gives 0. The two gates agree on the other three rows."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-8">Slide 8 · Comparing the five two-input gates <span aria-hidden="true">↗</span></a>
+</fieldset>
+<fieldset id="quiz-q7" tabindex="-1" data-answer="1"><legend>7. Two NOT gates are connected in series. If the original input is 0, what are the first and second outputs?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q6" value="0"><span>0 then 1</span></label>
+<label><input type="radio" name="q6" value="1"><span>1 then 0</span></label>
+<label><input type="radio" name="q6" value="2"><span>1 then 1</span></label>
+</div>
+<p class="feedback" hidden data-explanation="The first inversion produces 1. The second inversion restores the original 0."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-2">Slide 2 · NOT gate <span aria-hidden="true">↗</span></a>
+</fieldset>
+<fieldset id="quiz-q8" tabindex="-1" data-answer="2"><legend>8. A truth table gives X = 1 only for ABC = 101. Which expression describes X?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q7" value="0"><span>(A AND B) AND (NOT C)</span></label>
+<label><input type="radio" name="q7" value="1"><span>((NOT A) AND B) AND C</span></label>
+<label><input type="radio" name="q7" value="2"><span>(A AND (NOT B)) AND C</span></label>
+</div>
+<p class="feedback" hidden data-explanation="For 101, A and C are 1 while B is 0. Invert B so that all three terms are true for that row alone."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-13">Slide 13 · An expression from output-1 rows <span aria-hidden="true">↗</span></a>
+</fieldset>
+<h3>C · Check the details</h3>
+<fieldset id="quiz-q9" tabindex="-1" data-answer="0"><legend>9. X = 1 on rows AB = 00 and 11 only. Which expression matches?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q8" value="0"><span>((NOT A) AND (NOT B)) OR (A AND B)</span></label>
+<label><input type="radio" name="q8" value="1"><span>(A AND (NOT B)) OR ((NOT A) AND B)</span></label>
+<label><input type="radio" name="q8" value="2"><span>(NOT A) OR (NOT B)</span></label>
+</div>
+<p class="feedback" hidden data-explanation="The first AND term recognises 00 and the second recognises 11. Joining the terms with OR accepts either row."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-14">Slide 14 · Truth table to expression: a worked example <span aria-hidden="true">↗</span></a>
+</fieldset>
+<fieldset id="quiz-q10" tabindex="-1" data-answer="1"><legend>10. A and B enter an XOR gate. C enters a NOT gate. Both gate outputs enter an AND gate. Which expression matches?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q9" value="0"><span>(A AND B) XOR (NOT C)</span></label>
+<label><input type="radio" name="q9" value="1"><span>(A XOR B) AND (NOT C)</span></label>
+<label><input type="radio" name="q9" value="2"><span>(A XOR B) AND C</span></label>
+</div>
+<p class="feedback" hidden data-explanation="The two branches produce A XOR B and NOT C. The final AND joins these complete branches."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-16">Slide 16 · Combining two branches <span aria-hidden="true">↗</span></a>
+</fieldset>
+<fieldset id="quiz-q11" tabindex="-1" data-answer="2"><legend>11. P = A NOR B and X = P XOR C. For ABC = 001, what are P and X?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q10" value="0"><span>0 and 1</span></label>
+<label><input type="radio" name="q10" value="1"><span>1 and 1</span></label>
+<label><input type="radio" name="q10" value="2"><span>1 and 0</span></label>
+</div>
+<p class="feedback" hidden data-explanation="NOR produces 1 for A = B = 0. The final XOR receives two 1s, so X = 0."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-18">Slide 18 · Circuit trace: named intermediate values <span aria-hidden="true">↗</span></a>
+</fieldset>
+<fieldset id="quiz-q12" tabindex="-1" data-answer="1"><legend>12. A fan must run when either sensor or both sensors are active. A circuit uses XOR. Which test reveals the fault?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q11" value="0"><span>A = 0, B = 1</span></label>
+<label><input type="radio" name="q11" value="1"><span>A = 1, B = 1</span></label>
+<label><input type="radio" name="q11" value="2"><span>A = 0, B = 0</span></label>
+</div>
+<p class="feedback" hidden data-explanation="When both sensors are active the fan should run. XOR gives 0 on that row while OR gives 1."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-22">Slide 22 · Logic-circuit checks <span aria-hidden="true">↗</span></a>
+</fieldset>
+<div class="controls" id="quiz-actions">
+<button data-icon="answers" class="primary" type="submit">Check answers</button>
+<button data-icon="reset" type="reset">Reset questions</button>
+<a href="#quiz">Back to questions ↑</a></div>
 <p id="quiz-score" class="status" aria-live="polite"></p>
+<nav class="question-jumps" id="quiz-review" aria-label="Questions to revisit" hidden></nav>
+<div class="study-actions">
+<span class="retry-done" role="status" hidden>All caught up. <a href="practice.html#quiz">Full practice</a></span>
+<a href="#challenge">Continue to written practice →</a>
+<a class="retry-link" href="practice.html?retry=1" hidden>Retry mistakes</a>
+<a href="../study.html?topic=10&amp;mode=mistakes">My mistakes</a>
+</div>
 </form>
 </section>
-<section class="panel"><h3>Convert an expression to a circuit</h3>
-<p>Draw X = (A NAND B) OR C, and list X for inputs 000, 001, 010, 011, 100, 101, 110, 111.</p>
-<details><summary>Reveal solution guidance</summary><p>Connect A and B to a NAND gate. Connect that output and C to an OR gate. The output sequence is 1, 1, 1, 1, 1, 1, 0, 1. Keep the NAND and OR gates exactly as specified.</p>
+<section id="challenge" class="panel chapter-check" aria-labelledby="writing-title">
+<h2 id="writing-title">Written practice · 8 marks</h2>
+<nav class="study-tools" aria-label="Written practice study tools">
+<a href="../study.html?topic=10" data-icon="vocabulary">Flashcards</a>
+<a href="../study.html?topic=10&amp;mode=mistakes" data-icon="list">My mistakes</a>
+<a class="retry-link" href="practice.html?retry=1" hidden>Retry mistakes</a>
+<span class="storage-note"></span>
+</nav>
+<p>Answer here or on paper. Open the guidance, tick each point you earned and record your score. Leave all boxes empty to record zero. Equivalent correct answers count.</p>
+<form id="written-work" autocomplete="off" aria-labelledby="writing-title">
+<div class="written-question" id="written-q1" tabindex="-1">
+<h3><label for="written-1">1. Convert an expression to a circuit</label></h3>
+<p id="prompt-1">Draw X = (A NAND B) OR C on paper. Record the intermediate and final outputs in ABC order 000, 001, 010, 011, 100, 101, 110, 111.</p>
+<textarea rows="5" id="written-1" aria-describedby="prompt-1" spellcheck="false"></textarea>
+<details><summary>Reveal solution guidance · 4 marks</summary>
+<p>Connect A and B to a NAND gate. Connect that output P and C to an OR gate. P is 1, 1, 1, 1, 1, 1, 0, 0. The output X is 1, 1, 1, 1, 1, 1, 0, 1.</p>
+<p class="review-tip">Compare 110 with 111. Both give a NAND output of 0, so changing C alone changes the final output from 0 to 1.</p>
+<fieldset><legend>My marking checklist</legend>
+<label><input type="checkbox"> <span>Feed A and B into NAND.</span></label>
+<label><input type="checkbox"> <span>Feed P and C into OR and label its output X.</span></label>
+<label><input type="checkbox"> <span>Show the complete P column in the given order.</span></label>
+<label><input type="checkbox"> <span>Show the complete X column in the given order.</span></label>
+</fieldset>
+<div class="record-row">
+<button type="button" class="primary record-score">Record 0 / 4</button>
+<span class="record-note" role="status"></span>
+</div>
 </details>
-</section>
+<div class="written-foot"><a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-19">Slide 19 · Constructing a circuit from an expression <span aria-hidden="true">↗</span></a><span class="task-result">0 / 4</span></div>
+</div>
+<div class="written-question" id="written-q2" tabindex="-1">
+<h3><label for="written-2">2. Reconstruct a switching rule</label></h3>
+<p id="prompt-2">A light is on only for AB = 01 and 10. Write an expression using AND, OR and NOT. Show one term for each output-1 row. Explain why the light stays off for 11.</p>
+<textarea rows="5" id="written-2" aria-describedby="prompt-2" spellcheck="false"></textarea>
+<details><summary>Reveal solution guidance · 4 marks</summary>
+<p>For 01 the term is (NOT A) AND B. For 10 it is A AND (NOT B). Combine them as ((NOT A) AND B) OR (A AND (NOT B)). On 11, each term contains a 0 from a NOT gate, so the output is 0.</p>
+<p class="review-tip">Check that each AND term recognises just one row. Invert the input that is 0 in that row. For 11, neither AND term should be true.</p>
+<fieldset><legend>My marking checklist</legend>
+<label><input type="checkbox"> <span>Recognise 01 with (NOT A) AND B.</span></label>
+<label><input type="checkbox"> <span>Recognise 10 with A AND (NOT B).</span></label>
+<label><input type="checkbox"> <span>Join both complete terms using OR.</span></label>
+<label><input type="checkbox"> <span>Explain why both terms give 0 for input 11.</span></label>
+</fieldset>
+<div class="record-row">
+<button type="button" class="primary record-score">Record 0 / 4</button>
+<span class="record-note" role="status"></span>
+</div>
+</details>
+<div class="written-foot"><a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-14">Slide 14 · Truth table to expression: a worked example <span aria-hidden="true">↗</span></a><span class="task-result">0 / 4</span></div>
+</div>
+<p class="retry-done" role="status" hidden>All caught up. <a href="practice.html#quiz">Full practice</a></p>
+<div class="controls"><button type="reset">Reset written work</button>
+<span class="status" id="written-score" role="status">Self-assessed · 0 / 8</span><a href="#quiz">Quick check ↑</a>
+<a class="retry-link" href="practice.html?retry=1" hidden>Retry mistakes</a>
+<a href="../study.html?topic=10&amp;mode=mistakes">My mistakes</a></div>
+</form></section>
 </main><footer class="wrap"><nav class="pagination" aria-label="Adjacent topics"><a href="../topic-9-databases/topic-9-overview.html">← Topic 9</a><a href="../index.html">All topics →</a></nav>
 <p>IGCS0478 · Study resources for the 2026–2028 syllabus. Practice questions are original study exercises.</p>
 </footer>

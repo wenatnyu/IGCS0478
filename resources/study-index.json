@@ -1,0 +1,986 @@
+{
+  "1": {
+    "title": "Data Representation",
+    "overview": "topic-1-data-representation/topic-1-overview.html",
+    "quiz": "topic-1-data-representation/quiz/index.html",
+    "glossary": "topic-1-data-representation/keywords.html",
+    "questions": {
+      "q1": {
+        "label": "Q1",
+        "max": 1,
+        "prompt": "Write denary 173 as an unsigned 8-bit binary number.",
+        "hint": "Use all eight places, from 128 down to 1.",
+        "lesson": "topic-1-data-representation/topic-1-overview.html#lesson-1-2",
+        "labelLink": "Lesson 1.2"
+      },
+      "q2": {
+        "label": "Q2",
+        "max": 1,
+        "prompt": "Convert the unsigned binary number 0110 1011 to denary.",
+        "hint": "Each step to the left doubles the place value. The rightmost place is 1.",
+        "lesson": "topic-1-data-representation/topic-1-overview.html#lesson-1-2",
+        "labelLink": "Lesson 1.2"
+      },
+      "q3": {
+        "label": "Q3",
+        "max": 1,
+        "prompt": "A display sends the byte 1110 0101. Write its two hexadecimal digits.",
+        "hint": "Keep the leading zero in the second group when splitting the byte.",
+        "lesson": "topic-1-data-representation/topic-1-overview.html#lesson-1-4",
+        "labelLink": "Lesson 1.4"
+      },
+      "q4": {
+        "label": "Q4",
+        "max": 1,
+        "prompt": "An unsigned 8-bit register holds 240. The processor adds 32. Which value remains in the register, in denary?",
+        "hint": "272 needs nine bits. An 8-bit register cannot retain the leading 1.",
+        "lesson": "topic-1-data-representation/topic-1-overview.html#lesson-1-3",
+        "labelLink": "Lesson 1.3"
+      },
+      "q5": {
+        "label": "Q5",
+        "max": 1,
+        "prompt": "Which addition produces unsigned overflow in an 8-bit register?",
+        "hint": "128 fits in an unsigned byte. The signed range is different.",
+        "lesson": "topic-1-data-representation/topic-1-overview.html#lesson-1-3",
+        "labelLink": "Lesson 1.3"
+      },
+      "q6": {
+        "label": "Q6",
+        "max": 1,
+        "prompt": "An uncompressed bitmap has 640 × 480 pixels and a colour depth of 16 bits per pixel. Calculate its size.",
+        "hint": "Colour depth is already in bits per pixel. Do not multiply by the number of possible colours.",
+        "lesson": "topic-1-data-representation/topic-1-overview.html#lesson-1-5",
+        "labelLink": "Lesson 1.5"
+      },
+      "q7": {
+        "label": "Q7",
+        "max": 1,
+        "prompt": "A 4-second mono recording uses 8,192 samples per second and 16 bits per sample. Calculate its uncompressed size.",
+        "hint": "Mono uses one channel. The sample rate gives samples per second, not bits per second.",
+        "lesson": "topic-1-data-representation/topic-1-overview.html#lesson-1-5",
+        "labelLink": "Lesson 1.5"
+      },
+      "q8": {
+        "label": "Q8",
+        "max": 1,
+        "prompt": "An audio archive contains 32 recordings of 64 KiB each. Find its total size.",
+        "hint": "Both units are byte-based. No division by 8 is needed.",
+        "lesson": "topic-1-data-representation/topic-1-overview.html#lesson-1-6",
+        "labelLink": "Lesson 1.6"
+      },
+      "q9": {
+        "label": "Q9",
+        "max": 1,
+        "prompt": "A row of pixels is WWWBBWWWW. Which run-length encoding preserves the row exactly? Use count followed by colour.",
+        "hint": "The white runs are separated. Combining them would change the image.",
+        "lesson": "topic-1-data-representation/topic-1-overview.html#lesson-1-8",
+        "labelLink": "Lesson 1.8"
+      },
+      "q10": {
+        "label": "Q10",
+        "max": 1,
+        "prompt": "A recording is reduced from 16 to 8 bits per sample, discarding the lower eight bits. What happens?",
+        "hint": "Sample resolution and sample rate describe different properties.",
+        "lesson": "topic-1-data-representation/topic-1-overview.html#lesson-1-8",
+        "labelLink": "Lesson 1.8"
+      }
+    }
+  },
+  "2": {
+    "title": "Data Transmission",
+    "overview": "topic-2-data-transmission/topic-2-overview.html",
+    "quiz": "topic-2-data-transmission/quiz/index.html",
+    "glossary": "topic-2-data-transmission/keywords.html",
+    "questions": {
+      "q1": {
+        "label": "Q1",
+        "max": 1,
+        "prompt": "An intercom lets either person speak, but one person must release the talk button before the other can speak. Which mode is this?",
+        "hint": "Both directions are possible, but only one is active at a time. Simplex allows one direction only. Full-duplex allows both at once.",
+        "lesson": "topic-2-data-transmission/topic-2-overview.html#lesson-2-1",
+        "labelLink": "Lesson 2.1"
+      },
+      "q2": {
+        "label": "Q2",
+        "max": 1,
+        "prompt": "A sensor is a long way from its controller. Which method avoids the need to synchronise several data wires carrying different bits of the same byte?",
+        "hint": "Serial transmission sends bits one after another on the channel. With parallel transmission, differences in arrival time across wires can cause skew.",
+        "lesson": "topic-2-data-transmission/topic-2-overview.html#lesson-2-1",
+        "labelLink": "Lesson 2.1"
+      },
+      "q3": {
+        "label": "Q3",
+        "max": 1,
+        "prompt": "Packets arrive by different routes. Which packet field helps the receiver put them back in the correct order?",
+        "hint": "The packet number indicates the position in the message. The destination identifies the receiver. Size alone cannot show the order.",
+        "lesson": "topic-2-data-transmission/topic-2-overview.html#lesson-2-1",
+        "labelLink": "Lesson 2.1"
+      },
+      "q4": {
+        "label": "Q4",
+        "max": 1,
+        "prompt": "A USB cable powers a scanner and transfers its scans to a computer. Which statement describes this connection?",
+        "hint": "A suitable USB connection provides power and a serial data path. A charge-only cable would not transfer these scans.",
+        "lesson": "topic-2-data-transmission/topic-2-overview.html#lesson-2-2",
+        "labelLink": "Lesson 2.2"
+      },
+      "q5": {
+        "label": "Q5",
+        "max": 1,
+        "prompt": "The seven data bits are 1011001. Which bit must be added for odd parity?",
+        "hint": "The data contains four 1s. Adding 1 brings the total to five, which is odd.",
+        "lesson": "topic-2-data-transmission/topic-2-overview.html#lesson-2-3",
+        "labelLink": "Lesson 2.3"
+      },
+      "q6": {
+        "label": "Q6",
+        "max": 1,
+        "prompt": "A four-bit group including its parity bit changes from 1100 to 1010. The receiver checks even parity only. What does it report?",
+        "hint": "Both groups contain two 1s. Two bits changed, so a single even-parity check misses this error. Passing the check does not prove that every bit arrived unchanged.",
+        "lesson": "topic-2-data-transmission/topic-2-overview.html#lesson-2-3",
+        "labelLink": "Lesson 2.3"
+      },
+      "q7": {
+        "label": "Q7",
+        "max": 1,
+        "prompt": "A stop-and-wait ARQ sender transmits packet 4 at 0 ms. A positive acknowledgement for packet 4 arrives at 18 ms. The timeout is 30 ms. What should it do at 18 ms?",
+        "hint": "A valid acknowledgement arrived before the deadline, so the sender can advance without waiting for a timeout.",
+        "lesson": "topic-2-data-transmission/topic-2-overview.html#lesson-2-3",
+        "labelLink": "Lesson 2.3"
+      },
+      "q8": {
+        "label": "Q8",
+        "max": 1,
+        "prompt": "The next packet leaves at 20 ms. Its timeout interval is 30 ms. No reply arrives. At what time should the sender first retransmit it?",
+        "hint": "The timer starts when this packet is sent. 20 ms + 30 ms = 50 ms. A lost acknowledgement can also cause a timeout.",
+        "lesson": "topic-2-data-transmission/topic-2-overview.html#lesson-2-3",
+        "labelLink": "Lesson 2.3"
+      },
+      "q9": {
+        "label": "Q9",
+        "max": 1,
+        "prompt": "A receiver finds an error in packet 6. Its negative acknowledgement reaches the sender before the timer expires. What should the sender do?",
+        "hint": "The negative acknowledgement requests another copy. There is no need to wait for the old timer to expire.",
+        "lesson": "topic-2-data-transmission/topic-2-overview.html#lesson-2-3",
+        "labelLink": "Lesson 2.3"
+      },
+      "q10": {
+        "label": "Q10",
+        "max": 1,
+        "prompt": "A lesson compares a shared secret key with a public and private key pair. Which statement describes symmetric encryption?",
+        "hint": "Symmetric encryption uses a shared secret key. A public and private key pair belongs to asymmetric encryption. Parity helps detect errors.",
+        "lesson": "topic-2-data-transmission/topic-2-overview.html#lesson-2-4",
+        "labelLink": "Lesson 2.4"
+      }
+    }
+  },
+  "3": {
+    "title": "Hardware",
+    "overview": "topic-3-hardware/topic-3-overview.html",
+    "quiz": "topic-3-hardware/quiz/index.html",
+    "glossary": "topic-3-hardware/keywords.html",
+    "questions": {
+      "q1": {
+        "label": "Q1",
+        "max": 2,
+        "prompt": "Explain the role of the CPU in a computer system.",
+        "hint": "Give one example of processing and one way the CPU coordinates other components.",
+        "lesson": "topic-3-hardware/topic-3-overview.html#lesson-3-1",
+        "labelLink": "Lesson 3.1"
+      },
+      "q2": {
+        "label": "Q2",
+        "max": 4,
+        "prompt": "State the purpose of each register. Cover the PC, MAR, MDR and CIR.",
+        "hint": "Separate registers that hold addresses from those that hold data or instructions. Then identify which address or instruction each holds.",
+        "lesson": "topic-3-hardware/topic-3-overview.html#lesson-3-1",
+        "labelLink": "Lesson 3.1"
+      },
+      "q3": {
+        "label": "Q3",
+        "max": 6,
+        "prompt": "Describe one fetch–decode–execute cycle. Include the PC, MAR, MDR, CIR and control unit (CU).",
+        "hint": "Trace the address to memory, then follow the instruction from the MDR to the CIR during fetch. During decode, explain what the CU does with the instruction.",
+        "lesson": "topic-3-hardware/topic-3-overview.html#lesson-3-1",
+        "labelLink": "Lesson 3.1"
+      },
+      "q4": {
+        "label": "Q4",
+        "max": 6,
+        "prompt": "Explain how clock speed, cache size and the number of cores can each affect CPU performance. Give two linked points for each factor.",
+        "hint": "Link each hardware change to a performance effect. Consider whether the workload can run in parallel.",
+        "lesson": "topic-3-hardware/topic-3-overview.html#lesson-3-1",
+        "labelLink": "Lesson 3.1"
+      },
+      "q5": {
+        "label": "Q5",
+        "max": 3,
+        "prompt": "Give three typical characteristics of an embedded system.",
+        "hint": "Choose three distinct characteristics. A device name alone does not describe a characteristic.",
+        "lesson": "topic-3-hardware/topic-3-overview.html#lesson-3-1",
+        "labelLink": "Lesson 3.1"
+      },
+      "q6": {
+        "label": "Q6",
+        "max": 2,
+        "prompt": "A supermarket has installed self-checkouts. Each product has a printed line barcode. Identify a suitable input device and explain your choice.",
+        "hint": "Name the device and link its use to the checkout. What would the operator otherwise type?",
+        "lesson": "topic-3-hardware/topic-3-overview.html#lesson-3-2",
+        "labelLink": "Lesson 3.2"
+      },
+      "q7": {
+        "label": "Q7",
+        "max": 4,
+        "prompt": "Compare a resistive touch screen with a capacitive touch screen. Explain how each detects touch and what this means for a user wearing ordinary insulating gloves.",
+        "hint": "Describe each detection method, then explain what the insulating glove changes in each case.",
+        "lesson": "topic-3-hardware/topic-3-overview.html#lesson-3-2",
+        "labelLink": "Lesson 3.2"
+      },
+      "q8": {
+        "label": "Q8",
+        "max": 4,
+        "prompt": "Compare RAM with ROM. Refer to power loss, how contents can be changed and what each memory stores.",
+        "hint": "Compare both memories under the same headings. What survives a power cut, what can be changed and what is stored?",
+        "lesson": "topic-3-hardware/topic-3-overview.html#lesson-3-3",
+        "labelLink": "Lesson 3.3"
+      },
+      "q9": {
+        "label": "Q9",
+        "max": 6,
+        "prompt": "Explain how data is stored and read on a magnetic hard disk, an optical disc and a flash solid-state drive. Give two points per device.",
+        "hint": "For each device, describe the physical state that stores a bit and how the drive senses it.",
+        "lesson": "topic-3-hardware/topic-3-overview.html#lesson-3-3",
+        "labelLink": "Lesson 3.3"
+      },
+      "q10": {
+        "label": "Q10",
+        "max": 5,
+        "prompt": "Explain the difference between a MAC address and an IP address. Include how each is assigned, where each is used and one role of a router.",
+        "hint": "For each address, describe who assigns it and where it is used. Explain how a router chooses where to forward a packet.",
+        "lesson": "topic-3-hardware/topic-3-overview.html#lesson-3-4",
+        "labelLink": "Lesson 3.4"
+      }
+    }
+  },
+  "4": {
+    "title": "Software",
+    "overview": "topic-4-software/topic-4-overview.html",
+    "quiz": "topic-4-software/quiz/quiz_topic_4_software.html",
+    "glossary": "topic-4-software/keywords.html",
+    "questions": {
+      "q1": {
+        "label": "Q1",
+        "max": 2,
+        "prompt": "Which is a core function of an operating system?",
+        "hint": "The OS allocates memory to programs and keeps their working areas separate. Applications create reports and models. A translator converts source code.",
+        "lesson": "topic-4-software/topic-4-overview.html#lesson-4-1",
+        "labelLink": "Lesson 4.1"
+      },
+      "q2": {
+        "label": "Q2",
+        "max": 2,
+        "prompt": "Which event typically generates a hardware interrupt?",
+        "hint": "A printer can signal that it needs attention. The other events arise from executing software.",
+        "lesson": "topic-4-software/topic-4-overview.html#lesson-4-1",
+        "labelLink": "Lesson 4.1"
+      },
+      "q3": {
+        "label": "Q3",
+        "max": 2,
+        "prompt": "Which description fits a compiler in the classroom translation model?",
+        "hint": "A compiler translates the source program before it runs. An interpreter works line by line. An assembler translates mnemonics.",
+        "lesson": "topic-4-software/topic-4-overview.html#lesson-4-2",
+        "labelLink": "Lesson 4.2"
+      },
+      "q4": {
+        "label": "Q4",
+        "max": 2,
+        "prompt": "Where is the BIOS (basic input/output system) typically stored?",
+        "hint": "Startup firmware must still be available without power and before the operating system loads. RAM and cache are volatile.",
+        "lesson": "topic-4-software/topic-4-overview.html#lesson-4-1",
+        "labelLink": "Lesson 4.1"
+      },
+      "q5": {
+        "label": "Q5",
+        "max": 2,
+        "prompt": "Which IDE feature predicts and finishes a command as you type?",
+        "hint": "Auto-completion suggests valid keywords or identifiers. Prettyprinting formats code, a debugger helps find faults and an interpreter runs code.",
+        "lesson": "topic-4-software/topic-4-overview.html#lesson-4-2",
+        "labelLink": "Lesson 4.2"
+      },
+      "q6": {
+        "label": "Q6",
+        "max": 2,
+        "prompt": "Which two tasks are normally performed by application software rather than the operating system?",
+        "hint": "Choose exactly two. Each correct selection earns one mark.",
+        "lesson": "topic-4-software/topic-4-overview.html#lesson-4-1",
+        "labelLink": "Lesson 4.1"
+      },
+      "q7": {
+        "label": "Q7",
+        "max": 4,
+        "prompt": "Distinguish between system software and application software. Give one example of each.",
+        "hint": "For each software type, give its purpose and a matching example.",
+        "lesson": "topic-4-software/topic-4-overview.html#lesson-4-1",
+        "labelLink": "Lesson 4.1"
+      },
+      "q8": {
+        "label": "Q8",
+        "max": 5,
+        "prompt": "Describe how the CPU handles a hardware interrupt that requires an immediate response after the current instruction.",
+        "hint": "Trace how the CPU leaves the current task, handles the request and then finds the right place to resume.",
+        "lesson": "topic-4-software/topic-4-overview.html#lesson-4-1",
+        "labelLink": "Lesson 4.1"
+      },
+      "q9": {
+        "label": "Q9",
+        "max": 3,
+        "prompt": "Give three advantages of using a high-level language instead of a low-level language.",
+        "hint": "Choose three distinct advantages. Two ways of saying that code is readable earn one point.",
+        "lesson": "topic-4-software/topic-4-overview.html#lesson-4-2",
+        "labelLink": "Lesson 4.2"
+      },
+      "q10": {
+        "label": "Q10",
+        "max": 3,
+        "prompt": "State three basic functions of an operating system.",
+        "hint": "Choose three separate tasks managed by the operating system. Check which ones would still be needed if the user changed applications.",
+        "lesson": "topic-4-software/topic-4-overview.html#lesson-4-1",
+        "labelLink": "Lesson 4.1"
+      },
+      "q11": {
+        "label": "Q11",
+        "max": 3,
+        "prompt": "Describe two IDE tools. Give one function of the run-time environment and two ways error diagnostics help a programmer.",
+        "hint": "Give one use of the run-time environment. For diagnostics, describe how a programmer locates and understands a fault.",
+        "lesson": "topic-4-software/topic-4-overview.html#lesson-4-2",
+        "labelLink": "Lesson 4.2"
+      }
+    }
+  },
+  "5": {
+    "title": "The Internet and Its Uses",
+    "overview": "topic-5-internet/topic-5-overview.html",
+    "quiz": "topic-5-internet/quiz/index.html",
+    "glossary": "topic-5-internet/keywords.html",
+    "questions": {
+      "q1": {
+        "label": "Q1",
+        "max": 1,
+        "prompt": "The shop uses a domain name. Which service helps the browser find the IP address of the website?",
+        "hint": "DNS resolves the domain name to an IP address. A bookmark stores the address of a page, and cookies store small pieces of site data.",
+        "lesson": "topic-5-internet/topic-5-overview.html#lesson-5-1",
+        "labelLink": "Lesson 5.1"
+      },
+      "q2": {
+        "label": "Q2",
+        "max": 1,
+        "prompt": "A pupil adds a ticket to the basket and then browses a different page of the shop. How could a cookie help?",
+        "hint": "The browser can send the cookie back to the shop, letting the server associate the new request with the existing basket.",
+        "lesson": "topic-5-internet/topic-5-overview.html#lesson-5-1",
+        "labelLink": "Lesson 5.1"
+      },
+      "q3": {
+        "label": "Q3",
+        "max": 1,
+        "prompt": "The shop accepts a currency issued only in electronic form. A pupil pays by transferring units from a wallet. Which fact identifies this as a digital currency?",
+        "hint": "The defining feature is the electronic-only form of the currency. A phone or an emailed receipt can also be used for transactions in an ordinary currency.",
+        "lesson": "topic-5-internet/topic-5-overview.html#lesson-5-2",
+        "labelLink": "Lesson 5.2"
+      },
+      "q4": {
+        "label": "Q4",
+        "max": 1,
+        "prompt": "The shop records payments on a blockchain. Which record would help verify when a ticket payment was recorded?",
+        "hint": "The ledger records transactions in a sequence of linked blocks. A timestamp places the payment in that history.",
+        "lesson": "topic-5-internet/topic-5-overview.html#lesson-5-2",
+        "labelLink": "Lesson 5.2"
+      },
+      "q5": {
+        "label": "Q5",
+        "max": 1,
+        "prompt": "A confirmed blockchain payment is refunded. In the classroom ledger model, how should the refund appear?",
+        "hint": "A refund is recorded as a further transfer. This preserves a traceable history of both payments.",
+        "lesson": "topic-5-internet/topic-5-overview.html#lesson-5-2",
+        "labelLink": "Lesson 5.2"
+      },
+      "q6": {
+        "label": "Q6",
+        "max": 4,
+        "prompt": "Match each incident to the most specific threat. Use each name once. Each correct match earns one mark.",
+        "hint": "Identify the main clue in each incident. A deceptive message and a redirection after typing the correct address are different clues.",
+        "lesson": "topic-5-internet/topic-5-overview.html#lesson-5-3",
+        "labelLink": "Lesson 5.3"
+      },
+      "q7": {
+        "label": "Q7",
+        "max": 1,
+        "prompt": "A pupil needs to check a suspicious payment message. Which action best avoids trusting the message itself?",
+        "hint": "A previously verified route allows the pupil to check the order independently of the message. A logo can be copied.",
+        "lesson": "topic-5-internet/topic-5-overview.html#lesson-5-3",
+        "labelLink": "Lesson 5.3"
+      },
+      "q8": {
+        "label": "Q8",
+        "max": 2,
+        "prompt": "The shop requires a password and a separate code from the pupil’s authenticator app. Explain how this protects an account if the password is disclosed.",
+        "hint": "Name the second check and explain exactly what someone with only the password is missing.",
+        "lesson": "topic-5-internet/topic-5-overview.html#lesson-5-3",
+        "labelLink": "Lesson 5.3"
+      }
+    }
+  },
+  "6": {
+    "title": "Automated and Emerging Technologies",
+    "overview": "topic-6/topic-6-overview.html",
+    "quiz": "topic-6/quiz/index.html",
+    "glossary": "topic-6/keywords.html",
+    "questions": {
+      "q1": {
+        "label": "Q1",
+        "max": 1,
+        "prompt": "The controller needs to know when a container reaches the sorting point without touching it. Which sensor is suitable?",
+        "hint": "A proximity sensor detects the nearby object. Soil water content and acidity cannot reliably indicate the container’s arrival.",
+        "lesson": "topic-6/topic-6-overview.html#lesson-6-1",
+        "labelLink": "Lesson 6.1"
+      },
+      "q2": {
+        "label": "Q2",
+        "max": 1,
+        "prompt": "A distance sensor above a bin reports the gap to the top of the contents. The controller stops the belt if the gap is less than 8 cm. The readings are 12, 9, 8 and 7 cm. Which reading first stops the belt?",
+        "hint": "At 8 cm the gap equals the limit. Only 7 cm satisfies the strict less-than test.",
+        "lesson": "topic-6/topic-6-overview.html#lesson-6-1",
+        "labelLink": "Lesson 6.1"
+      },
+      "q3": {
+        "label": "Q3",
+        "max": 2,
+        "prompt": "After a worker replaces the full bin, the belt restarts automatically when the gap is greater than 40 cm. Explain how the controller and an actuator achieve this.",
+        "hint": "Specify the strict threshold, then link the controller’s signal to a physical action by the actuator.",
+        "lesson": "topic-6/topic-6-overview.html#lesson-6-1",
+        "labelLink": "Lesson 6.1"
+      },
+      "q4": {
+        "label": "Q4",
+        "max": 1,
+        "prompt": "Which combination identifies the sorting arm as a robot?",
+        "hint": "The arm has a mechanical structure, electronic control and actuators. Its actions can be programmed to carry out a task.",
+        "lesson": "topic-6/topic-6-overview.html#lesson-6-2",
+        "labelLink": "Lesson 6.2"
+      },
+      "q5": {
+        "label": "Q5",
+        "max": 2,
+        "prompt": "The centre replaces manual sorting with the robotic arm. Describe one benefit and one drawback in this setting.",
+        "hint": "Link each benefit and drawback to a specific consequence on the sorting line.",
+        "lesson": "topic-6/topic-6-overview.html#lesson-6-2",
+        "labelLink": "Lesson 6.2"
+      },
+      "q6": {
+        "label": "Q6",
+        "max": 1,
+        "prompt": "A classifier often misses crushed cans. What best illustrates improving it through machine learning?",
+        "hint": "Learning from a wider range of labelled examples can improve recognition. The revised model should then be checked on separate images.",
+        "lesson": "topic-6/topic-6-overview.html#lesson-6-3",
+        "labelLink": "Lesson 6.3"
+      },
+      "q7": {
+        "label": "Q7",
+        "max": 1,
+        "prompt": "A separate expert system uses facts about a container and rules supplied by recycling specialists. Which component applies the rules to the facts?",
+        "hint": "The inference engine uses the rule base and facts to draw a conclusion. The knowledge base stores facts, while the interface handles communication.",
+        "lesson": "topic-6/topic-6-overview.html#lesson-6-3",
+        "labelLink": "Lesson 6.3"
+      },
+      "q8": {
+        "label": "Q8",
+        "max": 3,
+        "prompt": "A container arrives. The classifier identifies it as aluminium. Trace the three stages from detecting the container to physically placing it in the correct bin.",
+        "hint": "Trace the container from input to decision to output. Name a component and its action at each stage.",
+        "lesson": "topic-6/topic-6-overview.html#lesson-6-3",
+        "labelLink": "Lesson 6.3"
+      }
+    }
+  },
+  "7": {
+    "title": "Algorithm Design and Problem Solving",
+    "overview": "topic-7-algorithm-design/topic-7-overview.html",
+    "quiz": "topic-7-algorithm-design/practice.html#quiz",
+    "glossary": "topic-7-algorithm-design/keywords.html",
+    "questions": {
+      "quiz-q1": {
+        "label": "Q1",
+        "max": 1,
+        "prompt": "A mark must be an integer from 0 to 100. Which pair tests the upper boundary?",
+        "hint": "Boundary testing includes the largest accepted value and the next rejected value.",
+        "lesson": "topic-7-algorithm-design/lesson.html#step-22",
+        "labelLink": "Slide 22"
+      },
+      "quiz-q2": {
+        "label": "Q2",
+        "max": 1,
+        "prompt": "Which check confirms that a copied value matches its source?",
+        "hint": "Verification checks copying accuracy. Validation checks allowability.",
+        "lesson": "topic-7-algorithm-design/lesson.html#step-21",
+        "labelLink": "Slide 21"
+      },
+      "quiz-q3": {
+        "label": "Q3",
+        "max": 1,
+        "prompt": "Why initialise a minimum to the first list item?",
+        "hint": "Starting at zero would fail for a list containing only positive values.",
+        "lesson": "topic-7-algorithm-design/lesson.html#step-10",
+        "labelLink": "Slide 10"
+      },
+      "quiz-q4": {
+        "label": "Q4",
+        "max": 1,
+        "prompt": "After one complete left-to-right ascending bubble-sort pass on [5, 2, 4, 1], what is the list?",
+        "hint": "Adjacent comparisons swap 5 with 2, then 4, then 1. The largest value reaches the end.",
+        "lesson": "topic-7-algorithm-design/lesson.html#step-15",
+        "labelLink": "Slide 15"
+      },
+      "quiz-q5": {
+        "label": "Q5",
+        "max": 1,
+        "prompt": "A club app has three modules for booking, payment and reports. Which diagram best shows how each module breaks into smaller tasks?",
+        "hint": "A structure diagram breaks a system into tasks and subtasks. A flowchart follows the order of execution.",
+        "lesson": "topic-7-algorithm-design/lesson.html#step-4",
+        "labelLink": "Slide 4"
+      },
+      "quiz-q6": {
+        "label": "Q6",
+        "max": 1,
+        "prompt": "A flowchart checks whether SeatsLeft > 0. Which symbol should contain this test?",
+        "hint": "The decision has two possible exits. Rectangles represent processes and parallelograms represent input or output.",
+        "lesson": "topic-7-algorithm-design/lesson.html#step-6",
+        "labelLink": "Slide 6"
+      },
+      "quiz-q7": {
+        "label": "Q7",
+        "max": 1,
+        "prompt": "Total and Count start at 0. For each positive value, add it to Total and increase Count by 1. After [6, −3, 0, 4], what are Total and Count?",
+        "hint": "Only 6 and 4 pass the positive test. Zero is neither positive nor negative.",
+        "lesson": "topic-7-algorithm-design/lesson.html#step-9",
+        "labelLink": "Slide 9"
+      },
+      "quiz-q8": {
+        "label": "Q8",
+        "max": 1,
+        "prompt": "A search stops as soon as it finds 9 in [4, 1, 9, 9, 3]. How many items does it compare with 9?",
+        "hint": "The search checks 4, then 1, then the first 9. The second 9 is never tested.",
+        "lesson": "topic-7-algorithm-design/lesson.html#step-12",
+        "labelLink": "Slide 12"
+      },
+      "quiz-q9": {
+        "label": "Q9",
+        "max": 1,
+        "prompt": "A holds 8 and B holds 3. After A ← B followed by B ← A, what do A and B contain?",
+        "hint": "The first assignment overwrites 8. The second copies the new 3 back to B. Save the original A before swapping.",
+        "lesson": "topic-7-algorithm-design/lesson.html#step-14",
+        "labelLink": "Slide 14"
+      },
+      "quiz-q10": {
+        "label": "Q10",
+        "max": 1,
+        "prompt": "A code ends with the remainder when the sum of its first three digits is divided by 10. Which code passes?",
+        "hint": "5 + 8 + 2 = 15. The remainder after division by 10 is 5, so the code ends in 5.",
+        "lesson": "topic-7-algorithm-design/lesson.html#step-20",
+        "labelLink": "Slide 20"
+      },
+      "quiz-q11": {
+        "label": "Q11",
+        "max": 1,
+        "prompt": "A booking accepts 2 to 8 tickets inclusive. Which condition rejects an invalid integer N?",
+        "hint": "Either limit can be broken. AND cannot be true here. Using inclusive comparisons would also reject the valid limits 2 and 8.",
+        "lesson": "topic-7-algorithm-design/lesson.html#step-24",
+        "labelLink": "Slide 24"
+      },
+      "quiz-q12": {
+        "label": "Q12",
+        "max": 1,
+        "prompt": "A program must accept the integer 8. During testing it rejects 8. Which test record is accurate?",
+        "hint": "The requirement determines the expected result. The recorded behaviour differs, so the test fails.",
+        "lesson": "topic-7-algorithm-design/lesson.html#step-23",
+        "labelLink": "Slide 23"
+      },
+      "written-q1": {
+        "label": "Written 1",
+        "max": 4,
+        "prompt": "Read five valid integer marks from 0 to 100 inclusive. Reject and re-enter invalid marks. Write pseudocode to output the total, average, maximum and minimum. Assume each input is an integer.",
+        "hint": "Trace the inputs −1, 5, 7, 10, 9, 4. Only five values count. Check for a total of 35, mean of 7, maximum of 10 and minimum of 4.",
+        "lesson": "topic-7-algorithm-design/lesson.html#step-26",
+        "labelLink": "Slide 26"
+      },
+      "written-q2": {
+        "label": "Written 2",
+        "max": 4,
+        "prompt": "A locker accepts a code only if it contains exactly four decimal digits. Leading zeros are allowed. Give one valid example starting with zero and three invalid examples. Test length on both sides of the limit and the character rule. State each expected result.",
+        "hint": "Test one rule at a time. Keep four characters when testing a letter, and use only digits when testing length. Keep the code as a string to preserve the first zero.",
+        "lesson": "topic-7-algorithm-design/lesson.html#step-23",
+        "labelLink": "Slide 23"
+      }
+    }
+  },
+  "8": {
+    "title": "Programming",
+    "overview": "topic-8-programming/topic-8-overview.html",
+    "quiz": "topic-8-programming/practice.html#quiz",
+    "glossary": "topic-8-programming/keywords.html",
+    "questions": {
+      "quiz-q1": {
+        "label": "Q1",
+        "max": 1,
+        "prompt": "Which loop is guaranteed to execute its body at least once?",
+        "hint": "REPEAT tests its stopping condition after executing the body.",
+        "lesson": "topic-8-programming/lesson.html#step-10",
+        "labelLink": "Slide 10"
+      },
+      "quiz-q2": {
+        "label": "Q2",
+        "max": 1,
+        "prompt": "What is MOD(17, 5)?",
+        "hint": "17 = 3 × 5 + 2. MOD(17, 5) returns the remainder 2. DIV(17, 5) returns the quotient 3.",
+        "lesson": "topic-8-programming/lesson.html#step-13",
+        "labelLink": "Slide 13"
+      },
+      "quiz-q3": {
+        "label": "Q3",
+        "max": 1,
+        "prompt": "How many elements are in ARRAY[1:3, 1:4] OF INTEGER?",
+        "hint": "There are 3 rows and 4 columns, giving 12 elements.",
+        "lesson": "topic-8-programming/lesson.html#step-25",
+        "labelLink": "Slide 25"
+      },
+      "quiz-q4": {
+        "label": "Q4",
+        "max": 1,
+        "prompt": "What happens when an existing file is opened for WRITE?",
+        "hint": "Opening the file for WRITE replaces its contents. Close the file after writing.",
+        "lesson": "topic-8-programming/lesson.html#step-28",
+        "labelLink": "Slide 28"
+      },
+      "quiz-q5": {
+        "label": "Q5",
+        "max": 1,
+        "prompt": "A temperature sensor reports values such as −3.25. Which type allows arithmetic on these readings without losing the fractional part?",
+        "hint": "REAL represents numbers with a fractional part. INTEGER cannot store the fraction.",
+        "lesson": "topic-8-programming/lesson.html#step-1",
+        "labelLink": "Slide 1"
+      },
+      "quiz-q6": {
+        "label": "Q6",
+        "max": 1,
+        "prompt": "A program outputs “A” if Mark >= 80, otherwise “B” if Mark >= 60, otherwise “C”. What does it output for Mark = 60?",
+        "hint": "The first condition fails. The equality case is included in the second condition, so 60 earns B.",
+        "lesson": "topic-8-programming/lesson.html#step-5",
+        "labelLink": "Slide 5"
+      },
+      "quiz-q7": {
+        "label": "Q7",
+        "max": 1,
+        "prompt": "Positions start at 1. What does SUBSTRING(\"GARDEN\", 3, 2) return?",
+        "hint": "Position 3 contains R. The last argument specifies two characters, so the result also includes D.",
+        "lesson": "topic-8-programming/lesson.html#step-15",
+        "labelLink": "Slide 15"
+      },
+      "quiz-q8": {
+        "label": "Q8",
+        "max": 1,
+        "prompt": "Double(N) returns N * 2. What value is stored by Answer ← Double(3 + 1) + 1?",
+        "hint": "The argument evaluates to 4. The function returns 8, then the final addition gives 9.",
+        "lesson": "topic-8-programming/lesson.html#step-18",
+        "labelLink": "Slide 18"
+      },
+      "quiz-q9": {
+        "label": "Q9",
+        "max": 1,
+        "prompt": "Each call to a procedure needs an independent running total. Where should Total be declared and initialised?",
+        "hint": "A local variable exists within the procedure. Initialising it on entry makes each call start with a fresh total.",
+        "lesson": "topic-8-programming/lesson.html#step-19",
+        "labelLink": "Slide 19"
+      },
+      "quiz-q10": {
+        "label": "Q10",
+        "max": 1,
+        "prompt": "Which list contains every valid index of ARRAY[2:6] OF INTEGER exactly once?",
+        "hint": "Both bounds are inclusive. There are 6 − 2 + 1 = 5 indices and the first is 2.",
+        "lesson": "topic-8-programming/lesson.html#step-24",
+        "labelLink": "Slide 24"
+      },
+      "quiz-q11": {
+        "label": "Q11",
+        "max": 1,
+        "prompt": "A 2D array contains rows [3, 1] and [2, 5]. Total is reset at the start of each row. Which totals are output after each row?",
+        "hint": "The row sums are 3 + 1 and 2 + 5. A final value of 11 would indicate that the total carried over.",
+        "lesson": "topic-8-programming/lesson.html#step-27",
+        "labelLink": "Slide 27"
+      },
+      "quiz-q12": {
+        "label": "Q12",
+        "max": 1,
+        "prompt": "An empty file is open for reading. How many READFILE operations run inside WHILE NOT EOF(\"log.txt\") DO?",
+        "hint": "EOF is already true. The pre-condition is false before the first read.",
+        "lesson": "topic-8-programming/lesson.html#step-30",
+        "labelLink": "Slide 30"
+      },
+      "written-q1": {
+        "label": "Written 1",
+        "max": 4,
+        "prompt": "Store five integer marks in a 1D array. Write a function in pseudocode that returns the number of marks greater than or equal to 50.",
+        "hint": "Try five marks of 50. The function should return 5. A result of 0 suggests a strict comparison, while 1 may mean the function returns inside the loop.",
+        "lesson": "topic-8-programming/lesson.html#step-17",
+        "labelLink": "Slide 17"
+      },
+      "written-q2": {
+        "label": "Written 2",
+        "max": 4,
+        "prompt": "Write pseudocode to count all lines in \"log.txt\", including blank lines. The file exists and may be empty. Display the total and close the file.",
+        "hint": "Trace a file with just one blank line. The first read succeeds and counts as one line. An empty file has no lines, so it must produce zero.",
+        "lesson": "topic-8-programming/lesson.html#step-29",
+        "labelLink": "Slide 29"
+      }
+    }
+  },
+  "9": {
+    "title": "Databases",
+    "overview": "topic-9-databases/topic-9-overview.html",
+    "quiz": "topic-9-databases/practice.html#quiz",
+    "glossary": "topic-9-databases/keywords.html",
+    "questions": {
+      "quiz-q1": {
+        "label": "Q1",
+        "max": 1,
+        "prompt": "Which is the best primary key for students?",
+        "hint": "Names and dates of birth can repeat. A key must identify one record.",
+        "lesson": "topic-9-databases/lesson.html#step-5",
+        "labelLink": "Slide 5"
+      },
+      "quiz-q2": {
+        "label": "Q2",
+        "max": 1,
+        "prompt": "Which clause filters records?",
+        "hint": "WHERE tests a condition for each record.",
+        "lesson": "topic-9-databases/lesson.html#step-8",
+        "labelLink": "Slide 8"
+      },
+      "quiz-q3": {
+        "label": "Q3",
+        "max": 1,
+        "prompt": "A phone number starts with 0. Which data type is most suitable?",
+        "hint": "Text preserves leading zeros and other symbols in an identifier such as a phone number.",
+        "lesson": "topic-9-databases/lesson.html#step-4",
+        "labelLink": "Slide 4"
+      },
+      "quiz-q4": {
+        "label": "Q4",
+        "max": 1,
+        "prompt": "What does SELECT COUNT(*) FROM BOOK WHERE Price > 10 return?",
+        "hint": "COUNT(*) counts the rows that pass the WHERE condition.",
+        "lesson": "topic-9-databases/lesson.html#step-15",
+        "labelLink": "Slide 15"
+      },
+      "quiz-q5": {
+        "label": "Q5",
+        "max": 1,
+        "prompt": "A library table stores one row for each copy of a book. Which item is a record?",
+        "hint": "A record groups the fields describing one copy. A column holds the same field for many copies.",
+        "lesson": "topic-9-databases/lesson.html#step-1",
+        "labelLink": "Slide 1"
+      },
+      "quiz-q6": {
+        "label": "Q6",
+        "max": 1,
+        "prompt": "Each order is either paid or unpaid. Which type best represents the Paid field?",
+        "hint": "Paid can be represented by TRUE or FALSE. A date would answer a different question about when payment occurred.",
+        "lesson": "topic-9-databases/lesson.html#step-4",
+        "labelLink": "Slide 4"
+      },
+      "quiz-q7": {
+        "label": "Q7",
+        "max": 1,
+        "prompt": "A parcel database accepts every integer Weight from 1 to 50. A clerk types 25 instead of 35. What does this rule do?",
+        "hint": "The rule checks the range. Compare the entered weight with the source to detect this copying error.",
+        "lesson": "topic-9-databases/lesson.html#step-7",
+        "labelLink": "Slide 7"
+      },
+      "quiz-q8": {
+        "label": "Q8",
+        "max": 1,
+        "prompt": "Which query displays just the names of members in Year 10 from the MEMBER table?",
+        "hint": "SELECT chooses the displayed fields. WHERE limits the rows to Year 10. An asterisk would also display the other fields.",
+        "lesson": "topic-9-databases/lesson.html#step-8",
+        "labelLink": "Slide 8"
+      },
+      "quiz-q9": {
+        "label": "Q9",
+        "max": 1,
+        "prompt": "Tickets A, B and C cost 8, 12 and 10 respectively. Which order does ORDER BY Price DESCENDING produce?",
+        "hint": "Descending price puts 12 first, followed by 10 and 8. Ordering by ticket ID would produce a different result.",
+        "lesson": "topic-9-databases/lesson.html#step-12",
+        "labelLink": "Slide 12"
+      },
+      "quiz-q10": {
+        "label": "Q10",
+        "max": 1,
+        "prompt": "A row has Open = FALSE and Fee = 18. Which condition includes this row?",
+        "hint": "Fee > 15 is true. An OR accepts that result even when Open = TRUE fails. Each AND condition requires the site to be open.",
+        "lesson": "topic-9-databases/lesson.html#step-13",
+        "labelLink": "Slide 13"
+      },
+      "quiz-q11": {
+        "label": "Q11",
+        "max": 1,
+        "prompt": "A table contains prices 4, 4, 7 and 10. What does SELECT SUM(Price) FROM ITEM WHERE Price < 10 return?",
+        "hint": "The filter excludes 10. SUM adds both 4s and the 7. COUNT(*) would give 3.",
+        "lesson": "topic-9-databases/lesson.html#step-16",
+        "labelLink": "Slide 16"
+      },
+      "quiz-q12": {
+        "label": "Q12",
+        "max": 1,
+        "prompt": "A pupil needs all records with Status equal to the text value Ready. Which condition uses the correct syntax?",
+        "hint": "Leave the field name unquoted and put single quotes around the text value. Quoting both compares two literal strings.",
+        "lesson": "topic-9-databases/lesson.html#step-19",
+        "labelLink": "Slide 19"
+      },
+      "written-q1": {
+        "label": "Written 1",
+        "max": 4,
+        "prompt": "The BOOK table contains Title, Price and InStock. Write a query to display only the titles of in-stock books costing less than 15, sorted alphabetically.",
+        "hint": "Test a book priced exactly 15 and an out-of-stock book priced 10. Both must be excluded. Then check the selected field and the sort order.",
+        "lesson": "topic-9-databases/lesson.html#step-11",
+        "labelLink": "Slide 11"
+      },
+      "written-q2": {
+        "label": "Written 2",
+        "max": 4,
+        "prompt": "A TOUR table stores bookings as (Seats, Paid). Its four rows are (3, TRUE), (4, FALSE), (2, TRUE), (3, TRUE). Write two queries for paid bookings only. Return the number of bookings and the total seats booked. Predict each result.",
+        "hint": "Cross out the unpaid row first. Count the three remaining rows, then add their seat values. A result of 12 seats includes the unpaid booking.",
+        "lesson": "topic-9-databases/lesson.html#step-15",
+        "labelLink": "Slide 15"
+      }
+    }
+  },
+  "10": {
+    "title": "Boolean Logic",
+    "overview": "topic-10-boolean-logic/topic-10-overview.html",
+    "quiz": "topic-10-boolean-logic/practice.html#quiz",
+    "glossary": "topic-10-boolean-logic/keywords.html",
+    "questions": {
+      "quiz-q1": {
+        "label": "Q1",
+        "max": 1,
+        "prompt": "For A = 1 and B = 1, what does A XOR B produce?",
+        "hint": "XOR is true only when the inputs differ.",
+        "lesson": "topic-10-boolean-logic/lesson.html#step-5",
+        "labelLink": "Slide 5"
+      },
+      "quiz-q2": {
+        "label": "Q2",
+        "max": 1,
+        "prompt": "Which gate outputs 1 only when both inputs are 0?",
+        "hint": "NOR inverts OR. The only input pair for which OR gives 0 is 00.",
+        "lesson": "topic-10-boolean-logic/lesson.html#step-7",
+        "labelLink": "Slide 7"
+      },
+      "quiz-q3": {
+        "label": "Q3",
+        "max": 1,
+        "prompt": "How many rows does a complete three-input truth table need?",
+        "hint": "There are 2³ = 8 input combinations.",
+        "lesson": "topic-10-boolean-logic/lesson.html#step-9",
+        "labelLink": "Slide 9"
+      },
+      "quiz-q4": {
+        "label": "Q4",
+        "max": 1,
+        "prompt": "For A = 1, B = 0 and C = 1, what is (A OR B) AND NOT C?",
+        "hint": "A OR B is 1. NOT C is 0, so the final AND gives 0.",
+        "lesson": "topic-10-boolean-logic/lesson.html#step-11",
+        "labelLink": "Slide 11"
+      },
+      "quiz-q5": {
+        "label": "Q5",
+        "max": 1,
+        "prompt": "Which sequence does A NAND B produce for inputs 00, 01, 10, 11 in that order?",
+        "hint": "AND gives 1 only for 11. NAND inverts all four output values.",
+        "lesson": "topic-10-boolean-logic/lesson.html#step-6",
+        "labelLink": "Slide 6"
+      },
+      "quiz-q6": {
+        "label": "Q6",
+        "max": 1,
+        "prompt": "Which input pair distinguishes OR from XOR?",
+        "hint": "For 11, OR gives 1 and XOR gives 0. The two gates agree on the other three rows.",
+        "lesson": "topic-10-boolean-logic/lesson.html#step-8",
+        "labelLink": "Slide 8"
+      },
+      "quiz-q7": {
+        "label": "Q7",
+        "max": 1,
+        "prompt": "Two NOT gates are connected in series. If the original input is 0, what are the first and second outputs?",
+        "hint": "The first inversion produces 1. The second inversion restores the original 0.",
+        "lesson": "topic-10-boolean-logic/lesson.html#step-2",
+        "labelLink": "Slide 2"
+      },
+      "quiz-q8": {
+        "label": "Q8",
+        "max": 1,
+        "prompt": "A truth table gives X = 1 only for ABC = 101. Which expression describes X?",
+        "hint": "For 101, A and C are 1 while B is 0. Invert B so that all three terms are true for that row alone.",
+        "lesson": "topic-10-boolean-logic/lesson.html#step-13",
+        "labelLink": "Slide 13"
+      },
+      "quiz-q9": {
+        "label": "Q9",
+        "max": 1,
+        "prompt": "X = 1 on rows AB = 00 and 11 only. Which expression matches?",
+        "hint": "The first AND term recognises 00 and the second recognises 11. Joining the terms with OR accepts either row.",
+        "lesson": "topic-10-boolean-logic/lesson.html#step-14",
+        "labelLink": "Slide 14"
+      },
+      "quiz-q10": {
+        "label": "Q10",
+        "max": 1,
+        "prompt": "A and B enter an XOR gate. C enters a NOT gate. Both gate outputs enter an AND gate. Which expression matches?",
+        "hint": "The two branches produce A XOR B and NOT C. The final AND joins these complete branches.",
+        "lesson": "topic-10-boolean-logic/lesson.html#step-16",
+        "labelLink": "Slide 16"
+      },
+      "quiz-q11": {
+        "label": "Q11",
+        "max": 1,
+        "prompt": "P = A NOR B and X = P XOR C. For ABC = 001, what are P and X?",
+        "hint": "NOR produces 1 for A = B = 0. The final XOR receives two 1s, so X = 0.",
+        "lesson": "topic-10-boolean-logic/lesson.html#step-18",
+        "labelLink": "Slide 18"
+      },
+      "quiz-q12": {
+        "label": "Q12",
+        "max": 1,
+        "prompt": "A fan must run when either sensor or both sensors are active. A circuit uses XOR. Which test reveals the fault?",
+        "hint": "When both sensors are active the fan should run. XOR gives 0 on that row while OR gives 1.",
+        "lesson": "topic-10-boolean-logic/lesson.html#step-22",
+        "labelLink": "Slide 22"
+      },
+      "written-q1": {
+        "label": "Written 1",
+        "max": 4,
+        "prompt": "Draw X = (A NAND B) OR C on paper. Record the intermediate and final outputs in ABC order 000, 001, 010, 011, 100, 101, 110, 111.",
+        "hint": "Compare 110 with 111. Both give a NAND output of 0, so changing C alone changes the final output from 0 to 1.",
+        "lesson": "topic-10-boolean-logic/lesson.html#step-19",
+        "labelLink": "Slide 19"
+      },
+      "written-q2": {
+        "label": "Written 2",
+        "max": 4,
+        "prompt": "A light is on only for AB = 01 and 10. Write an expression using AND, OR and NOT. Show one term for each output-1 row. Explain why the light stays off for 11.",
+        "hint": "Check that each AND term recognises just one row. Invert the input that is 0 in that row. For 11, neither AND term should be true.",
+        "lesson": "topic-10-boolean-logic/lesson.html#step-14",
+        "labelLink": "Slide 14"
+      }
+    }
+  }
+}

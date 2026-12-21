@@ -122,19 +122,6 @@
       gap: 20px;
       animation-delay: 0.5s;
     }
-    .image-container {
-      width: 100%;
-      height: 220px;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-    }
-    .image-container img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
     /* Generic Section styling */
     .section {
       background-color: rgba(12, 23, 35, 0.4);
@@ -203,7 +190,7 @@
           <thead>
             <tr>
               <th>特征 / Feature</th>
-              <th class="iecb-header">IECB系统 / IECB System</th>
+              <th class="iecb-header">IEC系统 / IEC System</th>
               <th class="conv-header">传统系统 / Conventional System</th>
             </tr>
           </thead>
@@ -221,10 +208,10 @@
             <tr>
               <td>名称 / Names</td>
               <td>KiB, MiB, GiB, TiB</td>
-              <td>KB, MB, GB, TB</td>
+              <td>kB, MB, GB, TB</td>
             </tr>
             <tr>
-              <td>1 KiB/KB</td>
+              <td>1 KiB/kB</td>
               <td><strong>1,024</strong> bytes</td>
               <td><strong>1,000</strong> bytes</td>
             </tr>
@@ -244,16 +231,16 @@
         <div class="section practical-impact" style="margin-top: auto;">
           <h3>实际影响 / Practical Impact</h3>
           <ul>
-            <li>买了<strong>1TB</strong>硬盘，操作系统实际显示约 <strong>931 GiB</strong>。</li>
-            <li>这不是质量问题，而是硬盘厂商(10^n)与操作系统(2^n)的<strong>计算方式不同</strong>。</li>
+            <li>标称 <strong>1 TB</strong> 的硬盘，换算成 GiB 约为 <strong>931.32 GiB</strong>。</li>
+            <li>1 TB = 10¹² B，1 GiB = 2³⁰ B。换算时<strong>总字节数不变</strong>。</li>
           </ul>
         </div>
         
         <div class="section selection-principles">
           <h3>选择原则 / Selection Principles</h3>
           <ul>
-            <li><strong>技术计算:</strong> 精确场景，优先使用 <strong>IECB</strong> 系统 (MiB, GiB)。</li>
-            <li><strong>日常交流:</strong> 为方便理解，可使用<strong>传统</strong>系统 (MB, GB)。</li>
+            <li>题目要求 <strong>MiB</strong> 时，用字节数除以 1,024²。</li>
+            <li>题目要求 <strong>MB</strong> 时，用字节数除以 1,000²。</li>
             <li><strong>正式文档:</strong> 为避免混淆，必须<strong>明确指定</strong>使用的系统标准。</li>
           </ul>
         </div>
@@ -261,21 +248,25 @@
       </div>
 
       <div class="right-column anim-fade-in">
-        <div class="image-container">
-          <img src="images/storage_units.jpg" alt="Storage units comparison visual">
+        <div class="section">
+          <h3>同一文件 / One file, two units</h3>
+          <ul>
+            <li>1,024,000 B ÷ 1,000 B/kB = <strong>1,024 kB</strong></li>
+            <li>1,024,000 B ÷ 1,024 B/KiB = <strong>1,000 KiB</strong></li>
+            <li>1,024 kB = 1,000 KiB</li>
+          </ul>
         </div>
-        
         <div class="section key-differences">
           <h3>📈 关键差异 / Key Differences</h3>
           <ul>
-            <li>1 GB vs 1 GiB 相差 <strong>73,741,824</strong> bytes (~7.3%)。</li>
-            <li>单位越大，差异越显著：1 TB vs 1 TiB 相差约 <strong>99 GB</strong> (~9.9%)。</li>
+            <li>1 GiB 比 1 GB 多 <strong>73,741,824 B</strong>（约 7.37%）。</li>
+            <li>1 TiB 比 1 TB 多约 <strong>99.51 GB</strong>（约 9.95%）。</li>
           </ul>
         </div>
         
         <div class="section application-scenarios">
           <div class="iecb-usage">
-            <h4>💻 IECB系统使用</h4>
+            <h4>💻 IEC系统使用</h4>
             <ul>
               <li>操作系统显示</li>
               <li>内存容量计算</li>

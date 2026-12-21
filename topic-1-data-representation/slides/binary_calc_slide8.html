@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Two's Complement Methods</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=Roboto:wght@400;500;700&display=swap');
 
         body, html {
             margin: 0;
@@ -53,7 +52,7 @@
         }
 
         .methods-grid {
-            flex: 3;
+            flex: 4;
             display: grid;
             grid-template-columns: 1fr 1fr;
             grid-template-rows: 1fr 1fr;
@@ -65,7 +64,7 @@
             background-color: #ffffff;
             border-radius: 8px;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-            padding: 18px;
+            padding: 16px;
             display: flex;
             flex-direction: column;
             overflow: hidden;
@@ -127,16 +126,18 @@
         #method3 { border-color: #6a1b9a; }
         #tips { border-color: #c62828; }
         
-        .code-block {
-            font-family: 'Courier New', Courier, monospace;
-            background-color: #e8eaf6;
-            padding: 8px;
-            border-radius: 4px;
-            font-size: 15px;
-            font-weight: bold;
-            text-align: center;
-            letter-spacing: 2px;
-            margin: 8px 0;
+        .card p span {
+            display: block;
+            color: #485468;
+        }
+
+        #method1 .example-box b {
+            background-color: #fff0bf;
+        }
+
+        #tips td:first-child {
+            font-size: 16px;
+            letter-spacing: 1px;
         }
 
         table {
@@ -186,6 +187,7 @@
         .image-container img {
             width: 100%;
             height: 100%;
+            display: block;
             object-fit: cover;
         }
     </style>
@@ -200,27 +202,24 @@
             <div class="methods-grid">
                 <!-- Method 1 -->
                 <div class="card" id="method1">
-                    <h2>方法一: 二进制值转补码<span>Method 1: Binary to Two's Complement</span></h2>
-                    <p><b>步骤 1:</b> 写出二进制值并找到从右起第一个"1"。<span>Write binary value and locate the first "1" from the right.</span></p>
-                    <p><b>步骤 2:</b> 切换该"1"左侧的所有位 (不切换该"1")。<span>Switch all bits to the left of that "1" (don't switch the "1" itself).</span></p>
+                    <h2>方法一　保留最右侧的 1<span>Method 1　Keep the rightmost 1</span></h2>
+                    <p>用 8 位补码表示 −10。先写出 +10。<span>To encode −10, start with +10 in eight bits.</span></p>
+                    <p>保留最右侧的 1 和其右所有位，将左边各位取反。<span>Keep the rightmost 1 and all bits to its right. Flip every bit to its left.</span></p>
                     <div class="example-box">
-                        <p>示例 / Example: 1101100 → Two's Complement</p>
-                        <p class="original">原始 / Original: 1101100</p>
-                        <p>结果 / Result: 0010100</p>
+                        <p class="original">+10　 000010<b>10</b></p>
+                        <p>−10　 111101<b>10</b></p>
                     </div>
                 </div>
 
                 <!-- Method 2 -->
                 <div class="card" id="method2">
-                    <h2>方法二: 负值转补码<span>Method 2: Negative Value to Two's Complement</span></h2>
-                    <p><b>步骤 1:</b> 找到数值的二进制等价物 (忽略负号)。<span>Find binary equivalent ignoring the minus sign.</span></p>
-                    <p><b>步骤 2:</b> 将二进制值转换为补码 (使用方法一)。<span>Convert binary value to two's complement (use Method 1).</span></p>
-                    <p><b>步骤 3:</b> 确保 MSB 为 1。<span>Make MSB 1, if not already.</span></p>
+                    <h2>方法二　取反加一<span>Method 2　Invert and add one</span></h2>
+                    <p>从 +10 的 8 位写法开始，逐位取反。<span>Start with +10 in eight bits and invert all bits.</span></p>
+                    <p>加 1，保留最低 8 位，结果与方法一相同。<span>Add 1 and keep eight bits. Check against Method 1.</span></p>
                     <div class="example-box">
-                        <p>示例 / Example: -10 → Two's Complement</p>
-                        <p>10₁₀ = 00001010₂</p>
-                        <div class="code-block">00001010</div>
-                        <p>结果 / Result: 11110110₂</p>
+                        <p class="original">00001010　 +10</p>
+                        <p>11110101　 取反 / Invert</p>
+                        <p>11110110　 加 1 / Add 1</p>
                     </div>
                 </div>
 
@@ -249,13 +248,18 @@
 
                 <!-- Quick Tips -->
                 <div class="card" id="tips">
-                    <h2>快速识别技巧与常见错误<span>Quick Recognition Tips & Common Mistakes</span></h2>
-                    <ul>
-                        <li><b>MSB = 0:</b> 一定是正数 / Always positive</li>
-                        <li><b>MSB = 1:</b> 一定是负数 / Always negative</li>
-                        <li><b>10000000:</b> 最小的负数 (-128) / Smallest negative</li>
-                        <li><b>11111111:</b> -1 (所有位都是1) / -1 (all bits are 1)</li>
-                    </ul>
+                    <h2>8 位补码的符号与范围<span>Sign and range of 8-bit two’s complement</span></h2>
+                    <p><b>MSB = 0</b>　非负数 / Zero or positive<br>
+                       <b>MSB = 1</b>　负数 / Negative</p>
+                    <table>
+                        <thead><tr><th>补码 / Binary</th><th>十进制 / Denary</th></tr></thead>
+                        <tbody>
+                            <tr><td>00000000</td><td>0</td></tr>
+                            <tr><td>01111111</td><td>+127</td></tr>
+                            <tr><td>10000000</td><td>−128</td></tr>
+                            <tr><td>11111111</td><td>−1</td></tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
             <div class="image-container">

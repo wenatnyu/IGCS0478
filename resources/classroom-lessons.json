@@ -3,9 +3,9 @@
     {
       "title": "The quiz-score problem",
       "body": [
-        "A school records five quiz scores, each from 0 to 20.",
+        "A school records five integer quiz scores from 0 to 20 inclusive.",
         "Input: five valid scores. Process: total, mean and highest.",
-        "Output: the mean and highest score. Store results if they must survive closing the program."
+        "Output the total, mean and highest score. Save the summary if it must survive closing the program."
       ],
       "check": "Which details could you abstract away?",
       "answer": "The colour of the classroom walls is irrelevant; the number of scores and valid range are essential.",
@@ -17,7 +17,7 @@
     {
       "title": "Inputs, processes, outputs and storage",
       "body": [
-        "Five scores must lie between 0 and 20.",
+        "Accept exactly five integer scores from 0 to 20 inclusive.",
         "Saving the result is a separate requirement from displaying it."
       ],
       "check": "Which part checks that 24 is unacceptable?",
@@ -38,7 +38,7 @@
         ],
         [
           "Output",
-          "Mean and highest score"
+          "Total, mean and highest score"
         ],
         [
           "Storage",
@@ -125,7 +125,7 @@
       "answer": "Wait 30 seconds, get the time again, then repeat the comparison.",
       "code": null,
       "table": null,
-      "unit": "7.2 · Flowcharts",
+      "unit": "7.2 / 7.3 · Flowcharts",
       "teacher": "Ask students to predict first, explain their reasoning, then compare with the model answer. Use the linked chapter workbook for independent practice.",
       "image": {
         "path": "resources/lesson-figures/flowchart.png",
@@ -277,7 +277,7 @@
           "−3"
         ]
       ],
-      "unit": "7.4 · Maximum trace",
+      "unit": "7.4 / 7.7 · Maximum trace",
       "teacher": "Ask students to predict first, explain their reasoning, then compare with the model answer. Use the linked chapter workbook for independent practice."
     },
     {
@@ -326,7 +326,7 @@
           "Position = 0"
         ]
       ],
-      "unit": "7.4 · Search trace",
+      "unit": "7.4 / 7.7 · Search trace",
       "teacher": "Ask students to predict first, explain their reasoning, then compare with the model answer. Use the linked chapter workbook for independent practice."
     },
     {
@@ -462,7 +462,7 @@
       "answer": "[4, 2, 1, 7]. One pass does not necessarily sort the entire list.",
       "code": "REPEAT\n    Swapped ← FALSE\n    FOR Index ← 1 TO N - 1\n        IF A[Index] > A[Index + 1] THEN\n            Temp ← A[Index]\n            A[Index] ← A[Index + 1]\n            A[Index + 1] ← Temp\n            Swapped ← TRUE\n        ENDIF\n    NEXT Index\nUNTIL Swapped = FALSE",
       "table": null,
-      "unit": "7.4 · Bubble sort",
+      "unit": "7.4 / 7.9 · Bubble sort",
       "teacher": "Ask students to predict first, explain their reasoning, then compare with the model answer. Use the linked chapter workbook for independent practice."
     },
     {
@@ -564,7 +564,7 @@
         ],
         [
           "Calculate",
-          "(2 + 4 + 6) MOD 10 = 2"
+          "MOD(2 + 4 + 6, 10) = 2"
         ],
         [
           "Stored code",
@@ -687,27 +687,27 @@
       "code": "IF Score < 0 AND Score > 20 THEN\n    OUTPUT \"Invalid\"\nENDIF",
       "table": null,
       "unit": "7.8–7.9 · Error correction",
-      "teacher": "Exit task: write a complete five-score algorithm with validation, total, highest and mean. Compare against the downloadable teacher solution. Homework: Hodder chapter 7 workbook, then PMT 7 questions."
+      "teacher": "Exit task: write a complete five-score algorithm with validation, total, highest and mean. Compare against the model on slide 26. Homework: Hodder chapter 7 workbook, then PMT 7 questions."
     },
     {
       "title": "Independent task: five valid scores",
       "body": [
         "Read five integer scores, each from 0 to 20.",
-        "Reject invalid values without counting them.",
+        "Check the type first. Reject text, fractions and out-of-range values without counting them.",
         "Output the total, mean and highest score."
       ],
-      "check": "For inputs 4, 21, 7, 2, 1, 6, what should the outputs be?",
-      "answer": "Reject 21. The five valid scores total 20, the mean is 4 and the maximum is 7.",
+      "check": "What happens with −1, 0, 12.5, 20, 21, 7, 20, 3?",
+      "answer": "Reject −1, 12.5 and 21. Accept 0, 20, 7, 20, 3. Total = 50, mean = 10, highest = 20. Both twenties count.",
       "code": null,
       "table": null,
       "unit": "7.9 · Independent task",
-      "teacher": "Allow 8–10 minutes. Ask students to annotate their validation loop and accumulator initialisation. Use the next slide to discuss a possible solution."
+      "teacher": "Give pairs eight minutes. Ask which inputs fail a type check and which fail a range check. Then trace a second maximum and five zeros."
     },
     {
       "title": "Five scores: model algorithm",
       "body": [
-        "Zero is a safe initial maximum for scores from 0 to 20.",
-        "Only a valid score leaves the inner loop."
+        "Assume INPUT supplies integers. Reject text and fractions before this routine.",
+        "Check the range here. Zero is a safe starting maximum."
       ],
       "check": "Why does an invalid entry not increase Index?",
       "answer": "REPEAT continues inside the current FOR iteration until the value is valid.",
@@ -949,7 +949,7 @@
         "In pseudocode, = compares and ← assigns.",
         "Use parentheses to make a compound condition explicit."
       ],
-      "check": "Evaluate 17 DIV 5 and 17 MOD 5.",
+      "check": "Evaluate DIV(17, 5) and MOD(17, 5).",
       "answer": "3 and 2: 17 = 3 × 5 + 2.",
       "code": null,
       "table": [
@@ -959,7 +959,7 @@
         ],
         [
           "Arithmetic",
-          "+  −  *  /  ^  DIV  MOD"
+          "+  −  *  /  ^  DIV(a, b)  MOD(a, b)"
         ],
         [
           "Relational",
@@ -977,9 +977,9 @@
       "title": "DIV and MOD divide a quantity differently",
       "body": [
         "17 objects can fill three groups of five.",
-        "DIV gives the whole-number quotient. MOD gives the remainder."
+        "DIV(a, b) gives the whole-number quotient. MOD(a, b) gives the remainder."
       ],
-      "check": "What are 23 DIV 4 and 23 MOD 4?",
+      "check": "What are DIV(23, 4) and MOD(23, 4)?",
       "answer": "5 and 3. Check: 4 × 5 + 3 = 23.",
       "code": null,
       "table": [
@@ -994,12 +994,12 @@
           "Ordinary division"
         ],
         [
-          "17 DIV 5",
+          "DIV(17, 5)",
           "3",
           "Complete groups"
         ],
         [
-          "17 MOD 5",
+          "MOD(17, 5)",
           "2",
           "Objects left over"
         ],
@@ -1127,7 +1127,7 @@
       ],
       "check": "Does ROUND(RANDOM() * 6, 0) model a fair six-sided die?",
       "answer": "No. It can return 0 and the rounding intervals are not equally wide. In classroom Python, use randint(1, 6) for a die.",
-      "code": "Mean ← ROUND(Total / Count, 2)\nR ← RANDOM()\nRemainder ← 17 MOD 5\nQuotient ← 17 DIV 5",
+      "code": "Mean ← ROUND(Total / Count, 2)\nR ← RANDOM()\nRemainder ← MOD(17, 5)\nQuotient ← DIV(17, 5)",
       "table": null,
       "unit": "8.1 · Library routines",
       "teacher": "Source: 2026–2028 syllabus Version 6, page 41. Count must be positive before the division. The die is a reasoning extension, not an extra required library routine."

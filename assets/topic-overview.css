@@ -44,6 +44,56 @@ footer p { margin: 12px 0 0; }
 .resource-section summary { cursor: pointer; font-weight: 600; }
 .resource-section details + details { margin-top: 12px; }
 .resource-list .awaiting { color: #747783; font-size: .9rem; }
+/* Paper 2 resource pages share the chapter hubs’ reading width and accent. */
+body.paper2-resources { --accent: #06766d; --muted: #56637a; --line: #dfe4ed; background: #f7f8fa; color: #192036;
+  font: 15px/1.5 system-ui,-apple-system,"PingFang SC",sans-serif; }
+.paper2-resources .container, .materials-head { max-width: none; width: min(1180px,92%); margin: 0 auto; padding: 0; }
+.materials-head { color: inherit; text-align: left; background: none; padding-block: 22px 16px; }
+.materials-head h1 { font-size: clamp(26px,3vw,36px); letter-spacing: -.04em; margin: 7px 0 12px; line-height: 1.16; text-wrap: balance; }
+.materials-head p { color: var(--muted); margin: 0; font-size: 13px; word-spacing: 6px; }
+.materials-head .back-link { margin: 0; word-spacing: normal; }
+.materials-head nav { display: flex; flex-wrap: wrap; gap: 2px 24px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.materials-head nav a { font-size: 14px; text-decoration: none; font-weight: 560; color: var(--muted); padding: 6px 0; }
+.materials-head nav a:last-child, .materials-head nav a:hover { color: var(--accent); }
+.paper2-resources .resource-section { padding: 16px 20px; border-color: var(--line); margin-bottom: 14px; }
+.paper2-resources .resource-section h2 { font-size: 18px; letter-spacing: -.025em; margin-bottom: 6px; }
+.paper2-resources .resource-section p { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.paper2-resources .resource-list li { gap: 4px 16px; padding: 10px 0; }
+.paper2-resources .resource-list .downloads { row-gap: 6px; font-size: 14px; font-weight: 540; }
+.paper2-resources .downloads a { text-decoration: none; }
+.paper2-resources a:hover { text-decoration: underline; }
+.paper2-resources footer { background: none; color: var(--muted); padding: 12px 16px 20px; font-size: 13px; text-wrap: balance; }
+.paper2-resources footer a { color: var(--accent); }
+@media (max-width: 600px) {
+  .materials-head { padding-block: 16px 12px; }
+  .materials-head nav { gap: 0 16px; }
+  .paper2-resources .resource-section { padding: 14px; }
+  .paper2-resources .resource-list .downloads { gap: 5px 14px; }
+}
+#lesson-notes { scroll-margin-top: 72px; font: 15px/1.5 system-ui, sans-serif; }
+#lesson-notes a { text-decoration: none; font-weight: 550; }
+#lesson-notes a:hover { text-decoration: underline; }
+.lesson-links { list-style: none; padding: 0; margin: 14px 0; }
+.lesson-links li { display: grid; grid-template-columns: minmax(0,1fr) 90px 140px 100px; gap: 10px;
+  align-items: baseline; padding-block: 10px; border-top: 1px solid #e5e9f1; }
+.lesson-links strong { color: #23334b; font-weight: 600; }
+.lesson-links strong span { display: inline-block; min-width: 44px; color: #586882; font-variant-numeric: tabular-nums; }
+.lesson-links a { font-size: 14px; font-variant-numeric: tabular-nums; }
+.publisher-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px 24px; background: #f4f6fa;
+  border-radius: 8px; padding: 12px 16px; margin-top: 14px; }
+.publisher-links small { display: block; color: #54647d; font-size: 13px; font-weight: 420; }
+#lesson-notes p { margin-top: 10px; font-size: 13px; }
+.logic-note { display: block; font-size: 13px; color: #58657b; overflow-wrap: anywhere; }
+@media (max-width: 780px) {
+  .lesson-links li { grid-template-columns: auto auto auto; gap: 3px 12px; }
+  .lesson-links strong { grid-column: 1 / -1; }
+  .lesson-links a { padding: 4px 0; }
+  .publisher-links { grid-template-columns: 1fr; gap: 12px; }
+}
+@media (max-width: 390px) {
+  .lesson-links li { gap: 3px 8px; }
+  .lesson-links a { font-size: 13px; }
+}
 .resource-section[data-coverage-index] table { width: 100%; border-collapse: collapse; margin-top: 16px; text-align: left; }
 .resource-section[data-coverage-index] th, .resource-section[data-coverage-index] td { padding: 12px 16px; border-bottom: 1px solid #e5e6ed; }
 .resource-section[data-coverage-index] small { color: #626672; }

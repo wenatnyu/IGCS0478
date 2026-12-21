@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IP Address Comparison</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=Poppins:wght@400;600;700&display=swap');
 
     body {
       width: 1280px;
@@ -150,28 +149,28 @@
     <h1>Internet Protocol (IP) Address / IP地址</h1>
     
     <div class="info-box">
-      <p><strong>Private IP / 私有IP:</strong> Router assigns private IP to devices on local network / 路由器为本地网络上的设备分配私有IP</p>
-      <p><strong>Public IP / 公有IP:</strong> ISP assigns unique public IP to router for internet access / ISP为路由器分配唯一的公有IP以访问互联网</p>
+      <p><strong>Private IP / 私有 IP</strong>　A local address can be assigned manually or via DHCP. / 局域网内的私有地址可手动配置或通过 DHCP 分配。</p>
+      <p><strong>Public IP / 公有 IP</strong>　An ISP may assign a fixed or dynamic public address. / 运营商可以分配固定或动态的公有地址。</p>
     </div>
 
     <div class="comparison-container">
       <div class="card ipv4-card">
         <h2>IPv4 (32 bits / 32位)</h2>
         <p><strong>Format / 格式:</strong> Four groups of 8 bits in decimal / 四组8位十进制</p>
-        <p><strong>Example / 示例:</strong> <code>254.25.28.77</code></p>
+        <p><strong>Example / 示例:</strong> <code>192.168.1.42</code></p>
         <p><strong>Problem / 问题:</strong> Limited number of addresses / 地址数量有限</p>
       </div>
 
       <div class="card ipv6-card">
         <h2>IPv6 (128 bits / 128位)</h2>
         <p><strong>Format / 格式:</strong> Eight groups of hexadecimal digits / 八组十六进制数字</p>
-        <p><strong>Example / 示例:</strong> <code>A8FB:7A88:FFF0:0FFF:3D21:2085:66FB:F0FA</code></p>
+        <p><strong>Example / 示例:</strong> <code>2001:0db8:0000:0000:0000:0000:0000:0042</code></p>
         <div>
-            <p><strong>Advantages / 优势:</strong></p>
+            <p><strong>Addressing features / 地址特性</strong></p>
             <ul class="advantages-list">
-                <li><div class="checkmark">✓</div><div>Removes risk of IP collisions / 消除IP冲突风险</div></li>
-                <li><div class="checkmark">✓</div><div>Built-in authentication checks / 内置身份验证</div></li>
-                <li><div class="checkmark">✓</div><div>More efficient packet routes / 更高效的数据包路由</div></li>
+                <li><div class="checkmark">✓</div><div>Much larger address space / 更大的地址空间</div></li>
+                <li><div class="checkmark">✓</div><div>Automatic configuration / 支持自动配置</div></li>
+                <li><div class="checkmark">✓</div><div>Duplicate address detection / 支持重复地址检测</div></li>
             </ul>
         </div>
       </div>

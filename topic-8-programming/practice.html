@@ -1,16 +1,103 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Topic 8: Programming. IGCSE Computer Science revision, worked examples and practice."><title>Worked examples & practice | Topic 8 | IGCS0478</title><link rel="stylesheet" href="../assets/paper2.css"><script src="../assets/paper2.js" defer></script><link rel="stylesheet" href="../assets/resource-icons.css">
+<html lang="en"><head><script src="../assets/classroom-access.js" data-protected></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Topic 8: Programming. IGCSE Computer Science revision, worked examples and practice."><title>Worked examples & practice | Topic 8 | IGCS0478</title><link rel="stylesheet" href="../assets/paper2.css"><script src="../assets/study-progress.js" defer></script>
+<script src="../assets/paper2.js" defer></script><link rel="stylesheet" href="../assets/resource-icons.css">
 <link rel="stylesheet" href="../assets/analytics.css">
 <script src="../assets/analytics-config.js" defer></script>
 <script src="../assets/analytics.js" defer></script>
+<link rel="stylesheet" href="../assets/practical-labs.css">
+<script src="../assets/practical-labs.js" defer></script>
+<link rel="stylesheet" href="../assets/chapter-check.css">
+<script>
+  // Keep the full paper out of view until the saved retry set has been selected.
+  if (new URLSearchParams(location.search).get('retry') === '1') {
+    document.documentElement.classList.add('loading-retry');
+    document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('loading-retry'));
+  }
+</script>
+<script src="../assets/chapter-check.js" defer></script>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/course-directory.js" defer></script><script src="../assets/site.js" defer></script>
 </head>
-<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="home" href="../index.html">IGCS0478 · All topics</a><p class="eyebrow">Paper 2 · Topic 8</p>
+<body data-topic="8"><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="home" href="../index.html">IGCS0478 · All topics</a><p class="eyebrow">Paper 2 · Topic 8</p>
 <h1>Programming</h1>
 <p>Build programs using selection, iteration, subroutines, arrays and files.</p>
 </div>
 </header>
 <nav class="wrap tabs" aria-label="Topic navigation"><a data-icon="chapter" href="topic-8-overview.html">Overview</a><a data-icon="slides" href="lesson.html">Classroom</a><a data-icon="notes" href="review.html">Revision</a><a data-icon="vocabulary" href="keywords.html">Key terms</a><a data-icon="practice" href="practice.html" aria-current="page">Practice</a></nav>
-<main id="main" class="wrap"><h2>Worked examples & practice</h2>
+<main id="main" class="wrap"><h2>Worked examples &amp; practice</h2>
+<section id="retry-intro" class="panel" hidden aria-labelledby="retry-title">
+<h2 id="retry-title" tabindex="-1">Retry mistakes</h2>
+<p id="retry-summary" role="status"></p>
+<nav class="study-tools" aria-label="Retry navigation">
+<a href="practice.html#quiz" data-icon="practice">Full practice</a>
+<a href="../study.html?topic=8" data-icon="vocabulary">Flashcards</a>
+<a href="../study.html?topic=8&amp;mode=mistakes" data-icon="list">My mistakes</a>
+<span class="storage-note"></span>
+</nav>
+</section>
+<nav class="controls" aria-label="Practice shortcuts"><a class="button" href="#quiz">Quick check · 12</a><a href="#challenge">Written practice · 8 marks</a><a class="button" href="practice.html#files">Trace a file</a><a data-icon="vocabulary" href="resources.html#flashcards">Flashcard PDFs &amp; Quizlet</a><a data-icon="download" href="resources.html#classroom">Student downloads</a></nav><!-- activity --><section class="panel lab files" id="files">
+<p class="source">8.3 · File handling</p><h2>What will the program read?</h2>
+<p>Try each trace on paper, then check it here. Download the tiny input files to repeat the exercise using a local program. Each exercise starts with a fresh copy.</p><form class="task" data-predict>
+<h3>1 · Replace a file</h3>
+<div class="entry">Starting contents · 2 lines · <a href="data:text/plain;charset=utf-8,Monday%0ATuesday%0A" download="board.txt">board.txt ↓</a><pre><code>Monday
+Tuesday</code></pre></div><pre><code>OPENFILE "board.txt" FOR WRITE
+WRITEFILE "board.txt", "Friday"
+CLOSEFILE "board.txt"</code></pre><p>Reopen the file in READ mode and print every line.</p>
+<label>What appears on screen?<select required data-right="1"><option value="">Select a prediction</option><option value="0">Monday, Tuesday</option><option value="1">Friday</option><option value="2">Monday, Tuesday, Friday</option><option value="3">No output</option></select></label>
+<div class="controls"><button type="submit" class="primary">Check prediction</button><button type="reset">Reset</button></div>
+<div class="feedback" role="status"></div>
+<details><summary>See the working</summary><p>Only <strong>Friday</strong> appears. WRITE replaces the existing contents. READ starts at the first line and leaves the data unchanged.</p></details>
+</form><form class="task" data-predict>
+<h3>2 · Open an empty file</h3>
+<div class="entry">Empty file · zero bytes · <a href="data:text/plain;charset=utf-8," download="empty.txt">empty.txt ↓</a></div><pre><code>DECLARE Line : STRING
+OPENFILE "empty.txt" FOR READ
+WHILE NOT EOF("empty.txt") DO
+    READFILE "empty.txt", Line
+    OUTPUT Line
+ENDWHILE
+CLOSEFILE "empty.txt"</code></pre>
+<div class="pair"><label>First EOF result<select required data-right="0"><option value="">Select a prediction</option><option value="0">TRUE</option><option value="1">FALSE</option></select></label><label>Number of output lines<br><input type="number" required step="any" data-right="0"></label></div>
+<div class="controls"><button type="submit" class="primary">Check prediction</button><button type="reset">Reset</button></div>
+<div class="feedback" role="status"></div>
+<details><summary>See the working</summary><p><strong>TRUE, 0 lines.</strong> There is nothing to read. The first loop test fails, so neither READFILE nor OUTPUT runs. The program still closes the file.</p></details>
+</form><form class="task" data-predict>
+<h3>3 · Read one line at a time</h3>
+<div class="entry">Starting contents · 3 lines · <a href="data:text/plain;charset=utf-8,Pine%0AOak%0AElm%0A" download="teams.txt">teams.txt ↓</a><pre><code>Pine
+Oak
+Elm</code></pre></div><pre><code>DECLARE Line : STRING
+OPENFILE "teams.txt" FOR READ
+WHILE NOT EOF("teams.txt") DO
+    READFILE "teams.txt", Line
+    OUTPUT Line
+ENDWHILE
+CLOSEFILE "teams.txt"</code></pre>
+<label>Output in order<select required data-right="1"><option value="">Select a prediction</option><option value="0">Elm only</option><option value="1">Pine → Oak → Elm</option><option value="2">Pine → Pine → Pine</option><option value="3">Pine → Oak</option></select></label>
+<div class="controls"><button type="submit" class="primary">Check prediction</button><button type="reset">Reset</button></div>
+<div class="feedback" role="status"></div>
+<details><summary>See the working</summary><p>Each successful read advances by one line. The third read reaches the end. The next test stops the loop.</p><pre><code>Pine
+Oak
+Elm</code></pre></details>
+</form><form class="task" data-predict>
+<h3>4 · Count EOF checks</h3>
+<div class="entry">Starting contents · 2 lines · <a href="data:text/plain;charset=utf-8,Red%0ABlue%0A" download="badges.txt">badges.txt ↓</a><pre><code>Red
+Blue</code></pre></div><pre><code>DECLARE Line : STRING
+DECLARE Count : INTEGER
+Count ← 0
+OPENFILE "badges.txt" FOR READ
+WHILE NOT EOF("badges.txt") DO
+    READFILE "badges.txt", Line
+    Count ← Count + 1
+ENDWHILE
+CLOSEFILE "badges.txt"
+OUTPUT Count</code></pre>
+<div class="pair"><label>How many times is EOF called?<br><input type="number" required step="any" data-right="3"></label><label>What number is output?<br><input type="number" required step="any" data-right="2"></label></div>
+<div class="controls"><button type="submit" class="primary">Check prediction</button><button type="reset">Reset</button></div>
+<div class="feedback" role="status"></div>
+<details><summary>See the working</summary><div class="table-wrap "><table><thead><tr><th scope="col">Test</th><th scope="col">EOF</th><th scope="col">Action</th><th scope="col">Count</th></tr></thead><tbody><tr><td>1</td><td>FALSE</td><td>Read Red</td><td>1</td></tr>
+<tr><td>2</td><td>FALSE</td><td>Read Blue</td><td>2</td></tr>
+<tr><td>3</td><td>TRUE</td><td>Leave loop</td><td>2</td></tr></tbody></table></div><p>Three tests, two reads. The only screen output is <strong>2</strong>.</p></details>
+</form><p class="note"><a href="lesson.html#step-28">Review writing and reading files</a> · <a href="review.html#section-14">Revision notes</a></p></section><!-- /activity -->
+
 <article><h3>8.1 · A function with selection</h3>
 <pre><code>FUNCTION Result(Mark : INTEGER) RETURNS STRING
     IF Mark &gt;= 50
@@ -49,29 +136,209 @@ CLOSEFILE &quot;message.txt&quot;
 OUTPUT Message</code></pre>
 <p>Output: <strong>Hello</strong>. Files retain data after the program ends. WRITE replaces existing file contents. Always close the file when finished.</p>
 </article>
-<section class="panel"><h3>Quick check</h3>
-<p>Choose one answer for every question, then check your answers. You can revise and try again.</p>
-<form id="quiz"><fieldset data-answer="2"><legend>1. Which loop is guaranteed to execute its body at least once?</legend><div class="quiz-options"><label><input type="radio" name="q0" value="0">WHILE</label><label><input type="radio" name="q0" value="1">FOR with an initially empty range</label><label><input type="radio" name="q0" value="2">REPEAT … UNTIL</label></div>
+<section class="panel chapter-check" aria-labelledby="check-title">
+<form id="quiz" autocomplete="off" aria-labelledby="check-title">
+<h2 id="check-title">Quick check · 12 marks</h2>
+<nav class="study-tools" aria-label="Quick check study tools">
+<a href="../study.html?topic=8" data-icon="vocabulary">Flashcards</a>
+<a href="../study.html?topic=8&amp;mode=mistakes" data-icon="list">My mistakes</a>
+<a class="retry-link" href="practice.html?retry=1" hidden>Retry mistakes</a>
+<span class="storage-note"></span>
+</nav>
+<p class="quick-help">Choose one answer per question. Check your work, then use the numbered links to revisit any gaps. Lesson links open a new tab.</p>
+<nav class="question-jumps" aria-label="Jump to a question">
+<a href="#quiz-q1" aria-label="Question 1">1</a><a href="#quiz-q2" aria-label="Question 2">2</a><a href="#quiz-q3" aria-label="Question 3">3</a><a href="#quiz-q4" aria-label="Question 4">4</a><a href="#quiz-q5" aria-label="Question 5">5</a><a href="#quiz-q6" aria-label="Question 6">6</a><a href="#quiz-q7" aria-label="Question 7">7</a><a href="#quiz-q8" aria-label="Question 8">8</a><a href="#quiz-q9" aria-label="Question 9">9</a><a href="#quiz-q10" aria-label="Question 10">10</a><a href="#quiz-q11" aria-label="Question 11">11</a><a href="#quiz-q12" aria-label="Question 12">12</a>
+</nav>
+<div class="controls"><span id="answer-count" role="status"></span><a href="#quiz-actions">Go to marking ↓</a><a href="#challenge">Written practice</a></div>
+<noscript>Use the lesson links to review each answer. Enable JavaScript for automatic marking.</noscript>
+<h3>A · Core ideas</h3>
+<fieldset id="quiz-q1" tabindex="-1" data-answer="2"><legend>1. Which loop is guaranteed to execute its body at least once?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q0" value="0"><span>WHILE</span></label>
+<label><input type="radio" name="q0" value="1"><span>FOR with an initially empty range</span></label>
+<label><input type="radio" name="q0" value="2"><span>REPEAT … UNTIL</span></label>
+</div>
 <p class="feedback" hidden data-explanation="REPEAT tests its stopping condition after executing the body."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-10">Slide 10 · Pre-condition and post-condition loops <span aria-hidden="true">↗</span></a>
 </fieldset>
-<fieldset data-answer="0"><legend>2. What is MOD(17, 5)?</legend><div class="quiz-options"><label><input type="radio" name="q1" value="0">2</label><label><input type="radio" name="q1" value="1">3</label><label><input type="radio" name="q1" value="2">3.4</label></div>
-<p class="feedback" hidden data-explanation="17 = 3 × 5 + 2; MOD returns the remainder."></p>
+<fieldset id="quiz-q2" tabindex="-1" data-answer="0"><legend>2. What is MOD(17, 5)?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q1" value="0"><span>2</span></label>
+<label><input type="radio" name="q1" value="1"><span>3</span></label>
+<label><input type="radio" name="q1" value="2"><span>3.4</span></label>
+</div>
+<p class="feedback" hidden data-explanation="17 = 3 × 5 + 2. MOD(17, 5) returns the remainder 2. DIV(17, 5) returns the quotient 3."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-13">Slide 13 · DIV and MOD divide a quantity differently <span aria-hidden="true">↗</span></a>
 </fieldset>
-<fieldset data-answer="1"><legend>3. How many elements are in ARRAY[1:3, 1:4] OF INTEGER?</legend><div class="quiz-options"><label><input type="radio" name="q2" value="0">7</label><label><input type="radio" name="q2" value="1">12</label><label><input type="radio" name="q2" value="2">4</label></div>
+<fieldset id="quiz-q3" tabindex="-1" data-answer="1"><legend>3. How many elements are in ARRAY[1:3, 1:4] OF INTEGER?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q2" value="0"><span>7</span></label>
+<label><input type="radio" name="q2" value="1"><span>12</span></label>
+<label><input type="radio" name="q2" value="2"><span>4</span></label>
+</div>
 <p class="feedback" hidden data-explanation="There are 3 rows and 4 columns, giving 12 elements."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-25">Slide 25 · Two-dimensional arrays <span aria-hidden="true">↗</span></a>
 </fieldset>
-<fieldset data-answer="2"><legend>4. What happens when an existing file is opened for WRITE?</legend><div class="quiz-options"><label><input type="radio" name="q3" value="0">Its old contents are preserved automatically</label><label><input type="radio" name="q3" value="1">It becomes read-only</label><label><input type="radio" name="q3" value="2">Its existing contents are overwritten</label></div>
-<p class="feedback" hidden data-explanation="Use WRITE only when replacing the file is intended; close the file afterwards."></p>
+<fieldset id="quiz-q4" tabindex="-1" data-answer="2"><legend>4. What happens when an existing file is opened for WRITE?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q3" value="0"><span>Its old contents are preserved automatically</span></label>
+<label><input type="radio" name="q3" value="1"><span>It becomes read-only</span></label>
+<label><input type="radio" name="q3" value="2"><span>Its existing contents are overwritten</span></label>
+</div>
+<p class="feedback" hidden data-explanation="Opening the file for WRITE replaces its contents. Close the file after writing."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-28">Slide 28 · Writing persistent data <span aria-hidden="true">↗</span></a>
 </fieldset>
-<div class="controls"><button data-icon="answers" class="primary" type="submit">Check answers</button><button data-icon="reset" type="reset">Reset</button></div>
+<h3>B · Apply the rules</h3>
+<fieldset id="quiz-q5" tabindex="-1" data-answer="1"><legend>5. A temperature sensor reports values such as −3.25. Which type allows arithmetic on these readings without losing the fractional part?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q4" value="0"><span>INTEGER</span></label>
+<label><input type="radio" name="q4" value="1"><span>REAL</span></label>
+<label><input type="radio" name="q4" value="2"><span>BOOLEAN</span></label>
+</div>
+<p class="feedback" hidden data-explanation="REAL represents numbers with a fractional part. INTEGER cannot store the fraction."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-1">Slide 1 · Variables, constants and data types <span aria-hidden="true">↗</span></a>
+</fieldset>
+<fieldset id="quiz-q6" tabindex="-1" data-answer="2"><legend>6. A program outputs “A” if Mark &gt;= 80, otherwise “B” if Mark &gt;= 60, otherwise “C”. What does it output for Mark = 60?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q5" value="0"><span>A</span></label>
+<label><input type="radio" name="q5" value="1"><span>C</span></label>
+<label><input type="radio" name="q5" value="2"><span>B</span></label>
+</div>
+<p class="feedback" hidden data-explanation="The first condition fails. The equality case is included in the second condition, so 60 earns B."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-5">Slide 5 · IF selects a branch <span aria-hidden="true">↗</span></a>
+</fieldset>
+<fieldset id="quiz-q7" tabindex="-1" data-answer="0"><legend>7. Positions start at 1. What does SUBSTRING(&quot;GARDEN&quot;, 3, 2) return?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q6" value="0"><span>RD</span></label>
+<label><input type="radio" name="q6" value="1"><span>DE</span></label>
+<label><input type="radio" name="q6" value="2"><span>R</span></label>
+</div>
+<p class="feedback" hidden data-explanation="Position 3 contains R. The last argument specifies two characters, so the result also includes D."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-15">Slide 15 · Substring positions <span aria-hidden="true">↗</span></a>
+</fieldset>
+<fieldset id="quiz-q8" tabindex="-1" data-answer="1"><legend>8. Double(N) returns N * 2. What value is stored by Answer ← Double(3 + 1) + 1?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q7" value="0"><span>7</span></label>
+<label><input type="radio" name="q7" value="1"><span>9</span></label>
+<label><input type="radio" name="q7" value="2"><span>10</span></label>
+</div>
+<p class="feedback" hidden data-explanation="The argument evaluates to 4. The function returns 8, then the final addition gives 9."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-18">Slide 18 · A function call: arguments and return value <span aria-hidden="true">↗</span></a>
+</fieldset>
+<h3>C · Check the details</h3>
+<fieldset id="quiz-q9" tabindex="-1" data-answer="2"><legend>9. Each call to a procedure needs an independent running total. Where should Total be declared and initialised?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q8" value="0"><span>As a global variable initialised only once</span></label>
+<label><input type="radio" name="q8" value="1"><span>As a global constant</span></label>
+<label><input type="radio" name="q8" value="2"><span>Inside the procedure, set to 0 on each call</span></label>
+</div>
+<p class="feedback" hidden data-explanation="A local variable exists within the procedure. Initialising it on entry makes each call start with a fresh total."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-19">Slide 19 · Local and global scope <span aria-hidden="true">↗</span></a>
+</fieldset>
+<fieldset id="quiz-q10" tabindex="-1" data-answer="0"><legend>10. Which list contains every valid index of ARRAY[2:6] OF INTEGER exactly once?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q9" value="0"><span>2, 3, 4, 5, 6</span></label>
+<label><input type="radio" name="q9" value="1"><span>2, 3, 4, 5</span></label>
+<label><input type="radio" name="q9" value="2"><span>0, 1, 2, 3, 4</span></label>
+</div>
+<p class="feedback" hidden data-explanation="Both bounds are inclusive. There are 6 − 2 + 1 = 5 indices and the first is 2."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-24">Slide 24 · Array bounds and element count <span aria-hidden="true">↗</span></a>
+</fieldset>
+<fieldset id="quiz-q11" tabindex="-1" data-answer="2"><legend>11. A 2D array contains rows [3, 1] and [2, 5]. Total is reset at the start of each row. Which totals are output after each row?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q10" value="0"><span>4 and 11</span></label>
+<label><input type="radio" name="q10" value="1"><span>5 and 6</span></label>
+<label><input type="radio" name="q10" value="2"><span>4 and 7</span></label>
+</div>
+<p class="feedback" hidden data-explanation="The row sums are 3 + 1 and 2 + 5. A final value of 11 would indicate that the total carried over."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-27">Slide 27 · A row-total trace <span aria-hidden="true">↗</span></a>
+</fieldset>
+<fieldset id="quiz-q12" tabindex="-1" data-answer="1"><legend>12. An empty file is open for reading. How many READFILE operations run inside WHILE NOT EOF(&quot;log.txt&quot;) DO?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q11" value="0"><span>1</span></label>
+<label><input type="radio" name="q11" value="1"><span>0</span></label>
+<label><input type="radio" name="q11" value="2"><span>The loop never stops</span></label>
+</div>
+<p class="feedback" hidden data-explanation="EOF is already true. The pre-condition is false before the first read."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-30">Slide 30 · The file cursor and EOF <span aria-hidden="true">↗</span></a>
+</fieldset>
+<div class="controls" id="quiz-actions">
+<button data-icon="answers" class="primary" type="submit">Check answers</button>
+<button data-icon="reset" type="reset">Reset questions</button>
+<a href="#quiz">Back to questions ↑</a></div>
 <p id="quiz-score" class="status" aria-live="polite"></p>
+<nav class="question-jumps" id="quiz-review" aria-label="Questions to revisit" hidden></nav>
+<div class="study-actions">
+<span class="retry-done" role="status" hidden>All caught up. <a href="practice.html#quiz">Full practice</a></span>
+<a href="#challenge">Continue to written practice →</a>
+<a class="retry-link" href="practice.html?retry=1" hidden>Retry mistakes</a>
+<a href="../study.html?topic=8&amp;mode=mistakes">My mistakes</a>
+</div>
 </form>
 </section>
-<section class="panel"><h3>Combine arrays and subroutines</h3>
-<p>Store five marks in a 1D array. Write a function that returns the number of marks greater than or equal to 50.</p>
-<details><summary>Reveal solution guidance</summary><p>Use ARRAY[1:5] OF INTEGER. Initialise Count to 0, loop through every element, increment Count when the mark is >= 50, and RETURN Count. For [49, 50, 100, 0, 75], return 3. Use meaningful names and keep the counter local to the function.</p>
+<section id="challenge" class="panel chapter-check" aria-labelledby="writing-title">
+<h2 id="writing-title">Written practice · 8 marks</h2>
+<nav class="study-tools" aria-label="Written practice study tools">
+<a href="../study.html?topic=8" data-icon="vocabulary">Flashcards</a>
+<a href="../study.html?topic=8&amp;mode=mistakes" data-icon="list">My mistakes</a>
+<a class="retry-link" href="practice.html?retry=1" hidden>Retry mistakes</a>
+<span class="storage-note"></span>
+</nav>
+<p>Answer here or on paper. Open the guidance, tick each point you earned and record your score. Leave all boxes empty to record zero. Equivalent correct answers count.</p>
+<form id="written-work" autocomplete="off" aria-labelledby="writing-title">
+<div class="written-question" id="written-q1" tabindex="-1">
+<h3><label for="written-1">1. Combine arrays and subroutines</label></h3>
+<p id="prompt-1">Store five integer marks in a 1D array. Write a function in pseudocode that returns the number of marks greater than or equal to 50.</p>
+<textarea rows="5" id="written-1" aria-describedby="prompt-1" spellcheck="false"></textarea>
+<details><summary>Reveal solution guidance · 4 marks</summary>
+<p>Use ARRAY[1:5] OF INTEGER. Initialise a local Count to 0. Loop through every element, increment Count when the mark is &gt;= 50, and RETURN Count after the loop. For [49, 50, 100, 0, 75], return 3.</p>
+<p class="review-tip">Try five marks of 50. The function should return 5. A result of 0 suggests a strict comparison, while 1 may mean the function returns inside the loop.</p>
+<fieldset><legend>My marking checklist</legend>
+<label><input type="checkbox"> <span>Declare the integer array with space for five marks and store the marks.</span></label>
+<label><input type="checkbox"> <span>Define an integer function with a local count initialised to 0.</span></label>
+<label><input type="checkbox"> <span>Test each element once and add 1 when the mark is at least 50.</span></label>
+<label><input type="checkbox"> <span>Return the count after the loop.</span></label>
+</fieldset>
+<div class="record-row">
+<button type="button" class="primary record-score">Record 0 / 4</button>
+<span class="record-note" role="status"></span>
+</div>
 </details>
-</section>
+<div class="written-foot"><a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-17">Slide 17 · Functions return a value <span aria-hidden="true">↗</span></a><span class="task-result">0 / 4</span></div>
+</div>
+<div class="written-question" id="written-q2" tabindex="-1">
+<h3><label for="written-2">2. Count the lines in a file</label></h3>
+<p id="prompt-2">Write pseudocode to count all lines in &quot;log.txt&quot;, including blank lines. The file exists and may be empty. Display the total and close the file.</p>
+<textarea rows="5" id="written-2" aria-describedby="prompt-2" spellcheck="false"></textarea>
+<details><summary>Reveal solution guidance · 4 marks</summary>
+<pre><code>Count ← 0
+OPENFILE &quot;log.txt&quot; FOR READ
+WHILE NOT EOF(&quot;log.txt&quot;) DO
+    READFILE &quot;log.txt&quot;, Line
+    Count ← Count + 1
+ENDWHILE
+CLOSEFILE &quot;log.txt&quot;
+OUTPUT Count</code></pre><p>An empty file makes the first EOF test true, so the total stays at 0.</p>
+<p class="review-tip">Trace a file with just one blank line. The first read succeeds and counts as one line. An empty file has no lines, so it must produce zero.</p>
+<fieldset><legend>My marking checklist</legend>
+<label><input type="checkbox"> <span>Set the counter to 0 and open the correct file for READ.</span></label>
+<label><input type="checkbox"> <span>Check EOF before every read, including the first.</span></label>
+<label><input type="checkbox"> <span>Read one line and increment the counter once per iteration.</span></label>
+<label><input type="checkbox"> <span>Close the file and output the total, including 0 for an empty file.</span></label>
+</fieldset>
+<div class="record-row">
+<button type="button" class="primary record-score">Record 0 / 4</button>
+<span class="record-note" role="status"></span>
+</div>
+</details>
+<div class="written-foot"><a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-29">Slide 29 · Reading a file until the end <span aria-hidden="true">↗</span></a><span class="task-result">0 / 4</span></div>
+</div>
+<p class="retry-done" role="status" hidden>All caught up. <a href="practice.html#quiz">Full practice</a></p>
+<div class="controls"><button type="reset">Reset written work</button>
+<span class="status" id="written-score" role="status">Self-assessed · 0 / 8</span><a href="#quiz">Quick check ↑</a>
+<a class="retry-link" href="practice.html?retry=1" hidden>Retry mistakes</a>
+<a href="../study.html?topic=8&amp;mode=mistakes">My mistakes</a></div>
+</form></section>
 </main><footer class="wrap"><nav class="pagination" aria-label="Adjacent topics"><a href="../topic-7-algorithm-design/topic-7-overview.html">← Topic 7</a><a data-icon="chapter" href="../topic-9-databases/topic-9-overview.html">Topic 9 →</a></nav>
 <p>IGCS0478 · Study resources for the 2026–2028 syllabus. Practice questions are original study exercises.</p>
 </footer>

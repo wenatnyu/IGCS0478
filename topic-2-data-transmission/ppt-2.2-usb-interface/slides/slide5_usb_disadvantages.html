@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>USB 缺点分析</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap');
 
     body, html {
       margin: 0;
@@ -30,24 +29,21 @@
     }
 
     .left-panel {
-      width: 65%;
-      padding: 50px;
+      width: 58%;
+      padding: 28px 32px;
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      gap: 25px;
+      gap: 16px;
     }
 
     .right-panel {
-      width: 35%;
-      height: 100%;
-      background-image: url('images/USB_Speed_Comparison_Chart_Specifications.jpg');
-      background-size: contain;
-      background-position: center left;
-      background-repeat: no-repeat;
-      opacity: 0.35;
-      align-self: center;
+      position: absolute;
+      width: 40%;
+      right: 2%;
+      top: 50%;
+      transform: translateY(-50%);
     }
     
     .title-area {
@@ -70,33 +66,28 @@
     }
 
     .card {
-      background-color: #fff9e6;
-      border-left: 6px solid #ffb300;
-      padding: 20px 25px;
+      background-color: #f5f8fc;
+      border-left: 4px solid #4765c1;
+      padding: 12px 20px;
       border-radius: 0 8px 8px 0;
       animation: fadeIn 0.8s ease-in-out forwards;
     }
     
-    .card:nth-child(3) {
+    .card:nth-child(4) {
         animation-delay: 0.2s;
     }
 
     .card-header {
       display: flex;
       align-items: center;
-      margin-bottom: 15px;
-    }
-
-    .card-icon {
-      font-size: 24px;
-      margin-right: 15px;
-      color: #ff9800;
+      margin-bottom: 6px;
     }
 
     .card-title {
-      font-size: 24px;
-      font-weight: 500;
-      color: #333;
+      font-size: 22px;
+      margin: 0;
+      font-weight: 600;
+      color: #1d3d77;
     }
 
     .card-content p {
@@ -107,14 +98,13 @@
     }
 
     .card-content p .en {
-        color: #777;
+        color: #55657a;
         display: block;
         font-size: 16px;
     }
 
     .card-details {
-      padding-left: 20px;
-      margin-top: 15px;
+      margin-top: 6px;
     }
     
     .card-details ul {
@@ -124,21 +114,21 @@
     }
     
     .card-details li {
-        margin-bottom: 10px;
+        margin-bottom: 6px;
         font-size: 17px;
         color: #555;
-        line-height: 1.7;
+        line-height: 1.45;
     }
     
     .card-details li .en {
-        color: #888;
+        color: #55657a;
         display: block;
         font-size: 15px;
     }
 
     .solution-box {
       margin-top: auto; /* Pushes the box to the bottom */
-      padding: 20px;
+      padding: 12px 18px;
       background-color: #e8f5e9; /* Light green */
       border-left: 6px solid #43a047; /* Green */
       border-radius: 0 8px 8px 0;
@@ -151,7 +141,7 @@
       margin: 0;
       padding: 0;
       font-size: 17px;
-      line-height: 1.8;
+      line-height: 1.5;
       color: #1b5e20; /* Dark green text */
       font-weight: 500;
     }
@@ -187,35 +177,37 @@
 
       <div class="card">
         <div class="card-header">
-          <span class="card-icon">⚠️</span>
           <h2 class="card-title">1. 传输速率限制</h2>
         </div>
         <div class="card-content">
-          <p>传输速率低于120MB/秒，对于大文件传输效率不高
-            <span class="en">Transmission rate is less than 120MB/sec, inefficient for large file transfers</span>
+          <p>以 USB 2.0 Hi-Speed 为例，理论速率为 480 Mb/s，即 60 MB/s。
+            <span class="en translation">USB 2.0 Hi-Speed has a theoretical rate of 480 Mb/s ÷ 8 = 60 MB/s.</span>
           </p>
           <div class="card-details">
             <ul>
-              <li>大容量文件传输耗时较长 <span class="en">Large capacity file transfers take considerable time</span></li>
-              <li>不适合高带宽应用场景 <span class="en">Not suitable for high-bandwidth application scenarios</span></li>
+              <li>协议开销会降低实际文件传输速率 <span class="en translation">Protocol overhead reduces file throughput.</span></li>
+              <li>实际速率取决于设备、接口与线缆 <span class="en translation">Actual speed depends on the devices, ports and cable.</span></li>
             </ul>
           </div>
         </div>
       </div>
 
+      <img class="right-panel" src="images/USB_Speed_Comparison_Chart_Specifications.jpg"
+           alt="USB versions and theoretical transfer rates in bits and bytes per second"
+           data-figure="USB transfer rates · 理论传输速率">
+
       <div class="card">
         <div class="card-header">
-          <span class="card-icon">⚠️</span>
           <h2 class="card-title">2. 电缆长度限制</h2>
         </div>
         <div class="card-content">
-          <p>最大电缆长度约为5米，限制了设备位置灵活性
-            <span class="en">Maximum cable length is about 5 metres, limiting device positioning flexibility</span>
+          <p>可用长度受传输速率和电缆类型限制。
+            <span class="en translation">Usable cable length depends on the data rate and cable type.</span>
           </p>
           <div class="card-details">
             <ul>
-              <li>需要USB集线器或中继器扩展距离 <span class="en">Requires USB hubs or repeaters to extend distance</span></li>
-              <li>不适合远距离设备连接 <span class="en">Not suitable for long-distance device connections</span></li>
+              <li>例如，设备若规定最长线缆为 5 m，摆放位置就受限制。<span class="en translation">A 5 m cable limit, for example, restricts device placement.</span></li>
+              <li>远距离连接可能需要集线器或中继器 <span class="en translation">Long links may need a hub or repeater.</span></li>
             </ul>
           </div>
         </div>
@@ -223,12 +215,11 @@
 
       <div class="solution-box">
         <p>
-            解决方案：使用USB 3.0或更高版本提高传输速度；采用主动USB集线器扩展连接距离。
-            <span class="en">Solutions: Use USB 3.0 or higher for improved speeds; use active USB hubs to extend connection distances.</span>
+            两端都支持 USB 3.0 时，可选匹配的高速线缆。长距离连接可用有源集线器。
+            <span class="en translation">Match the cable to both ports. An active hub can extend the link.</span>
         </p>
       </div>
     </div>
-    <div class="right-panel"></div>
   </div>
 </body>
 </html>

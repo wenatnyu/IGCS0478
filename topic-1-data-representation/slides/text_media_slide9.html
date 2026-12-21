@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>色彩深度和图像分辨率 / Color Depth and Image Resolution</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;700&family=Roboto:wght@300;400;700&display=swap');
 
     body, html {
       margin: 0;
@@ -36,7 +35,7 @@
     }
 
     .header {
-      padding: 25px 50px;
+      padding: 16px 32px;
       background: linear-gradient(135deg, #005f73, #0a9396);
       color: white;
       text-align: left;
@@ -52,11 +51,12 @@
 
     .main-content {
       flex-grow: 1;
-      padding: 20px 50px;
+      padding: 18px 32px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(2, 1fr);
-      gap: 25px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      min-height: 0;
+      gap: 16px;
     }
 
     .card {
@@ -103,43 +103,20 @@
     }
 
     .image-card {
-        grid-column: span 2;
+        justify-content: center;
         background-color: #e9ecef;
         overflow: hidden;
     }
     .image-card img {
         width: 100%;
-        height: 100%;
-        object-fit: cover;
+        object-fit: contain;
     }
+    .image-card p {margin-top: 10px}
+    .header .lang-en {color: white}
     
-    .resolution-demo {
-        display: flex;
-        justify-content: space-around;
-        align-items: center;
-        flex-grow: 1;
-    }
-    .res-box {
-        width: 100px;
-        height: 75px;
-        background-color: #fff;
-        border: 1px solid #ccc;
-    }
-    .res-box.high {
-        background-image: radial-gradient(#333 1px, transparent 1px);
-        background-size: 5px 5px;
-    }
-    .res-box.low {
-        background-image: radial-gradient(#333 4px, transparent 4px);
-        background-size: 20px 20px;
-    }
-    .res-label {
-        text-align: center;
-        font-weight: bold;
-        color: #005f73;
-        margin-top: 5px;
-        font-size: 14px;
-    }
+    .resolution-demo {table-layout: fixed; width: 100%; border-spacing: 14px 6px; font-size: 14px; color: #005f73}
+    .resolution-demo td {height: 86px; background: white radial-gradient(circle, #005f73 31%, transparent 33%) 0 0 / 5% 8.333%; border: 1px solid #ccd9de}
+    .resolution-demo td:last-child {background-size: 20% 33.333%}
 
     .pixelated-text {
       font-family: monospace;
@@ -173,7 +150,7 @@
 <script src="../../assets/analytics-config.js" defer></script>
 <script src="../../assets/analytics.js" defer></script>
 </head>
-<body>
+<body data-project-steps>
   <div class="slide">
     <header class="header">
       <h1>色彩深度和图像分辨率 <span class="lang-en">/ Color Depth & Image Resolution</span></h1>
@@ -182,7 +159,7 @@
       <div class="card">
         <h2>色彩深度 <span class="lang-en">/ Color Depth</span></h2>
         <ul>
-          <li>表示每种颜色位数的称为色彩深度<br><span class="lang-en">Number of bits per color</span></li>
+          <li>色彩深度是每个像素存储颜色所用的位数<br><span class="lang-en">Number of bits used for the colour of each pixel</span></li>
           <li>8位 = 256色 <span class="lang-en">(2⁸=256)</span></li>
           <li>1位 = 2色 <span class="lang-en">(2¹=2)</span></li>
           <li>增加色彩深度会增加文件大小<br><span class="lang-en">More depth = larger file size</span></li>
@@ -190,7 +167,8 @@
       </div>
 
       <div class="card image-card">
-        <img src="images/color_depth.jpg" alt="Color depth comparison from 1-bit to 24-bit">
+        <img src="images/color_depth.jpg" alt="A gradient with 4, 6 and 8 bits per channel" data-figure="Colour depth · 色彩深度">
+        <p>图中标的是每个通道的位数。<br><span class="lang-en">8 bits per RGB channel × 3 = 24 bits per pixel.</span></p>
       </div>
 
       <div class="card">
@@ -207,16 +185,16 @@
       <div class="card">
         <h2>图像分辨率 <span class="lang-en">/ Image Resolution</span></h2>
         <p>指构成图像的像素数量。<br><span class="lang-en">The number of pixels in an image.</span></p>
-        <div class="resolution-demo">
-            <div>
-                <div class="res-box high"></div>
-                <div class="res-label">高分辨率<br><span class="lang-en">High Res</span></div>
-            </div>
-            <div>
-                <div class="res-box low"></div>
-                <div class="res-label">低分辨率<br><span class="lang-en">Low Res</span></div>
-            </div>
-        </div>
+        <table class="resolution-demo" data-figure="Same area · 相同面积">
+          <thead><tr>
+            <th scope="col">高分辨率 · High<br>20 × 12</th>
+            <th scope="col">低分辨率 · Low<br>5 × 3</th>
+          </tr></thead>
+          <tbody><tr>
+            <td aria-label="20 columns and 12 rows of pixels"></td>
+            <td aria-label="5 columns and 3 rows of pixels"></td>
+          </tr></tbody>
+        </table>
       </div>
       
       <div class="card">
@@ -230,7 +208,7 @@
         <div class="formula-box">
           <p><strong>大小 = 分辨率 × 色彩深度</strong><br><span class="lang-en">Size = Resolution × Color Depth</span></p>
           <hr style="border: 0; border-top: 1px solid #94d2bd; margin: 8px 0;">
-          <p>500×500×24位 = 6M 位 = 750KB</p>
+          <p>500 × 500 × 24 bits = 6,000,000 bits = 750,000 B = 750 kB</p>
         </div>
         <p style="margin-top: auto; font-size:14px;"><strong>质量与大小平衡:</strong><br><span class="lang-en">Balance quality vs. size.</span></p>
       </div>

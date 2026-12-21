@@ -1,3 +1,17 @@
-# Temporary PowerPoint / WPS files created while a presentation is open.
+# Private teacher copies and local credentials.
+/resources/teacher/
+/resources/practical/teacher-answers.txt
+/resources/practical/scores_model.py
+IGCS0478-teacher-*.zip
+.env
+.env.*
+.dev.vars*
+
+# Local tools, dependencies and editor caches.
+node_modules/
+.wrangler/
+__pycache__/
+*.pyc
+.DS_Store
 .~*.pptx
 ~$*.pptx

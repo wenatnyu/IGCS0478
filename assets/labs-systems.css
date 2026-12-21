@@ -1,0 +1,120 @@
+:is(#transmission, #software) { container-type:inline-size }
+.sys-grid {
+  --sys-border:#dde2ea;
+  --sys-blue:#3654d4;
+  --sys-muted:#596578;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  color:#192036;
+  font:15px/1.45 system-ui,sans-serif;
+}
+.sys-panel {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  gap:16px;
+  padding:clamp(15px, 2cqi, 24px);
+  border:1px solid var(--sys-border);
+  background:white;
+  border-radius:12px;
+  overflow-wrap:anywhere;
+}
+.sys-panel :is(h2,h3,p,code,small) { margin:0; padding:0; background:transparent; color:inherit; letter-spacing:normal }
+.sys-panel h2 { font:660 18px/1.35 system-ui,sans-serif; letter-spacing:-.025em }
+.sys-panel h3 { font:600 15px/1.4 system-ui,sans-serif }
+.sys-panel :is(p,small) { font-size:14px; color:var(--sys-muted) }
+.sys-panel small { font-size:13px }
+.sys-panel code { font:600 15px/1.4 ui-monospace,Menlo,monospace }
+.sys-panel :is(select,button) {
+  margin:0; min-width:0; color:inherit; background:white; border:1px solid #ced5e0;
+  font:550 14px/1.2 system-ui,sans-serif; border-radius:8px; letter-spacing:normal;
+  min-height:38px; padding:6px 12px; cursor:pointer; touch-action:manipulation; box-shadow:none;
+}
+.sys-panel :is(select,button):hover:not(:disabled) { color:var(--sys-blue); border-color:var(--sys-blue) }
+.sys-panel :is(select,button):focus-visible { outline:3px solid #7492ed; outline-offset:2px }
+.sys-panel button:disabled { cursor:default; opacity:.5 }
+.sys-panel .sys-primary { color:white; border-color:var(--sys-blue); background:var(--sys-blue) }
+.sys-panel .sys-primary:hover:not(:disabled) { color:white; background:#2743bb }
+.sys-panel [aria-pressed=true], .sys-tag {
+  border-color:#96a4ef; background:#eef2ff; color:#2b46c1;
+}
+.sys-tag { padding:5px 9px; font-size:13px; font-weight:600; border-radius:6px }
+.sys-row { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap }
+.sys-panel label.sys-row { color:inherit; font-size:14px; font-weight:550 }
+.sys-panel .sys-ok, #tr-summary { color:#057367 }
+.sys-panel .sys-warn { color:#a2381e }
+.sys-note {
+  min-height:108px; padding:14px 16px; border-radius:8px; background:#f7f8fa;
+  display:flex; flex-direction:column; gap:5px; font-size:14px;
+}
+.sys-note strong { font-size:15px; font-weight:640 }
+.sys-route {
+  display:grid; grid-template-columns: 1fr 1.15fr .8fr;
+  align-items:center; padding:12px 0; gap:5px;
+  border-bottom:1px solid var(--sys-border);
+}
+.sys-route:first-child:has(small) { padding:0 0 8px }
+.sys-route :last-child { text-align:right }
+.sys-route :is(b,strong) { font-size:14px; font-weight:600 }
+.sys-route b code { margin-left:7px; color:var(--sys-muted) }
+.sys-route > code { color:var(--sys-blue); font-weight:500 }
+.sys-slots { display:grid; grid-template-columns:repeat(3,1fr); gap:8px }
+.sys-slots > div {
+  text-align:center; display:flex; flex-direction:column; align-items:center; padding:12px 4px;
+  gap:5px; border:1px solid var(--sys-border); border-radius:8px; justify-content:space-between;
+}
+.sys-slots code { font-size:clamp(16px,2cqi,22px); color:#27356e }
+#irq-registers { grid-template-columns:1fr 1fr 1.6fr }
+.sys-bits {
+  display:grid; grid-template-columns:minmax(76px,1.8fr) repeat(4,1fr) minmax(42px,1fr);
+  font-size:14px; gap:5px; align-items:center;
+}
+.sys-bits + .sys-bits { margin-top:5px }
+.sys-bits small { text-align:center }
+.sys-bits small:first-of-type { grid-column:span 4 }
+.sys-bits code { font-size:18px; color:#283875; padding:6px 0; text-align:center; background:#f3f5fa; border-radius:6px }
+.sys-bits code:last-child { color:var(--sys-blue); background:#e8edff }
+.sys-bits code.sys-diff { background:#ffeadd; color:#a2381e }
+.sys-track { display:flex; gap:4px }
+.sys-track span { flex:1; height:4px; border-radius:2px; background:var(--sys-border) }
+.sys-track .sys-on { background:var(--sys-blue) }
+#irq-status { min-height:132px }
+#tr-questions { display:grid; gap:14px }
+.sys-question + .sys-question { border-top:1px solid var(--sys-border); padding-top:14px }
+.sys-question > div { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:9px }
+.sys-question button { padding:5px }
+.sys-question > span { font-size:14px; display:block; margin-top:7px }
+.sys-question > span:empty { margin:0 }
+@container (max-width:800px) {
+  .sys-grid { grid-template-columns:1fr }
+  .sys-panel { gap:14px }
+  .sys-panel :is(button,select) { min-height:42px }
+}
+@container (max-width:410px) {
+  .sys-panel { padding:14px; gap:13px }
+  .sys-panel h2 { font-size:16px }
+  .sys-tag { font-size:12px; padding:4px 6px }
+  .sys-route code { font-size:13px }
+  .sys-route b code { margin-left:3px }
+  .sys-question button { padding:4px 1px; font-size:13px }
+  .sys-panel label.sys-row { display:grid; grid-template-columns:1fr; gap:4px }
+  .sys-bits { gap:3px }
+  .sys-bits small { font-size:12px }
+}
+@container (max-width:325px) {
+  .sys-question > div { grid-template-columns:1fr }
+  .sys-question button { font-size:14px }
+}
+@container (min-width:801px) {
+  .sys-panel > .sys-row:first-child { min-height:38px }
+  .lab-focus .sys-panel { --sys-body:clamp(16px, min(1.38cqi, 2.13vh), 20px) }
+  .lab-focus .sys-panel :is(h3,p,small,select,button,label,span,code,.sys-route b,.sys-route strong,.sys-note) { font-size:var(--sys-body) }
+  .lab-focus .sys-panel :is(h2,.sys-note strong) { font-size:calc(var(--sys-body) + 3px) }
+  .lab-focus .sys-panel :is(.sys-slots,.sys-bits) code { font-size:calc(var(--sys-body) + 5px) }
+}
+@media (max-height:830px) {
+  .lab-focus .sys-panel { gap:12px; padding:16px }
+  .lab-focus #tr-questions { gap:10px }
+  .lab-focus .sys-question + .sys-question { padding-top:10px }
+}

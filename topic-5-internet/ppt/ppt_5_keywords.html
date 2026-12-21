@@ -1,13 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script src="../../assets/classroom-access.js" data-protected></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Chapter 5: Glossary of Terms</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <style>
         /* 1. RESET & BASE */
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,7 +44,7 @@
         }
         .search-box input {
             width: 100%;
-            padding: 15px 25px;
+            padding: 15px 50px 15px 22px;
             border-radius: 50px;
             border: 2px solid #334155;
             background: #1e293b;
@@ -209,6 +205,7 @@
             h1 { font-size: 2.5rem; }
         }
     </style>
+<link rel="stylesheet" href="../../assets/topic-5-compact.css">
 <link rel="stylesheet" href="../../assets/analytics.css">
 <script src="../../assets/analytics-config.js" defer></script>
 <script src="../../assets/analytics.js" defer></script>
@@ -216,17 +213,19 @@
 <body>
 
 <header>
-    <h1>Section 5 Glossary</h1>
-    <p class="subtitle">Bilingual Visual Dictionary | 互联网与网络安全核心词汇表</p>
+    <h1>Topic 5 Visual Dictionary</h1>
+    <p class="subtitle">16 selected terms · 互联网与网络安全双语图解词典</p>
+    <p style="display:flex;gap:1.2em;flex-wrap:wrap;justify-content:center;margin-top:1em"><a style="color:#7dd3fc" href="../topic-5-overview.html#revision">← Topic 5</a>
+    <a style="color:#7dd3fc" href="../keywords.html">All 54 terms · 完整词表</a></p>
     <div class="search-box">
-        <i class="fa-solid fa-search search-icon"></i>
-        <input type="text" id="searchInput" placeholder="Search terms (e.g. 'Blockchain', 'Phishing')..." onkeyup="filterTerms()">
+        <svg class="lesson-icon search-icon" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+        <input type="search" id="searchInput" aria-label="Search 16 terms" placeholder="Search terms…" oninput="filterTerms()">
     </div>
 </header>
 
 <!-- ================= SECTION 1: INTERNET BASICS ================= -->
 <div class="section-title theme-blue">
-    <div class="section-icon"><i class="fa-solid fa-globe"></i></div>
+    <div class="section-icon"><svg class="lesson-icon" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.8"/><ellipse cx="12" cy="12" rx="4" ry="9.8"/><path d="M2.2 12h19.6M4 6.3q8 3 16 0M4 17.7q8-3 16 0"/></svg></div>
     <h2>Internet & WWW / 基础概念</h2>
 </div>
 
@@ -284,6 +283,7 @@
     <div class="term-card">
         <div class="card-visual">
             <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+                <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#38bdf8"/></marker></defs>
                 <!-- Laptop -->
                 <rect x="20" y="60" width="40" height="30" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
                 <!-- Server -->
@@ -298,12 +298,12 @@
         </div>
         <div class="card-content">
             <div class="term-header">
-                <span class="term-en">Domain Name Server (DNS)</span>
-                <span class="term-cn">域名解析服务器</span>
+                <span class="term-en">Domain Name System (DNS)</span>
+                <span class="term-cn">域名系统</span>
             </div>
-            <p class="def-en">A server that translates domain names (URLs) into IP addresses that computers can understand.</p>
-            <p class="def-cn">将域名（URL）转换为计算机可理解的 IP 地址的服务器。</p>
-            <span class="badge badge-blue">Protocol</span>
+            <p class="def-en">A DNS server can return an IP address for the host name in a URL, such as www.example.org.</p>
+            <p class="def-cn">DNS 服务器可查询网址中主机名对应的 IP 地址。</p>
+            <span class="badge badge-blue">Network service</span>
         </div>
     </div>
 
@@ -332,7 +332,7 @@
 
 <!-- ================= SECTION 2: DIGITAL CURRENCY ================= -->
 <div class="section-title theme-green">
-    <div class="section-icon"><i class="fa-solid fa-coins"></i></div>
+    <div class="section-icon"><svg class="lesson-icon" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="6" rx="7" ry="3"/><path d="M2 6v10c0 1.4 3 3 7 3M2 11c0 1.4 3 3 7 3M16 6v2"/><circle cx="16.5" cy="15.5" r="5.5"/><path d="M16.5 14v3"/></svg></div>
     <h2>Digital Currency / 数字货币</h2>
 </div>
 
@@ -408,7 +408,7 @@
 
 <!-- ================= SECTION 3: CYBER THREATS ================= -->
 <div class="section-title theme-red">
-    <div class="section-icon"><i class="fa-solid fa-bug"></i></div>
+    <div class="section-icon"><svg class="lesson-icon" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8V6a4 4 0 0 1 8 0v2M6 12H2M22 12h-4M7 9 3 6m14 3 4-3M6 16l-4 4m16-4 4 4M12 13v9"/><rect x="6" y="8" width="12" height="14" rx="6"/></svg></div>
     <h2>Cyber Security Threats / 网络威胁</h2>
 </div>
 
@@ -529,7 +529,7 @@
 
 <!-- ================= SECTION 4: SOLUTIONS ================= -->
 <div class="section-title theme-purple">
-    <div class="section-icon"><i class="fa-solid fa-shield-halved"></i></div>
+    <div class="section-icon"><svg class="lesson-icon" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2q3 2 8 3v6c0 6-4.5 9-8 11-3.5-2-8-5-8-11V5q5-1 8-3ZM12 2v20"/></svg></div>
     <h2>Security Solutions / 安全防御</h2>
 </div>
 

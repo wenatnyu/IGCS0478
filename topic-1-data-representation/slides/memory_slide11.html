@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>知识总结 / Summary</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=Poppins:wght@400;600;700&display=swap');
 
     body, html {
       margin: 0;
@@ -182,14 +181,14 @@
           </div>
         </div>
         
-        <!-- IECB vs Conventional -->
+        <!-- IEC vs Conventional -->
         <div class="card">
-          <div class="card-header teal">2️⃣ IECB 系统与传统系统 / IECB vs Conventional Systems</div>
+          <div class="card-header teal">2️⃣ IEC 系统与传统系统 / IEC vs Conventional Systems</div>
           <div class="card-content">
             <ul>
-              <li>IECB: 使用 2ⁿ, 转换系数 <span class="highlight">1024</span> (e.g., KiB, MiB)</li>
-              <li>传统 / Conventional: 使用 10ⁿ, 转换系数 <span class="highlight">1000</span> (e.g., KB, MB)</li>
-              <li>技术计算必须使用IECB系统 / Technical calculations must use IECB system</li>
+              <li>IEC: 使用 2ⁿ, 转换系数 <span class="highlight">1024</span> (e.g., KiB, MiB)</li>
+              <li>传统 / Conventional: 使用 10ⁿ, 转换系数 <span class="highlight">1000</span> (e.g., kB, MB)</li>
+              <li>按题目要求换算 / Use the requested unit.</li>
             </ul>
           </div>
         </div>
@@ -220,7 +219,7 @@
             <ol style="padding-left: 20px; margin: 5px 0 0 0; font-size: 14px;">
                 <li>计算总位数 / Calculate total bits</li>
                 <li>转换为字节 (÷ 8) / Convert to bytes (÷ 8)</li>
-                <li>转换为更大单位 (÷ 1024) / Convert to larger units (÷ 1024)</li>
+                <li>B → KiB 时 ÷ 1024，B → kB 时 ÷ 1000</li>
             </ol>
             <div class="sub-section" style="margin-top: 15px;">
               <div class="sub-section-title">关键转换 / Key Conversions:</div>
@@ -240,9 +239,9 @@
           <div class="card-content">
             <div class="sub-section-title">做题注意事项 / Exam Guidelines:</div>
             <ul class="important-principle">
-              <li>始终使用 <span class="highlight">1024</span> 作为乘数，不是1000</li>
-              <li>答案必须使用题目指定的单位 (注意 <span class="highlight">KiB vs KB</span>)</li>
-              <li>保留适当的小数位数 / Keep appropriate decimal places</li>
+              <li>保留中间结果的精度 / Keep full precision in each step.</li>
+              <li>答案必须使用题目指定的单位 (注意 <span class="highlight">KiB vs kB</span>)</li>
+              <li>最终按题意取舍，用 ≈ 表示近似值 / Round only at the end.</li>
             </ul>
             <div class="sub-section" style="margin-top: 10px;">
                 <div class="sub-section-title">⚙️ 实际应用 / Practical Applications:</div>

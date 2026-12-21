@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Knowledge Summary - Binary Calculations</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=Roboto:wght@400;700&display=swap');
 
     body {
       margin: 0;
@@ -24,7 +23,7 @@
       background-color: #0c1e35;
       color: #333;
       box-sizing: border-box;
-      padding: 40px;
+      padding: 20px 40px 0;
       overflow: hidden;
     }
 
@@ -49,18 +48,18 @@
 
     .header {
       text-align: center;
-      margin-bottom: 25px;
+      margin-bottom: 14px;
     }
 
     .header h1 {
-      font-size: 36px;
+      font-size: 32px;
       font-weight: 700;
       color: #ffffff;
       margin: 0;
     }
 
     .header h2 {
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 400;
       color: #bbdefb;
       margin: 5px 0 0 0;
@@ -71,13 +70,13 @@
       display: grid;
       grid-template-columns: 58fr 42fr;
       gap: 30px;
-      height: calc(100% - 90px - 50px); /* Total height - header - footer */
+      height: 550px;
     }
 
     .card {
       background-color: rgba(255, 255, 255, 0.95);
       border-radius: 12px;
-      padding: 20px;
+      padding: 10px 16px;
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
       display: flex;
       flex-direction: column;
@@ -87,8 +86,8 @@
     .card-header {
       display: flex;
       align-items: center;
-      margin-bottom: 15px;
-      padding-bottom: 10px;
+      margin-bottom: 7px;
+      padding-bottom: 6px;
       border-bottom: 1px solid #e0e0e0;
     }
 
@@ -109,7 +108,7 @@
     
     .card-content {
       font-size: 14px;
-      line-height: 1.7;
+      line-height: 1.45;
       overflow-y: auto;
       flex-grow: 1;
     }
@@ -157,7 +156,7 @@
     .right-column {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 10px;
       height: 100%;
     }
 
@@ -173,7 +172,7 @@
 
     .concepts-table th, .concepts-table td {
       border: 1px solid #ddd;
-      padding: 6px 8px;
+      padding: 4px 6px;
       text-align: center;
     }
 
@@ -195,7 +194,7 @@
       padding: 0;
       margin: 0;
       font-size: 13.5px;
-      line-height: 1.8;
+      line-height: 1.35;
     }
 
     .applications-list li, .checklist li {
@@ -220,7 +219,7 @@
       padding: 0;
       margin: 0;
       font-size: 13.5px;
-      line-height: 1.8;
+      line-height: 1.35;
     }
     .next-steps-list li::before {
       content: '➡️';
@@ -230,7 +229,7 @@
 
     .footer {
       position: absolute;
-      bottom: 20px;
+      bottom: 8px;
       left: 40px;
       right: 40px;
       display: flex;
@@ -248,9 +247,9 @@
 
     .cambridge-logo {
       position: absolute;
-      bottom: 25px;
+      bottom: 8px;
       right: 40px;
-      width: 110px;
+      width: 30px;
       z-index: 3;
     }
     .cambridge-logo img {
@@ -283,39 +282,32 @@
           <li>
             <div class="skill-title">1. 二进制加法 / Binary Addition</div>
             <div class="skill-details">
-              <p>• <b>基本规则</b>: 0+0=0, 1+0=1, 1+1=0(进位), 1+1+1=1(进位)</p>
-              <p class="en">Basic rules: 0+0=0, 1+0=1, 1+1=0(carry), 1+1+1=1(carry)</p>
-              <p>• <b>8位计算</b>: 从右向左，处理进位传播</p>
-              <p class="en">8-bit calculation: Right to left, handle carry propagation</p>
+              <p>从右到左逐位相加。每一列都要加上来自右边的进位。</p>
+              <p class="en">Work from right to left. Include the carry from the previous column.</p>
+              <p><b>1 + 1 + 1 = 11₂</b>　写 1，向左进 1 / Write 1 and carry 1.</p>
             </div>
           </li>
           <li>
-            <div class="skill-title">2. 溢出检测 / Overflow Detection</div>
+            <div class="skill-title">2. 无符号加法溢出 / Unsigned Addition Overflow</div>
             <div class="skill-details">
-              <p>• <b>溢出条件</b>: 结果超过8位或大于255</p>
-              <p class="en">Overflow condition: Result exceeds 8 bits or greater than 255</p>
-              <p>• <b>溢出指示</b>: 第9位（最左位）为溢出位</p>
-              <p class="en">Overflow indication: 9th bit (leftmost) is overflow bit</p>
-              <p>• <b>意义</b>: 内存空间不足存储结果</p>
-              <p class="en">Meaning: Insufficient memory space to store result</p>
+              <p>8 位无符号数相加时，若和超过 255，最高位会产生进位。</p>
+              <p class="en">An 8-bit unsigned sum above 255 produces a carry out of bit 7.</p>
+              <p><b>332 = 1 01001100₂</b>　只保留低 8 位就得到 76 / The low 8 bits give 76.</p>
             </div>
           </li>
           <li>
             <div class="skill-title">3. 逻辑移位 / Logical Shifts</div>
             <div class="skill-details">
-              <p>• <b>左移位</b>: 向左移动，右侧填0，相当于×2</p>
-              <p class="en">Left shift: Move left, fill 0 on right, equivalent to ×2</p>
-              <p>• <b>右移位</b>: 向右移动，左侧填0，相当于÷2</p>
-              <p class="en">Right shift: Move right, fill 0 on left, equivalent to ÷2</p>
+              <p>空位补 0。无符号数左移一位且没有丢失 1 时，数值翻倍。右移一位则减半并向下取整。</p>
+              <p class="en">Fill empty positions with zeros. Shifting an unsigned value left by one doubles it if no 1 is lost. Shifting right by one halves the value and rounds down.</p>
             </div>
           </li>
           <li>
             <div class="skill-title">4. 二进制补码 / Two's Complement</div>
             <div class="skill-details">
-              <p>• <b>用途</b>: 表示负数，范围-128到+127</p>
-              <p class="en">Purpose: Represent negative numbers, range -128 to +127</p>
-              <p>• <b>MSB</b>: 作为符号位，权重为-128</p>
-              <p class="en">MSB: Acts as sign bit, weight is -128</p>
+              <p>8 位补码的最高位权重为 −128。最高位为 0 表示零或正数，为 1 表示负数。</p>
+              <p class="en">In 8-bit two's complement the MSB has weight −128. An MSB of 0 means zero or positive. An MSB of 1 means negative.</p>
+              <p><b>11110110₂</b> = −128 + 64 + 32 + 16 + 4 + 2 = <b>−10</b></p>
             </div>
           </li>
         </ul>
@@ -333,8 +325,8 @@
           <table>
             <thead>
               <tr>
-                <th>概念/Concept</th>
-                <th>正常二进制/Normal Binary</th>
+                <th>8 位 / 8-bit</th>
+                <th>无符号 / Unsigned</th>
                 <th>补码/Two's Complement</th>
               </tr>
             </thead>

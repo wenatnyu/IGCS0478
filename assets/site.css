@@ -1,0 +1,152 @@
+/* Shared, independent of the chapter and presentation stylesheets. */
+.site-head *,.site-dialog * {box-sizing:border-box}
+.site-head,.site-dialog {color:#192036;font:15px/1.5 system-ui,-apple-system,"PingFang SC",sans-serif;letter-spacing:normal;text-align:left}
+.site-head {background:#fff;border-bottom:1px solid #e1e5ed;position:relative;z-index:10}
+.site-inner {width:min(1180px,92%);min-height:62px;margin:auto;display:flex;align-items:center;gap:clamp(22px,4.2vw,66px)}
+.site-inner a,.site-dialog a {text-decoration:none;color:inherit}
+.site-inner .site-logo {font-size:19px;letter-spacing:-.055em;display:flex;align-items:center;flex-shrink:0;font-weight:780;color:#151c33}
+.site-logo span {font-weight:490}
+.site-logo svg {width:31px;height:31px;margin-right:10px}
+#site-links {display:flex;gap:clamp(14px,2.4vw,35px);align-self:stretch;align-items:stretch}
+#site-links a {font-size:14px;display:flex;align-items:center;color:#546077;font-weight:530;white-space:nowrap;border-bottom:2px solid transparent;padding-top:2px}
+#site-links a[aria-current],#site-links a:hover {color:#324cca;border-color:currentColor}
+.site-inner button,.site-dialog button {cursor:pointer;appearance:none;display:flex;align-items:center;justify-content:center;padding:7px 10px;min-height:34px;gap:8px;color:#58667e;background:#f7f8fb;font:500 13px/1.4 system-ui;box-shadow:none;border:1px solid #e0e4eb;border-radius:7px;white-space:nowrap}
+.site-inner .site-search {margin-left:auto}
+.site-inner .class-lock {margin-left:-25px;padding:0;background:none}
+.class-lock button {background:white;font-size:12px;color:#55637b}
+.site-inner button:hover,.site-dialog button:hover {background:#f1f4ff;color:#304bc2;border-color:#b5c2f7}
+.site-inner button svg {width:17px;height:17px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-width:1.75}
+.site-search kbd {display:inline-block;margin-left:26px;background:white;border:1px solid #dee2ec;border-radius:4px;line-height:18px;width:19px;font-size:12px}
+.site-inner .site-menu {display:none}
+.site-inner :focus-visible {outline:3px solid #c2791f;outline-offset:3px}
+.site-dialog {margin:9vh auto 0;background:white;border-radius:14px;border:1px solid #dbdfeb;padding:0;width:min(92vw,600px);box-shadow:0 30px 100px #0b132838;max-height:78dvh}
+.site-dialog::backdrop {background:#18223e59;backdrop-filter:blur(3px)}
+body:has(.site-dialog[open]) {overflow:hidden}
+.site-dialog>div {display:flex;gap:8px;align-items:center;padding:14px;border-bottom:1px solid #dfe3ed}
+.site-dialog input[type=search] {appearance:auto;max-width:none;margin:0;flex:1;width:100%;min-width:0;background:white;color:#141b31;border:none;outline:none;padding:6px;font:500 17px/1.4 system-ui}
+.site-dialog p {font:500 13px/1.5 system-ui;color:#647085;margin:12px 20px 6px}
+.site-dialog nav {display:block;overflow:auto;max-height:min(54dvh,max(86px,78dvh - 170px));padding:3px 10px 10px;overscroll-behavior:contain}
+.site-dialog nav a {display:flex;gap:12px;align-items:center;min-height:42px;padding:9px 10px;border-radius:6px;font-size:15px;font-weight:530;overflow-wrap:anywhere}
+.site-dialog a span {color:#5e6b82;font-size:12px;min-width:92px}
+.site-dialog nav a:focus,.site-dialog nav a:hover,.site-dialog:has(input:focus) nav a:first-child {background:#eef1ff;color:#2845bf;outline:none}
+.site-dialog .question-search[hidden] {display:none}
+.site-dialog .question-search:not([hidden]) {display:block;padding:12px 20px;border-top:1px solid #e0e4eb;color:#304bc2;font-size:14px;font-weight:550}
+.site-dialog .question-search:is(:focus,:hover) {background:#eef1ff}
+body.has-site>header:has(.head),body.presentation .site-head,body.fullscreen-lesson .site-head,body.lab-focus .site-head {display:none}
+@media(max-width:1060px) {
+ .site-inner {gap:22px}.site-inner .class-lock {margin-left:-12px}
+ .site-search kbd {display:none}
+}
+@media(max-width:940px) {
+ .site-search span {display:none}
+}
+@media(max-width:790px) {
+ .site-inner {min-height:53px;gap:10px;flex-wrap:wrap;padding:7px 0}
+ .site-inner .site-menu {display:flex}
+ #site-links {display:none;order:10;flex-basis:100%;gap:0;align-items:center}
+ #site-links a {padding:11px 4px;font-size:14px}
+ .expanded #site-links {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .site-inner .site-logo {font-size:17px}
+ .site-logo svg {width:27px;height:27px;margin-right:7px}
+ .site-inner .class-lock {margin:0}
+ .site-inner button {padding:8px;min-height:38px}
+ .site-inner .class-lock button {font-size:11px}
+}
+@media(max-width:390px) {
+ .site-inner {gap:5px;width:94%}
+ .site-inner .site-logo {font-size:16px}
+ .site-inner .class-lock button {padding:5px}
+ .site-dialog nav a {font-size:14px}.site-dialog a span {min-width:72px}
+}
+@media print {.site-head,.site-dialog,.class-lock {display:none!important}}
+/* Keep continuation labels in the reserved A4 margin, outside answer space. */
+@page assessment {
+ @top-left {
+  content:var(--assessment-title, "Paper 2 · Topics 7–10") "   ·   Page " counter(page) " of " counter(pages);
+  font:600 9pt Arial,sans-serif; color:#324056;
+ }
+ @top-right {
+  content:"Name   ______________________________";
+  font:9pt Arial,sans-serif; color:#324056;
+ }
+}
+@page assessment:first {
+ @top-left {content:none}
+ @top-right {content:none}
+}
+/* Mark scheme corrections stay next to the download in hubs and tables. */
+body .answer-note {
+  display:flex; align-items:baseline; gap:2px 11px; flex-wrap:wrap;
+  margin-top:3px; font:500 12.5px/1.5 system-ui,sans-serif; color:#804505;
+}
+.answer-note b {font-weight:640}
+[data-coverage-index] .exam-set {display:flex;flex-wrap:wrap;gap:3px 10px;align-items:center;font-size:13px}
+[data-coverage-index] .exam-set strong {font-weight:500;color:#56637a;font-size:12px}
+[data-coverage-index] .exam-set .lesson-set {font-weight:640;white-space:nowrap;text-decoration:none;color:#2847b9;background:#edf1ff;border-radius:5px;padding:3px 7px}
+[data-coverage-index] .lesson-set:hover {text-decoration:underline}
+[data-coverage-index] .exam-set>span {flex:1 0 100%}
+[data-coverage-index] .table-wrap {max-width:100%}
+[data-bank-summary],[data-bank-note] {font-size:13px;line-height:1.65}
+#query-lab .sql-syntax {margin:10px 0;padding:0;border:0;background:transparent;font-size:14px}
+#query-lab .sql-syntax summary {cursor:pointer;color:#354cbc;font-size:14px;font-weight:580}
+#query-lab .sql-syntax dl {display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 12px;line-height:1.5}
+#query-lab .sql-syntax dt {font:600 13px/1.6 ui-monospace,monospace}
+#query-lab .sql-syntax dd {margin:0}
+#query-lab .sql-syntax pre {font:13px/1.55 ui-monospace,monospace;background:#edf2f9;color:#243655;padding:10px 12px;border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere}
+#sql-info {overflow-wrap:anywhere}
+#sql-text[aria-invalid=true] {outline:2px solid #c75437;outline-offset:2px}
+@media print {#query-lab .sql-syntax {display:none}}
+.answer-note a {color:#3048a8; text-decoration:underline; text-decoration-color:#b9c5e8; text-underline-offset:3px}
+.answer-note a:hover {text-decoration-color:currentColor}
+.downloads:has(.answer-note) {align-items:baseline; row-gap:4px}
+.downloads .answer-note {margin-top:0}
+a[data-icon]:has(> .use-notice) {
+  display:inline-block;vertical-align:top;max-width:100%;white-space:normal
+}
+a[data-icon] .use-notice {
+  display:block;font:500 12px/1.45 system-ui,sans-serif;letter-spacing:0;
+  margin-top:2px;color:#52627a;white-space:normal;overflow-wrap:anywhere
+}
+.btn[data-icon]:not(.secondary) .use-notice {color:inherit}
+.btn-container:has(.use-notice),.controls:has(.use-notice),.downloads:has(.use-notice) {align-items:flex-start}
+@media print {a[data-icon] .use-notice {color:#222}}
+/* Reading, quiz and resource pages keep their existing print and slide layouts. */
+@media screen {
+ body.has-site:not(.presentation,.fullscreen-lesson):has(>header:not(.topic-head)>.wrap:not(.head)) {
+   color:#192036;background:#f7f8fa;font:16px/1.6 system-ui,-apple-system,"PingFang SC",sans-serif;
+   --accent:#344ed0;--pale:#eef1ff;--ink:#192036;--line:#dfe4ed;--muted:#56637a
+ }
+ body.has-site:not(.presentation,.fullscreen-lesson)>header:not(.topic-head):has(.wrap:not(.head)) {
+   background:none;border-bottom:1px solid #dfe4ed;color:#192036;padding:20px 0
+ }
+ .has-site header>.wrap:not(.head) :is(a,.nav a,.nav button,.home) {font-size:14px;font-weight:540;color:#344ed0;text-decoration:none}
+ .has-site header>.wrap:not(.head) a:hover {text-decoration:underline}
+ .has-site header>.wrap:not(.head) h1 {font:700 clamp(26px,3.2vw,37px)/1.18 system-ui;letter-spacing:-.04em;margin:6px 0}
+ .has-site header>.wrap:not(.head) p,.has-site header .meta {font-size:15px;margin:0;color:#53617a}
+ .has-site header>.wrap:not(.head) .eyebrow {font-size:12px;letter-spacing:.08em;color:#54647e;font-weight:560}
+ .has-site header .home+.eyebrow {display:inline-block;padding-left:14px}
+ .has-site header .nav {margin-bottom:8px}
+ .has-site header .nav #print {background:white;border-color:#d5dce9}
+ .has-site header .nav :focus-visible {outline-color:#d88612}
+ .has-site .tabs {gap:6px;padding:15px 0}
+ .has-site .tabs a {font-size:14px;padding:8px 12px;font-weight:540}
+ .has-site :is(.tabs a[aria-current],.wrap .button,.wrap button.primary) {background:#344ed0;border-color:#344ed0;color:white}
+ .has-site main.wrap :is(.card,.panel,.question-card,.library-chapter,.start-panel) {box-shadow:none;border-color:#dfe4ed;border-radius:11px}
+ .has-site:not(.presentation,.fullscreen-lesson) main.wrap :is(.panel,.card,.reading,.library-chapter) {overflow-wrap:anywhere}
+ .has-site main.wrap>.panel:first-child {margin-top:19px}
+ .has-site main.wrap .panel h2:first-child {margin-top:0;font-size:22px;letter-spacing:-.025em}
+ .has-site main.wrap .panel p {margin:10px 0}
+ .has-site main.wrap .controls[data-chapter-actions] {display:flex;flex-wrap:wrap;gap:6px}
+ .has-site [data-chapter-actions] a {font-size:13px;font-weight:530;background:#f4f6fb;border:1px solid #e1e5ee;border-radius:7px;padding:7px 10px;text-decoration:none}
+ .has-site [data-chapter-actions] a:hover {border-color:#344ed0}
+ .has-site #room {--accent:#344ed0;--soft:#e6eaff;--tint:#f4f6ff;--edge:#c7d0f6;--strong:#1e2a4c}
+ .has-site #room.second {--accent:#06766d;--soft:#dcf3ed;--tint:#f1faf7;--edge:#aed7cb}
+ .has-site .skip:focus {z-index:20}
+}
+@media screen and (max-width:600px) {
+ .has-site header>.wrap:not(.head) .home+.eyebrow {display:block;padding:0;margin-top:5px;font-size:11px}
+ .has-site header .nav {gap:5px}
+ .has-site header>.wrap:not(.head) .nav :is(a,button) {font-size:13px}
+ .has-site main.wrap .panel {padding:15px}
+ .has-site .tabs a {padding:8px;flex-basis:auto}
+}

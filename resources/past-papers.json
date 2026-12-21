@@ -1,105 +1,1534 @@
 {
   "pairs": [
     {
-      "year": 2025,
-      "session": "October/November",
+      "year": 2026,
+      "session": "May/June",
+      "paper": "11",
+      "series": "s26",
+      "qp": "resources/past-papers/0478_s26_qp_11.pdf",
+      "ms": "resources/past-papers/0478_s26_ms_11.pdf"
+    },
+    {
+      "year": 2026,
+      "session": "May/June",
+      "paper": "12",
+      "series": "s26",
+      "qp": "resources/past-papers/0478_s26_qp_12.pdf",
+      "ms": "resources/past-papers/0478_s26_ms_12.pdf"
+    },
+    {
+      "year": 2026,
+      "session": "May/June",
+      "paper": "13",
+      "series": "s26",
+      "qp": "resources/past-papers/0478_s26_qp_13.pdf",
+      "ms": "resources/past-papers/0478_s26_ms_13.pdf"
+    },
+    {
+      "year": 2026,
+      "session": "May/June",
+      "paper": "21",
+      "series": "s26",
+      "qp": "resources/past-papers/0478_s26_qp_21.pdf",
+      "ms": "resources/past-papers/0478_s26_ms_21.pdf",
+      "scenario": {
+        "question": 12,
+        "topic": "Monthly sunshine",
+        "qpPages": [
+          12,
+          14
+        ],
+        "status": "paired",
+        "msPages": [
+          15,
+          20
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "session": "May/June",
+      "paper": "22",
+      "series": "s26",
+      "qp": "resources/past-papers/0478_s26_qp_22.pdf",
+      "ms": "resources/past-papers/0478_s26_ms_22.pdf",
+      "scenario": {
+        "question": 10,
+        "topic": "Annual rainfall",
+        "qpPages": [
+          14,
+          16
+        ],
+        "status": "paired",
+        "msPages": [
+          19,
+          24
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "session": "May/June",
       "paper": "23",
-      "qp": "resources/past-papers/0478_w25_qp_23.pdf",
-      "ms": "resources/past-papers/0478_w25_ms_23.pdf"
+      "series": "s26",
+      "qp": "resources/past-papers/0478_s26_qp_23.pdf",
+      "ms": "resources/past-papers/0478_s26_ms_23.pdf",
+      "scenario": {
+        "question": 10,
+        "topic": "River pollution",
+        "qpPages": [
+          12,
+          14
+        ],
+        "status": "paired",
+        "msPages": [
+          17,
+          22
+        ]
+      }
+    },
+    {
+      "year": 2026,
+      "session": "February/March",
+      "paper": "12",
+      "series": "m26",
+      "qp": "resources/past-papers/0478_m26_qp_12.pdf",
+      "ms": "resources/past-papers/0478_m26_ms_12.pdf"
+    },
+    {
+      "year": 2026,
+      "session": "February/March",
+      "paper": "22",
+      "series": "m26",
+      "qp": "resources/past-papers/0478_m26_qp_22.pdf",
+      "ms": "resources/past-papers/0478_m26_ms_22.pdf",
+      "scenario": {
+        "question": 9,
+        "topic": "Class survey voting",
+        "qpPages": [
+          14,
+          16
+        ],
+        "status": "paired",
+        "msPages": [
+          18,
+          24
+        ]
+      }
     },
     {
       "year": 2025,
       "session": "October/November",
-      "paper": "22",
-      "qp": "resources/past-papers/0478_w25_qp_22.pdf",
-      "ms": "resources/past-papers/0478_w25_ms_22.pdf"
+      "paper": "11",
+      "series": "w25",
+      "sourcePages": {
+        "qp": [
+          605,
+          616
+        ],
+        "ms": [
+          617,
+          630
+        ]
+      },
+      "qp": "resources/past-papers/0478_w25_qp_11.pdf",
+      "ms": "resources/past-papers/0478_w25_ms_11.pdf"
+    },
+    {
+      "year": 2025,
+      "session": "October/November",
+      "paper": "12",
+      "series": "w25",
+      "sourcePages": {
+        "qp": [
+          631,
+          642
+        ],
+        "ms": [
+          643,
+          655
+        ]
+      },
+      "qp": "resources/past-papers/0478_w25_qp_12.pdf",
+      "ms": "resources/past-papers/0478_w25_ms_12.pdf"
+    },
+    {
+      "year": 2025,
+      "session": "October/November",
+      "paper": "13",
+      "series": "w25",
+      "sourcePages": {
+        "qp": [
+          656,
+          667
+        ],
+        "ms": [
+          668,
+          677
+        ]
+      },
+      "qp": "resources/past-papers/0478_w25_qp_13.pdf",
+      "ms": "resources/past-papers/0478_w25_ms_13.pdf"
+    },
+    {
+      "year": 2025,
+      "session": "May/June",
+      "paper": "11",
+      "series": "s25",
+      "sourcePages": {
+        "qp": [
+          526,
+          537
+        ],
+        "ms": [
+          538,
+          550
+        ]
+      },
+      "qp": "resources/past-papers/0478_s25_qp_11.pdf",
+      "ms": "resources/past-papers/0478_s25_ms_11.pdf"
+    },
+    {
+      "year": 2025,
+      "session": "May/June",
+      "paper": "12",
+      "series": "s25",
+      "sourcePages": {
+        "qp": [
+          551,
+          562
+        ],
+        "ms": [
+          563,
+          577
+        ]
+      },
+      "qp": "resources/past-papers/0478_s25_qp_12.pdf",
+      "ms": "resources/past-papers/0478_s25_ms_12.pdf"
+    },
+    {
+      "year": 2025,
+      "session": "May/June",
+      "paper": "13",
+      "series": "s25",
+      "sourcePages": {
+        "qp": [
+          578,
+          589
+        ],
+        "ms": [
+          590,
+          604
+        ]
+      },
+      "qp": "resources/past-papers/0478_s25_qp_13.pdf",
+      "ms": "resources/past-papers/0478_s25_ms_13.pdf"
+    },
+    {
+      "year": 2025,
+      "session": "February/March",
+      "paper": "12",
+      "series": "m25",
+      "sourcePages": {
+        "qp": [
+          505,
+          516
+        ],
+        "ms": [
+          517,
+          525
+        ]
+      },
+      "qp": "resources/past-papers/0478_m25_qp_12.pdf",
+      "ms": "resources/past-papers/0478_m25_ms_12.pdf"
+    },
+    {
+      "year": 2024,
+      "session": "October/November",
+      "paper": "11",
+      "series": "w24",
+      "sourcePages": {
+        "qp": [
+          437,
+          448
+        ],
+        "ms": [
+          449,
+          461
+        ]
+      },
+      "qp": "resources/past-papers/0478_w24_qp_11.pdf",
+      "ms": "resources/past-papers/0478_w24_ms_11.pdf"
+    },
+    {
+      "year": 2024,
+      "session": "October/November",
+      "paper": "12",
+      "series": "w24",
+      "sourcePages": {
+        "qp": [
+          462,
+          473
+        ],
+        "ms": [
+          474,
+          484
+        ]
+      },
+      "qp": "resources/past-papers/0478_w24_qp_12.pdf",
+      "ms": "resources/past-papers/0478_w24_ms_12.pdf"
+    },
+    {
+      "year": 2024,
+      "session": "October/November",
+      "paper": "13",
+      "series": "w24",
+      "sourcePages": {
+        "qp": [
+          485,
+          496
+        ],
+        "ms": [
+          497,
+          504
+        ]
+      },
+      "qp": "resources/past-papers/0478_w24_qp_13.pdf",
+      "ms": "resources/past-papers/0478_w24_ms_13.pdf"
+    },
+    {
+      "year": 2024,
+      "session": "May/June",
+      "paper": "11",
+      "series": "s24",
+      "sourcePages": {
+        "qp": [
+          366,
+          377
+        ],
+        "ms": [
+          378,
+          389
+        ]
+      },
+      "qp": "resources/past-papers/0478_s24_qp_11.pdf",
+      "ms": "resources/past-papers/0478_s24_ms_11.pdf"
+    },
+    {
+      "year": 2024,
+      "session": "May/June",
+      "paper": "12",
+      "series": "s24",
+      "sourcePages": {
+        "qp": [
+          390,
+          401
+        ],
+        "ms": [
+          402,
+          413
+        ]
+      },
+      "qp": "resources/past-papers/0478_s24_qp_12.pdf",
+      "ms": "resources/past-papers/0478_s24_ms_12.pdf"
+    },
+    {
+      "year": 2024,
+      "session": "May/June",
+      "paper": "13",
+      "series": "s24",
+      "sourcePages": {
+        "qp": [
+          414,
+          425
+        ],
+        "ms": [
+          426,
+          436
+        ]
+      },
+      "qp": "resources/past-papers/0478_s24_qp_13.pdf",
+      "ms": "resources/past-papers/0478_s24_ms_13.pdf"
+    },
+    {
+      "year": 2024,
+      "session": "February/March",
+      "paper": "12",
+      "series": "m24",
+      "sourcePages": {
+        "qp": [
+          337,
+          352
+        ],
+        "ms": [
+          353,
+          365
+        ]
+      },
+      "qp": "resources/past-papers/0478_m24_qp_12.pdf",
+      "ms": "resources/past-papers/0478_m24_ms_12.pdf"
+    },
+    {
+      "year": 2023,
+      "session": "October/November",
+      "paper": "11",
+      "series": "w23",
+      "sourcePages": {
+        "qp": [
+          272,
+          283
+        ],
+        "ms": [
+          284,
+          293
+        ]
+      },
+      "qp": "resources/past-papers/0478_w23_qp_11.pdf",
+      "ms": "resources/past-papers/0478_w23_ms_11.pdf"
+    },
+    {
+      "year": 2023,
+      "session": "October/November",
+      "paper": "12",
+      "series": "w23",
+      "sourcePages": {
+        "qp": [
+          294,
+          305
+        ],
+        "ms": [
+          306,
+          315
+        ]
+      },
+      "qp": "resources/past-papers/0478_w23_qp_12.pdf",
+      "ms": "resources/past-papers/0478_w23_ms_12.pdf"
+    },
+    {
+      "year": 2023,
+      "session": "October/November",
+      "paper": "13",
+      "series": "w23",
+      "sourcePages": {
+        "qp": [
+          316,
+          327
+        ],
+        "ms": [
+          328,
+          336
+        ]
+      },
+      "qp": "resources/past-papers/0478_w23_qp_13.pdf",
+      "ms": "resources/past-papers/0478_w23_ms_13.pdf"
+    },
+    {
+      "year": 2023,
+      "session": "May/June",
+      "paper": "11",
+      "series": "s23",
+      "sourcePages": {
+        "qp": [
+          206,
+          217
+        ],
+        "ms": [
+          218,
+          227
+        ]
+      },
+      "qp": "resources/past-papers/0478_s23_qp_11.pdf",
+      "ms": "resources/past-papers/0478_s23_ms_11.pdf"
+    },
+    {
+      "year": 2023,
+      "session": "May/June",
+      "paper": "12",
+      "series": "s23",
+      "sourcePages": {
+        "qp": [
+          228,
+          239
+        ],
+        "ms": [
+          240,
+          249
+        ]
+      },
+      "qp": "resources/past-papers/0478_s23_qp_12.pdf",
+      "ms": "resources/past-papers/0478_s23_ms_12.pdf"
+    },
+    {
+      "year": 2023,
+      "session": "May/June",
+      "paper": "13",
+      "series": "s23",
+      "sourcePages": {
+        "qp": [
+          250,
+          261
+        ],
+        "ms": [
+          262,
+          271
+        ]
+      },
+      "qp": "resources/past-papers/0478_s23_qp_13.pdf",
+      "ms": "resources/past-papers/0478_s23_ms_13.pdf"
+    },
+    {
+      "year": 2023,
+      "session": "February/March",
+      "paper": "12",
+      "series": "m23",
+      "sourcePages": {
+        "qp": [
+          180,
+          195
+        ],
+        "ms": [
+          196,
+          205
+        ]
+      },
+      "qp": "resources/past-papers/0478_m23_qp_12.pdf",
+      "ms": "resources/past-papers/0478_m23_ms_12.pdf"
     },
     {
       "year": 2025,
       "session": "October/November",
       "paper": "21",
+      "series": "w25",
+      "sourcePages": {
+        "qp": [
+          772,
+          791
+        ],
+        "ms": [
+          792,
+          813
+        ]
+      },
       "qp": "resources/past-papers/0478_w25_qp_21.pdf",
-      "ms": "resources/past-papers/0478_w25_ms_21.pdf"
+      "ms": "resources/past-papers/0478_w25_ms_21.pdf",
+      "scenario": {
+        "question": 11,
+        "topic": "Archery scores",
+        "qpPages": [
+          14,
+          17
+        ],
+        "status": "paired",
+        "msPages": [
+          18,
+          22
+        ]
+      }
     },
     {
       "year": 2025,
-      "session": "May/June",
-      "paper": "23",
-      "qp": "resources/past-papers/0478_s25_qp_23.pdf",
-      "ms": "resources/past-papers/0478_s25_ms_23.pdf"
-    },
-    {
-      "year": 2025,
-      "session": "May/June",
+      "session": "October/November",
       "paper": "22",
-      "qp": "resources/past-papers/0478_s25_qp_22.pdf",
-      "ms": "resources/past-papers/0478_s25_ms_22.pdf"
+      "series": "w25",
+      "sourcePages": {
+        "qp": [
+          814,
+          829
+        ],
+        "ms": [
+          830,
+          850
+        ]
+      },
+      "qp": "resources/past-papers/0478_w25_qp_22.pdf",
+      "ms": "resources/past-papers/0478_w25_ms_22.pdf",
+      "scenario": {
+        "question": 8,
+        "topic": "Random number frequencies",
+        "qpPages": [
+          12,
+          14
+        ],
+        "status": "paired",
+        "msPages": [
+          17,
+          21
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "session": "October/November",
+      "paper": "23",
+      "series": "w25",
+      "sourcePages": {
+        "qp": [
+          851,
+          866
+        ],
+        "ms": [
+          867,
+          888
+        ]
+      },
+      "qp": "resources/past-papers/0478_w25_qp_23.pdf",
+      "ms": "resources/past-papers/0478_w25_ms_23.pdf",
+      "scenario": {
+        "question": 10,
+        "topic": "Two-player number game",
+        "qpPages": [
+          12,
+          15
+        ],
+        "status": "paired",
+        "msPages": [
+          16,
+          21
+        ]
+      }
     },
     {
       "year": 2025,
       "session": "May/June",
       "paper": "21",
+      "series": "s25",
+      "sourcePages": {
+        "qp": [
+          669,
+          684
+        ],
+        "ms": [
+          685,
+          703
+        ]
+      },
       "qp": "resources/past-papers/0478_s25_qp_21.pdf",
-      "ms": "resources/past-papers/0478_s25_ms_21.pdf"
+      "ms": "resources/past-papers/0478_s25_ms_21.pdf",
+      "scenario": {
+        "question": 11,
+        "topic": "Tournament medallists",
+        "qpPages": [
+          12,
+          14
+        ],
+        "status": "paired",
+        "msPages": [
+          15,
+          19
+        ]
+      }
     },
     {
-      "year": 2023,
-      "session": "October/November",
+      "year": 2025,
+      "session": "May/June",
+      "paper": "22",
+      "series": "s25",
+      "sourcePages": {
+        "qp": [
+          704,
+          719
+        ],
+        "ms": [
+          720,
+          732
+        ]
+      },
+      "qp": "resources/past-papers/0478_s25_qp_22.pdf",
+      "ms": "resources/past-papers/0478_s25_ms_22.pdf",
+      "scenario": {
+        "question": 10,
+        "topic": "Volume calculations",
+        "qpPages": [
+          14,
+          16
+        ],
+        "status": "withdrawn",
+        "msPages": [
+          13,
+          13
+        ]
+      }
+    },
+    {
+      "year": 2025,
+      "session": "May/June",
       "paper": "23",
-      "qp": "resources/past-papers/0478_w23_qp_23.pdf",
-      "ms": "resources/past-papers/0478_w23_ms_23.pdf"
+      "series": "s25",
+      "sourcePages": {
+        "qp": [
+          733,
+          748
+        ],
+        "ms": [
+          749,
+          771
+        ]
+      },
+      "qp": "resources/past-papers/0478_s25_qp_23.pdf",
+      "ms": "resources/past-papers/0478_s25_ms_23.pdf",
+      "scenario": {
+        "question": 8,
+        "topic": "Video library search",
+        "qpPages": [
+          12,
+          14
+        ],
+        "status": "paired",
+        "msPages": [
+          18,
+          23
+        ]
+      }
     },
     {
-      "year": 2023,
+      "year": 2025,
+      "session": "February/March",
+      "paper": "22",
+      "series": "m25",
+      "sourcePages": {
+        "qp": [
+          632,
+          647
+        ],
+        "ms": [
+          648,
+          668
+        ]
+      },
+      "qp": "resources/past-papers/0478_m25_qp_22.pdf",
+      "ms": "resources/past-papers/0478_m25_ms_22.pdf",
+      "scenario": {
+        "question": 10,
+        "topic": "Membership codes",
+        "qpPages": [
+          12,
+          14
+        ],
+        "status": "paired",
+        "msPages": [
+          17,
+          21
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "session": "October/November",
+      "paper": "21",
+      "series": "w24",
+      "sourcePages": {
+        "qp": [
+          540,
+          555
+        ],
+        "ms": [
+          556,
+          571
+        ]
+      },
+      "qp": "resources/past-papers/0478_w24_qp_21.pdf",
+      "ms": "resources/past-papers/0478_w24_ms_21.pdf",
+      "scenario": {
+        "question": 11,
+        "topic": "Running club results",
+        "qpPages": [
+          12,
+          14
+        ],
+        "status": "paired",
+        "msPages": [
+          12,
+          16
+        ]
+      }
+    },
+    {
+      "year": 2024,
       "session": "October/November",
       "paper": "22",
-      "qp": "resources/past-papers/0478_w23_qp_22.pdf",
-      "ms": "resources/past-papers/0478_w23_ms_22.pdf"
+      "series": "w24",
+      "sourcePages": {
+        "qp": [
+          572,
+          587
+        ],
+        "ms": [
+          588,
+          601
+        ]
+      },
+      "qp": "resources/past-papers/0478_w24_qp_22.pdf",
+      "ms": "resources/past-papers/0478_w24_ms_22.pdf",
+      "scenario": {
+        "question": 12,
+        "topic": "Room measurements",
+        "qpPages": [
+          12,
+          14
+        ],
+        "status": "paired",
+        "msPages": [
+          11,
+          14
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "session": "October/November",
+      "paper": "23",
+      "series": "w24",
+      "sourcePages": {
+        "qp": [
+          602,
+          617
+        ],
+        "ms": [
+          618,
+          631
+        ]
+      },
+      "qp": "resources/past-papers/0478_w24_qp_23.pdf",
+      "ms": "resources/past-papers/0478_w24_ms_23.pdf",
+      "scenario": {
+        "question": 12,
+        "topic": "Litter collection totals",
+        "qpPages": [
+          12,
+          14
+        ],
+        "status": "paired",
+        "msPages": [
+          11,
+          14
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "session": "May/June",
+      "paper": "21",
+      "series": "s24",
+      "sourcePages": {
+        "qp": [
+          440,
+          455
+        ],
+        "ms": [
+          456,
+          473
+        ]
+      },
+      "qp": "resources/past-papers/0478_s24_qp_21.pdf",
+      "ms": "resources/past-papers/0478_s24_ms_21.pdf",
+      "scenario": {
+        "question": 10,
+        "topic": "Cricket league points",
+        "qpPages": [
+          12,
+          14
+        ],
+        "status": "paired",
+        "msPages": [
+          14,
+          18
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "session": "May/June",
+      "paper": "22",
+      "series": "s24",
+      "sourcePages": {
+        "qp": [
+          474,
+          489
+        ],
+        "ms": [
+          490,
+          505
+        ]
+      },
+      "qp": "resources/past-papers/0478_s24_qp_22.pdf",
+      "ms": "resources/past-papers/0478_s24_ms_22.pdf",
+      "scenario": {
+        "question": 11,
+        "topic": "Hidden cell game",
+        "qpPages": [
+          12,
+          14
+        ],
+        "status": "paired",
+        "msPages": [
+          12,
+          16
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "session": "May/June",
+      "paper": "23",
+      "series": "s24",
+      "sourcePages": {
+        "qp": [
+          506,
+          521
+        ],
+        "ms": [
+          522,
+          539
+        ]
+      },
+      "qp": "resources/past-papers/0478_s24_qp_23.pdf",
+      "ms": "resources/past-papers/0478_s24_ms_23.pdf",
+      "scenario": {
+        "question": 9,
+        "topic": "Football league table",
+        "qpPages": [
+          12,
+          14
+        ],
+        "status": "paired",
+        "msPages": [
+          13,
+          18
+        ]
+      }
+    },
+    {
+      "year": 2024,
+      "session": "February/March",
+      "paper": "22",
+      "series": "m24",
+      "sourcePages": {
+        "qp": [
+          408,
+          423
+        ],
+        "ms": [
+          424,
+          439
+        ]
+      },
+      "qp": "resources/past-papers/0478_m24_qp_22.pdf",
+      "ms": "resources/past-papers/0478_m24_ms_22.pdf",
+      "scenario": {
+        "question": 11,
+        "topic": "Weekly screen time",
+        "qpPages": [
+          14,
+          16
+        ],
+        "status": "paired",
+        "msPages": [
+          13,
+          16
+        ]
+      }
     },
     {
       "year": 2023,
       "session": "October/November",
       "paper": "21",
+      "series": "w23",
+      "sourcePages": {
+        "qp": [
+          317,
+          332
+        ],
+        "ms": [
+          333,
+          345
+        ]
+      },
       "qp": "resources/past-papers/0478_w23_qp_21.pdf",
-      "ms": "resources/past-papers/0478_w23_ms_21.pdf"
+      "ms": "resources/past-papers/0478_w23_ms_21.pdf",
+      "scenario": {
+        "question": 10,
+        "topic": "Theatre bookings",
+        "qpPages": [
+          12,
+          14
+        ],
+        "status": "paired",
+        "msPages": [
+          10,
+          13
+        ]
+      }
     },
     {
       "year": 2023,
-      "session": "May/June",
-      "paper": "23",
-      "qp": "resources/past-papers/0478_s23_qp_23.pdf",
-      "ms": "resources/past-papers/0478_s23_ms_23.pdf"
-    },
-    {
-      "year": 2023,
-      "session": "May/June",
+      "session": "October/November",
       "paper": "22",
-      "qp": "resources/past-papers/0478_s23_qp_22.pdf",
-      "ms": "resources/past-papers/0478_s23_ms_22.pdf"
+      "series": "w23",
+      "sourcePages": {
+        "qp": [
+          346,
+          361
+        ],
+        "ms": [
+          362,
+          375
+        ]
+      },
+      "qp": "resources/past-papers/0478_w23_qp_22.pdf",
+      "ms": "resources/past-papers/0478_w23_ms_22.pdf",
+      "scenario": {
+        "question": 11,
+        "topic": "Wood flooring orders",
+        "qpPages": [
+          12,
+          14
+        ],
+        "status": "paired",
+        "msPages": [
+          10,
+          14
+        ]
+      }
+    },
+    {
+      "year": 2023,
+      "session": "October/November",
+      "paper": "23",
+      "series": "w23",
+      "sourcePages": {
+        "qp": [
+          376,
+          391
+        ],
+        "ms": [
+          392,
+          407
+        ]
+      },
+      "qp": "resources/past-papers/0478_w23_qp_23.pdf",
+      "ms": "resources/past-papers/0478_w23_ms_23.pdf",
+      "scenario": {
+        "question": 10,
+        "topic": "Weather station",
+        "qpPages": [
+          14,
+          16
+        ],
+        "status": "paired",
+        "msPages": [
+          12,
+          16
+        ]
+      }
     },
     {
       "year": 2023,
       "session": "May/June",
       "paper": "21",
+      "series": "s23",
+      "sourcePages": {
+        "qp": [
+          216,
+          231
+        ],
+        "ms": [
+          232,
+          249
+        ]
+      },
       "qp": "resources/past-papers/0478_s23_qp_21.pdf",
-      "ms": "resources/past-papers/0478_s23_ms_21.pdf"
+      "ms": "resources/past-papers/0478_s23_ms_21.pdf",
+      "scenario": {
+        "question": 11,
+        "topic": "Hourly temperature readings",
+        "qpPages": [
+          14,
+          16
+        ],
+        "status": "paired",
+        "msPages": [
+          14,
+          18
+        ]
+      }
+    },
+    {
+      "year": 2023,
+      "session": "May/June",
+      "paper": "22",
+      "series": "s23",
+      "sourcePages": {
+        "qp": [
+          250,
+          265
+        ],
+        "ms": [
+          266,
+          281
+        ]
+      },
+      "qp": "resources/past-papers/0478_s23_qp_22.pdf",
+      "ms": "resources/past-papers/0478_s23_ms_22.pdf",
+      "scenario": {
+        "question": 12,
+        "topic": "Bank account menu",
+        "qpPages": [
+          12,
+          14
+        ],
+        "status": "paired",
+        "msPages": [
+          12,
+          16
+        ]
+      }
+    },
+    {
+      "year": 2023,
+      "session": "May/June",
+      "paper": "23",
+      "series": "s23",
+      "sourcePages": {
+        "qp": [
+          282,
+          297
+        ],
+        "ms": [
+          298,
+          316
+        ]
+      },
+      "qp": "resources/past-papers/0478_s23_qp_23.pdf",
+      "ms": "resources/past-papers/0478_s23_ms_23.pdf",
+      "scenario": {
+        "question": 11,
+        "topic": "Contact directory",
+        "qpPages": [
+          12,
+          14
+        ],
+        "status": "paired",
+        "msPages": [
+          14,
+          19
+        ]
+      }
     },
     {
       "year": 2023,
       "session": "February/March",
       "paper": "22",
+      "series": "m23",
+      "sourcePages": {
+        "qp": [
+          184,
+          199
+        ],
+        "ms": [
+          200,
+          215
+        ]
+      },
       "qp": "resources/past-papers/0478_m23_qp_22.pdf",
-      "ms": "resources/past-papers/0478_m23_ms_22.pdf"
+      "ms": "resources/past-papers/0478_m23_ms_22.pdf",
+      "scenario": {
+        "question": 11,
+        "topic": "Sports league standings",
+        "qpPages": [
+          14,
+          16
+        ],
+        "status": "paired",
+        "msPages": [
+          12,
+          16
+        ]
+      }
     }
   ],
-  "incomplete": [
+  "incomplete": [],
+  "archive": [
     {
-      "session": "m24",
+      "year": 2022,
+      "session": "October/November",
+      "paper": "11",
+      "series": "w22",
+      "sourcePages": {
+        "qp": [
+          101,
+          112
+        ],
+        "ms": [
+          113,
+          127
+        ]
+      },
+      "qp": "resources/past-papers/0478_w22_qp_11.pdf",
+      "ms": "resources/past-papers/0478_w22_ms_11.pdf"
+    },
+    {
+      "year": 2022,
+      "session": "October/November",
+      "paper": "12",
+      "series": "w22",
+      "sourcePages": {
+        "qp": [
+          128,
+          139
+        ],
+        "ms": [
+          140,
+          152
+        ]
+      },
+      "qp": "resources/past-papers/0478_w22_qp_12.pdf",
+      "ms": "resources/past-papers/0478_w22_ms_12.pdf"
+    },
+    {
+      "year": 2022,
+      "session": "October/November",
+      "paper": "13",
+      "series": "w22",
+      "sourcePages": {
+        "qp": [
+          153,
+          164
+        ],
+        "ms": [
+          165,
+          179
+        ]
+      },
+      "qp": "resources/past-papers/0478_w22_qp_13.pdf",
+      "ms": "resources/past-papers/0478_w22_ms_13.pdf"
+    },
+    {
+      "year": 2022,
+      "session": "May/June",
+      "paper": "11",
+      "series": "s22",
+      "sourcePages": {
+        "qp": [
+          26,
+          37
+        ],
+        "ms": [
+          38,
+          50
+        ]
+      },
+      "qp": "resources/past-papers/0478_s22_qp_11.pdf",
+      "ms": "resources/past-papers/0478_s22_ms_11.pdf"
+    },
+    {
+      "year": 2022,
+      "session": "May/June",
+      "paper": "12",
+      "series": "s22",
+      "sourcePages": {
+        "qp": [
+          51,
+          62
+        ],
+        "ms": [
+          63,
+          75
+        ]
+      },
+      "qp": "resources/past-papers/0478_s22_qp_12.pdf",
+      "ms": "resources/past-papers/0478_s22_ms_12.pdf"
+    },
+    {
+      "year": 2022,
+      "session": "May/June",
+      "paper": "13",
+      "series": "s22",
+      "sourcePages": {
+        "qp": [
+          76,
+          87
+        ],
+        "ms": [
+          88,
+          100
+        ]
+      },
+      "qp": "resources/past-papers/0478_s22_qp_13.pdf",
+      "ms": "resources/past-papers/0478_s22_ms_13.pdf"
+    },
+    {
+      "year": 2022,
+      "session": "February/March",
+      "paper": "12",
+      "series": "m22",
+      "sourcePages": {
+        "qp": [
+          1,
+          12
+        ],
+        "ms": [
+          13,
+          25
+        ]
+      },
+      "qp": "resources/past-papers/0478_m22_qp_12.pdf",
+      "ms": "resources/past-papers/0478_m22_ms_12.pdf"
+    },
+    {
+      "year": 2022,
+      "session": "October/November",
+      "paper": "21",
+      "series": "w22",
+      "sourcePages": {
+        "qp": [
+          102,
+          117
+        ],
+        "ms": [
+          118,
+          126
+        ]
+      },
+      "qp": "resources/past-papers/0478_w22_qp_21.pdf",
+      "ms": "resources/past-papers/0478_w22_ms_21.pdf"
+    },
+    {
+      "year": 2022,
+      "session": "October/November",
       "paper": "22",
-      "available": [
-        "qp"
-      ]
+      "series": "w22",
+      "sourcePages": {
+        "qp": [
+          127,
+          142
+        ],
+        "ms": [
+          143,
+          157
+        ]
+      },
+      "qp": "resources/past-papers/0478_w22_qp_22.pdf",
+      "ms": "resources/past-papers/0478_w22_ms_22.pdf"
+    },
+    {
+      "year": 2022,
+      "session": "October/November",
+      "paper": "23",
+      "series": "w22",
+      "sourcePages": {
+        "qp": [
+          158,
+          173
+        ],
+        "ms": [
+          174,
+          183
+        ]
+      },
+      "qp": "resources/past-papers/0478_w22_qp_23.pdf",
+      "ms": "resources/past-papers/0478_w22_ms_23.pdf"
+    },
+    {
+      "year": 2022,
+      "session": "May/June",
+      "paper": "21",
+      "series": "s22",
+      "sourcePages": {
+        "qp": [
+          28,
+          39
+        ],
+        "ms": [
+          40,
+          52
+        ]
+      },
+      "qp": "resources/past-papers/0478_s22_qp_21.pdf",
+      "ms": "resources/past-papers/0478_s22_ms_21.pdf"
+    },
+    {
+      "year": 2022,
+      "session": "May/June",
+      "paper": "22",
+      "series": "s22",
+      "sourcePages": {
+        "qp": [
+          53,
+          64
+        ],
+        "ms": [
+          65,
+          76
+        ]
+      },
+      "qp": "resources/past-papers/0478_s22_qp_22.pdf",
+      "ms": "resources/past-papers/0478_s22_ms_22.pdf"
+    },
+    {
+      "year": 2022,
+      "session": "May/June",
+      "paper": "23",
+      "series": "s22",
+      "sourcePages": {
+        "qp": [
+          77,
+          88
+        ],
+        "ms": [
+          89,
+          101
+        ]
+      },
+      "qp": "resources/past-papers/0478_s22_qp_23.pdf",
+      "ms": "resources/past-papers/0478_s22_ms_23.pdf"
+    },
+    {
+      "year": 2022,
+      "session": "February/March",
+      "paper": "22",
+      "series": "m22",
+      "sourcePages": {
+        "qp": [
+          1,
+          16
+        ],
+        "ms": [
+          17,
+          27
+        ]
+      },
+      "qp": "resources/past-papers/0478_m22_qp_22.pdf",
+      "ms": "resources/past-papers/0478_m22_ms_22.pdf"
     }
   ],
-  "note": "Local supplied papers only; no claim of complete annual coverage or question-level deduplication."
+  "sources": {
+    "1": "CIE_0478_2022-2025_Paper1_QP_MS_合集.pdf",
+    "2": "CIE_0478_2022-2025_Paper2_QP_MS_合集.pdf"
+  },
+  "note": "Local classroom copies. Distribution rights have not been verified. Source pages refer to the original 2022–2025 compilations. Scenario pages refer to component files. Report pages point to the start of each question discussion. See catalog.json for 2026 file provenance. Exclude the 2022 archive from current-format counts.",
+  "reports": {
+    "s26": {
+      "path": "resources/past-papers/0478_s26_er.pdf",
+      "components": {
+        "11": {
+          "start": 2,
+          "questions": {
+            "1": 2,
+            "2": 2,
+            "3": 3,
+            "4": 4,
+            "5": 5,
+            "6": 5,
+            "7": 5,
+            "8": 6
+          }
+        },
+        "12": {
+          "start": 7,
+          "questions": {
+            "1": 7,
+            "2": 8,
+            "3": 8,
+            "4": 10,
+            "5": 10,
+            "6": 11,
+            "7": 11
+          }
+        },
+        "13": {
+          "start": 13,
+          "questions": {
+            "1": 13,
+            "2": 14,
+            "3": 14,
+            "4": 15,
+            "5": 15,
+            "6": 16,
+            "7": 16,
+            "8": 16
+          }
+        },
+        "21": {
+          "start": 18,
+          "questions": {
+            "1": 18,
+            "2": 18,
+            "3": 18,
+            "4": 19,
+            "5": 19,
+            "6": 19,
+            "7": 20,
+            "8": 20,
+            "9": 20,
+            "10": 21,
+            "11": 21,
+            "12": 21
+          }
+        },
+        "22": {
+          "start": 22,
+          "questions": {
+            "1": 22,
+            "2": 22,
+            "3": 22,
+            "4": 23,
+            "5": 23,
+            "6": 24,
+            "7": 24,
+            "8": 24,
+            "9": 25,
+            "10": 25
+          }
+        },
+        "23": {
+          "start": 27,
+          "questions": {
+            "1": 27,
+            "2": 27,
+            "3": 27,
+            "4": 28,
+            "5": 29,
+            "6": 29,
+            "7": 29,
+            "8": 30,
+            "9": 30,
+            "10": 30
+          }
+        }
+      }
+    },
+    "m26": {
+      "path": "resources/past-papers/0478_m26_er.pdf",
+      "components": {
+        "12": {
+          "start": 2,
+          "questions": {
+            "1": 2,
+            "2": 2,
+            "3": 3,
+            "4": 4,
+            "5": 4,
+            "6": 5,
+            "7": 6,
+            "8": 6,
+            "9": 7
+          }
+        },
+        "22": {
+          "start": 9,
+          "questions": {
+            "1": 9,
+            "2": 9,
+            "3": 10,
+            "4": 10,
+            "5": 10,
+            "6": 11,
+            "7": 11,
+            "8": 11,
+            "9": 12
+          }
+        }
+      }
+    }
+  }
 }

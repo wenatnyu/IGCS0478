@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Basic Storage Units</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap');
 
     body {
       margin: 0;
@@ -25,7 +24,7 @@
       display: flex;
       flex-direction: column;
       box-sizing: border-box;
-      padding: 40px;
+      padding: 24px 36px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
       overflow: hidden;
     }
@@ -34,7 +33,7 @@
       flex-shrink: 0;
       padding-bottom: 15px;
       border-bottom: 3px solid #005A9C;
-      margin-bottom: 25px;
+      margin-bottom: 16px;
     }
 
     .header h1 {
@@ -55,7 +54,7 @@
     .column {
       display: flex;
       flex-direction: column;
-      gap: 25px;
+      gap: 14px;
       animation: fadeInUp 0.8s ease-out forwards;
       opacity: 0;
     }
@@ -73,7 +72,7 @@
     .card {
       background-color: #ffffff;
       border-radius: 12px;
-      padding: 25px;
+      padding: 16px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
       border: 1px solid #e9ecef;
       display: flex;
@@ -88,7 +87,7 @@
       font-size: 24px;
       font-weight: 600;
       color: #004a99;
-      margin: 0 0 20px 0;
+      margin: 0 0 12px;
       padding-bottom: 10px;
       border-bottom: 1px solid #dee2e6;
     }
@@ -115,7 +114,7 @@
       font-size: 19px;
       font-weight: 700;
       color: #1a1a1a;
-      margin-bottom: 8px;
+      margin: 5px 0 8px;
     }
 
     .unit-details {
@@ -213,7 +212,7 @@
 <script src="../../assets/analytics-config.js" defer></script>
 <script src="../../assets/analytics.js" defer></script>
 </head>
-<body>
+<body data-project-steps>
 
   <div class="slide">
     <div class="header">
@@ -245,7 +244,7 @@
               <ul class="unit-details">
                 <li>8个位 / 8 bits <span class="small-text">(1 Byte = 8 Bits = 2 Nibbles)</span></li>
                 <li>可以表示0-255的数值 / Can represent values 0-255</li>
-                <li>一个字符的存储大小 / Storage size for one character</li>
+                <li>可存一个 ASCII 字符 / Holds one ASCII character</li>
               </ul>
             </li>
           </ul>
@@ -254,14 +253,15 @@
       <div class="column right">
         <div class="image-container">
           <img src="images/storage_pyramid.jpg" alt="Storage Units Pyramid Diagram">
+          <p style="margin: 8px 0 0; font-size: 15px; color: #334155">图中沿用旧名称。计算时左列用 kB、MB，右列用 KiB、MiB。</p>
         </div>
         <div class="card">
-          <h2>重要关系 & 应用 / Key Relationships & Applications</h2>
+          <h2>单位关系 / Key relationships</h2>
           <ul class="info-list">
              <li>1 Byte = 8 Bits, 1 Nibble = 4 Bits, 1 Byte = 2 Nibbles</li>
              <li>字节用于测量内存大小 / Byte is used to measure memory size</li>
              <li>一个ASCII字符 = 1 Byte / One ASCII character = 1 Byte</li>
-             <li>一个中文字符 (Unicode) = 2-4 Bytes / One Chinese character = 2-4 Bytes</li>
+             <li>UTF-8 中“中”占 3 字节 / “中” takes 3 bytes in UTF-8.</li>
           </ul>
         </div>
       </div>

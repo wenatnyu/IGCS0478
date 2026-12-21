@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Topic 8: Programming. IGCSE Computer Science revision, worked examples and practice."><title>Revision notes | Topic 8 | IGCS0478</title><link rel="stylesheet" href="../assets/paper2.css"><script src="../assets/paper2.js" defer></script><link rel="stylesheet" href="../assets/resource-icons.css">
+<html lang="en"><head><script src="../assets/classroom-access.js" data-protected></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Topic 8: Programming. IGCSE Computer Science revision, worked examples and practice."><title>Revision notes | Topic 8 | IGCS0478</title><link rel="stylesheet" href="../assets/paper2.css"><script src="../assets/paper2.js" defer></script><link rel="stylesheet" href="../assets/resource-icons.css">
 <link rel="stylesheet" href="../assets/analytics.css">
 <script src="../assets/analytics-config.js" defer></script>
 <script src="../assets/analytics.js" defer></script>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/course-directory.js" defer></script><script src="../assets/site.js" defer></script>
 </head>
 <body><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="home" href="../index.html">IGCS0478 · All topics</a><p class="eyebrow">Paper 2 · Topic 8</p>
 <h1>Programming</h1>
@@ -32,6 +34,8 @@
 <li><strong>Output:</strong>  Used to display information on a screen or print it on paper. An output statement can include a message to explain the result, and multiple parts can be separated by commas. </li>
 </ul>
 <h3 id="section-5">4. Core Programming Constructs</h3>
+<div class="note"><strong>Exam pseudocode and Python</strong><p>In pseudocode, assign with <code>Total ← Total + Mark</code> and test equality with <code>IF Count = 5 THEN</code>. Python writes the same operations as <code>total = total + mark</code> and <code>if count == 5:</code>.</p>
+<p>Use pseudocode for standard exam programming tasks. The 15-mark scenario also allows Python, Java or Visual Basic. Use one notation consistently.</p></div>
 <ul><li><strong>Sequence:</strong>  The exact order in which steps in a program are executed; an incorrect sequence can lead to logically incorrect results. </li>
 <li><strong>Selection:</strong>  Choosing different paths through a program depending on specific criteria. </li>
 <li><strong>IF Statements:</strong>  Used for single choices or alternatives (IF...THEN...ELSE...ENDIF). </li>
@@ -41,8 +45,8 @@
 <li><strong>Pre-condition loops:</strong>  The condition is tested before the loop starts. The number of repeats is unknown, and the loop may never be executed if the initial condition is false (e.g., WHILE...DO...ENDWHILE). </li>
 <li><strong>Post-condition loops:</strong>  The condition is tested at the end. The number of repeats is unknown, but the loop will always execute at least once (e.g., REPEAT...UNTIL). </li>
 <li><strong>Totalling and Counting:</strong> </li>
-<li><strong>Totalling:</strong>  Keeping a running total by adding values to a variable (e.g., Total = Total + Mark). </li>
-<li><strong>Counting:</strong>  Keeping track of the number of times an action is performed, usually incrementing by 1 (e.g., Count = Count + 1). </li>
+<li><strong>Totalling:</strong>  Keeping a running total by adding values to a variable (e.g., <code>Total ← Total + Mark</code>). </li>
+<li><strong>Counting:</strong>  Keeping track of the number of times an action is performed, usually incrementing by 1 (e.g., <code>Count ← Count + 1</code>). </li>
 <li><strong>String Handling:</strong> </li>
 <li><strong>LENGTH:</strong>  Finds the number of characters in a string. </li>
 <li><strong>SUBSTRING:</strong>  Extracts a part of a string.  (Format: SUBSTRING(identifier, start, length)) . </li>
@@ -51,7 +55,7 @@
 <li>(Note: The first character of a string can be at position zero or one depending on the language) . </li>
 </ul>
 <h3 id="section-6">5. Operators</h3>
-<ul><li><strong>Arithmetic Operators:</strong>  Addition (+), Subtraction (-), Multiplication (*), Division (/), Raised to the power of (^), Remainder division (MOD), and Integer division (DIV). </li>
+<ul><li><strong>Arithmetic Operators:</strong>  Addition (+), Subtraction (-), Multiplication (*), Division (/), Raised to the power of (^), remainder MOD(a, b), and integer division DIV(a, b). </li>
 <li><strong>Relational Operators:</strong>  Equal to (=), Less than (&lt;), Less than or equal to (&lt;=), Greater than (&gt;), Greater than or equal to (&gt;=), and Not equal to (&lt;&gt;). </li>
 <li><strong>Logical (Boolean) Operators:</strong>  AND (both true), OR (either true), and NOT (reverses truth value). </li>
 </ul>
@@ -68,8 +72,8 @@
 </ul>
 <h3 id="section-9">8. Library Routines</h3>
 <p>Library routines are built-in, fully tested routines that perform common tasks. You must be able to use: </p>
-<ul><li><strong>MOD:</strong>  Returns the remainder of a division. </li>
-<li><strong>DIV:</strong>  Returns the quotient (the whole number part) of a division. </li>
+<ul><li><strong>MOD(a, b)</strong> returns the remainder when a is divided by b. MOD(17, 5) = 2. </li>
+<li><strong>DIV(a, b)</strong> returns the whole-number quotient when a is divided by b. DIV(17, 5) = 3. </li>
 <li><strong>ROUND:</strong>  Returns a value rounded to a specified number of decimal places. </li>
 <li><strong>RANDOM:</strong>  Generates a random number. </li>
 </ul>
@@ -82,14 +86,14 @@
 <h2 id="section-11">8.2 Arrays </h2>
 <h3 id="section-12">1. Declaring and Using Arrays</h3>
 <ul><li>An array is a data structure containing several elements of the  <strong>same data type</strong> , uniformly accessible via an index. </li>
-<li><strong>1D Arrays (Lists):</strong>  A single-dimension list. When declaring it, you must state the name, the first and last index values, and the data type 37, 39.  (Note: The first index can be zero or one) . </li>
+<li><strong>1D Arrays (Lists):</strong>  A single-dimension list. When declaring it, you must state the name, the first and last index values, and the data type.  (Note: The first index can be zero or one) . </li>
 <li><strong>2D Arrays (Tables):</strong>  Data is arranged in rows and columns. When declaring it, you specify the index bounds for both rows and columns. </li>
 </ul>
 <h3 id="section-13">2. Reading and Writing Arrays using Iteration</h3>
 <ul><li>Arrays are populated and read using loop structures (iteration). A variable is used as the index to dynamically move through the array elements. </li>
 <li>For 2D arrays,  <strong>nested iteration</strong>  (a loop inside a loop) is required to track both the row and column coordinates. </li>
 </ul>
-<h2 id="section-14">8.3 File Handling </h2>
+<h2 id="section-14">8.3 File Handling </h2><a href="practice.html#files">Try four file traces →</a>
 <h3 id="section-15">1. Purpose of Storing Data in a File</h3>
 <ul><li>Any data stored in RAM is volatile and is lost when the computer is switched off. </li>
 <li>Storing data in a file ensures it is saved  <strong>permanently</strong>  to secondary storage so that it can be retrieved and used again by the same program or by other programs at a later date. </li>

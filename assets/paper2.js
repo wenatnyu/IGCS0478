@@ -1,61 +1,158 @@
 'use strict';
 
 const termSearch = document.getElementById('term-search');
-if (termSearch) {
-  const terms = [...document.querySelectorAll('.term')];
-  termSearch.addEventListener('input', () => {
-    const query = termSearch.value.trim().toLowerCase();
-    let count = 0;
-    for (const term of terms) {
-      term.hidden = !term.textContent.toLowerCase().includes(query);
-      if (!term.hidden) count++;
-    }
-    document.getElementById('term-count').textContent = `${count} of ${terms.length} terms`;
-  });
-  document.getElementById('expand-terms').addEventListener('click', () => {
-    terms.filter(term => !term.hidden).forEach(term => { term.open = true; });
-  });
-  document.getElementById('collapse-terms').addEventListener('click', () => {
-    terms.forEach(term => { term.open = false; });
-  });
-}
+if (termSearch) document.addEventListener('DOMContentLoaded', () => {
+  const {normal, compact, matches, loadCards} = window.CourseLookup;
+  const topic = location.pathname.match(/\/topic-(\d+)/)[1];
+  const extended = location.pathname.endsWith('keywords-extended.html');
+  const count = document.getElementById('term-count');
+  const initialCount = count.textContent;
+  const originals = [...document.querySelectorAll('details.term')];
+  const list = document.createElement('div');
+  originals[0].before(list);
+  list.append(...originals);
+  const aliases = new Map([
+    ['findingaminimumormaximum','findingminimummaximum'], ['findinganaverage','findingaverage'],
+    ['realnumber','real'], ['parameters','parameter'], ['structuredquerylanguagesql','sql'],
+    ['xoreor','xor'], ['eor','xor'], ['跟踪表','tracetable'], ['追踪表','tracetable'],
+    ['试运行','dryrun'], ['手动模拟执行','dryrun']
+  ]);
+  function key(value) {
+    const name = compact(value);
+    return aliases.get(name) || name;
+  }
 
-const quiz = document.getElementById('quiz');
-if (quiz) {
-  const score = document.getElementById('quiz-score');
-  const questions = [...quiz.querySelectorAll('fieldset')];
-  const clearFeedback = () => {
-    score.textContent = '';
-    for (const question of questions) {
-      const feedback = question.querySelector('.feedback');
-      feedback.hidden = true;
-      feedback.textContent = '';
+  // Keep the chapter wording and revision notes intact. Supplementary text comes
+  // from protected resources on the same site, never from the public directory.
+  const rows = new Map();
+  function add(title, text, source, original, translation) {
+    const id = key(title);
+    if (!rows.has(id)) {
+      const node = original || document.createElement('details');
+      if (!original) {
+        node.className = 'term panel';
+        const heading = document.createElement('summary');
+        heading.textContent = title;
+        const body = document.createElement('p');
+        body.textContent = text;
+        node.append(heading,body);
+      }
+      const mark = document.createElement('span');
+      mark.className = 'term-source';
+      mark.textContent = source;
+      rows.set(id, {node, mark, names:[], words:normal(text)});
+    }
+    const row = rows.get(id);
+    row.names.push(normal(title));
+    if (translation) {
+      row.names.push(normal(translation));
+      const zh = document.createElement('span');
+      zh.className = 'term-zh';
+      zh.lang = 'zh';
+      zh.textContent = translation;
+      row.mark.prepend(zh);
+      const card = document.createElement('a');
+      card.href = '../study.html?' + new URLSearchParams({topic, term:title});
+      card.textContent = 'Flashcard ↗';
+      row.card = card;
+    }
+    if (normal(text) !== row.words) {
+      const note = document.createElement('p');
+      note.className = 'term-note';
+      note.textContent = source + ' · ' + text;
+      row.notes ||= [];
+      row.notes.push({note, words:normal(text)});
+    }
+  }
+  const read = (terms, source, local) => {
+    for (const el of terms) {
+      const title = el.querySelector('summary').firstChild.textContent.trim();
+      const text = [...el.querySelectorAll('p')].map(p => p.textContent.trim()).join(' ');
+      add(title, text, source, local ? el : null);
     }
   };
-  quiz.addEventListener('submit', event => {
-    event.preventDefault();
-    let correct = 0;
-    let unanswered = 0;
-    for (const question of questions) {
-      const answer = question.querySelector('input:checked');
-      const feedback = question.querySelector('.feedback');
-      feedback.hidden = false;
-      if (!answer) {
-        unanswered++;
-        feedback.className = 'feedback bad';
-        feedback.textContent = 'Choose an answer for this question.';
-        continue;
+  read(originals, extended ? 'Extended' : 'Chapter', true);
+
+  let ready = false;
+  function render() {
+    const query = normal(termSearch.value);
+    const id = key(query);
+    const hits = [];
+    for (const [name,row] of rows) {
+      const {node,mark,card,names,words,notes} = row;
+      mark.remove();
+      card?.remove();
+      let rank = id === name || names.includes(query) ? 0 :
+        names.some(title => matches(title,query)) ? 1 : matches(words,query) ? 2 : 3;
+      for (const {note, words:extra} of notes || []) {
+        note.remove();
+        // If a definition is the sole reason for a hit, show the matching text.
+        if (rank === 3 && matches(extra,query)) {
+          node.append(note);
+          rank = 2;
+        }
       }
-      const isCorrect = answer.value === question.dataset.answer;
-      if (isCorrect) correct++;
-      feedback.className = `feedback ${isCorrect ? 'good' : 'bad'}`;
-      feedback.textContent = `${isCorrect ? 'Correct.' : 'Try again.'} ${feedback.dataset.explanation}`;
+      if (query && rank !== 3) {
+        node.querySelector('summary').append(mark);
+        if (card) node.append(card);
+        hits.push({node,rank});
+      }
     }
-    score.textContent = `${correct} / ${questions.length} correct.${unanswered ? ` ${unanswered} unanswered.` : ' Review the explanations below each question.'}`;
+    if (!query) {
+      list.replaceChildren(...originals);
+      count.textContent = initialCount;
+    } else {
+      hits.sort((a,b) => a.rank-b.rank);
+      list.replaceChildren(...hits.map(hit => hit.node));
+      count.textContent = hits.length ? hits.length + (hits.length === 1 ? ' match' : ' matches') :
+        ready ? '0 matches · Try another term' : 'Searching…';
+    }
+  }
+  termSearch.placeholder = 'English or Chinese · 中英文检索';
+  termSearch.value = new URLSearchParams(location.search).get('term') || '';
+  const initial = termSearch.value;
+  termSearch.addEventListener('input', render);
+  termSearch.addEventListener('change', () => {
+    const url = new URL(location.href);
+    if (termSearch.value.trim()) url.searchParams.set('term',termSearch.value.trim());
+    else url.searchParams.delete('term');
+    history.replaceState(history.state,'',url);
   });
-  quiz.addEventListener('reset', clearFeedback);
-  quiz.addEventListener('change', clearFeedback);
-}
+  termSearch.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.isComposing && list.firstElementChild) {
+      list.firstElementChild.open = true;
+      list.querySelector('summary').focus();
+    }
+  });
+  document.getElementById('expand-terms').onclick = () => {
+    for (const node of list.children) node.open = true;
+  };
+  document.getElementById('collapse-terms').onclick = () => {
+    for (const {node} of rows.values()) node.open = false;
+  };
+  render();
+  async function companion() {
+    if (Number(topic) < 7) return;
+    const page = await fetch(extended ? 'keywords.html' : 'keywords-extended.html',{cache:'no-store'});
+    if (!page.ok) return;
+    const doc = new DOMParser().parseFromString(await page.text(),'text/html');
+    read(doc.querySelectorAll('details.term'), extended ? 'Chapter' : 'Extended', false);
+  }
+  Promise.all([companion().catch(() => {}),loadCards()]).then(([,cards]) => {
+    for (const [term,[zh,definition]] of Object.entries(cards?.[topic] || {})) {
+      add(term,definition,'Card',null,zh);
+    }
+    ready = true;
+    if (termSearch.value) render();
+    if (initial && termSearch.value === initial && !location.hash) {
+      const first = list.firstElementChild;
+      if (first) first.open = true;
+      if (first && first.getBoundingClientRect().bottom > innerHeight) {
+        termSearch.scrollIntoView({behavior:'instant',block:'start'});
+      }
+    }
+  });
+});
 
 const logic = document.getElementById('logic-inputs');
 if (logic) {

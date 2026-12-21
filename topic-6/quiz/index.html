@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head><script src="../../assets/classroom-access.js" data-protected></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topic 6 · A smart recycling centre | IGCS0478 classroom quiz</title>
+  <link rel="stylesheet" href="../../assets/unit-quiz.css">
+  <link rel="stylesheet" href="../../assets/analytics.css">
+  <script src="../../assets/study-progress.js" defer></script>
+  <script src="../../assets/unit-quiz.js" defer></script>
+  <script src="../../assets/analytics-config.js" defer></script>
+  <script src="../../assets/analytics.js" defer></script>
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/course-directory.js" defer></script><script src="../../assets/site.js" defer></script>
+</head>
+<body data-topic="6">
+  <a class="skip" href="#questions">Skip to questions</a>
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <a id="hub" href="../topic-6-overview.html">← Back to Topic 6</a>
+        <a href="../../study.html?topic=6">Flashcards</a>
+        <a href="../../study.html?topic=6&amp;mode=mistakes">My mistakes</a>
+        <button id="print" type="button">Print blank quiz</button>
+      </div>
+      <p class="eyebrow">IGCS0478 &nbsp; / &nbsp; Paper 1 &nbsp; / &nbsp; Topic 6</p>
+      <h1>A smart recycling centre</h1>
+      <p class="meta">Classroom practice &nbsp; · &nbsp; 8 questions &nbsp; · &nbsp; 12 marks &nbsp; · &nbsp; 15 min</p>
+      <p class="print-only">Name ______________________________________ &nbsp; Date ___________________</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <aside aria-label="Progress">
+      <div class="score-bar">
+        <strong id="status" role="status"></strong>
+        <span id="progress-text"></span>
+      </div>
+      <progress max="8" value="0" aria-label="Questions marked"></progress>
+      <div id="breakdown"></div>
+      <nav aria-label="Jump to a question" id="jump"></nav>
+      <button class="finish" type="button">Check answers &amp; review</button>
+      <div class="review-tools">
+        <a class="retry" href="?retry=1" hidden>Retry mistakes</a>
+        <a class="full-quiz" href="index.html" hidden>Full quiz</a>
+        <p id="storage-note"></p>
+      </div>
+    </aside>
+    <div class="paper">
+      <div class="intro">
+        <p class="paper-context">A conveyor carries containers past a sensor and a camera. A programmable arm sorts them into bins. Trace one container through the system.</p>
+        <p lang="zh-Hans">以回收中心为情境，从传感器、机器人到人工智能，串联 6.1–6.3。简答题可按得分点自评。</p>
+      </div>
+      <noscript>Enable JavaScript to load the quiz and check your answers.</noscript>
+      <div id="questions"></div>
+      <div class="end">
+        <button class="finish" type="button">Check answers &amp; review</button>
+        <a href="#jump">Back to progress ↑</a>
+      </div>
+      <section id="results" hidden tabindex="-1" aria-labelledby="results-title">
+        <h2 id="results-title">Your results</h2>
+        <div id="report"></div>
+        <div class="report-actions">
+          <a class="retry" href="?retry=1" hidden>Retry mistakes</a>
+          <a class="full-quiz" href="index.html" hidden>Full quiz</a>
+          <a href="../../study.html?topic=6&amp;mode=mistakes">My mistakes</a>
+        </div>
+        <div class="end">
+          <button type="button" id="restart">Start again</button>
+          <a href="../topic-6-overview.html">Back to Topic 6 →</a>
+        </div>
+      </section>
+      <p class="reminder">Your answers stay on this page. Reloading clears them. Manage progress in <a href="../../study.html?topic=6&amp;mode=mistakes">My mistakes</a>.</p>
+    </div>
+  </main>
+  <footer></footer>
+  <script id="quiz-data" type="application/json">
+[
+  {
+    "section": "6.1 · Automated systems",
+    "lesson": "6.1",
+    "prompt": "The controller needs to know when a container reaches the sorting point without touching it. Which sensor is suitable?",
+    "marks": 1,
+    "options": [
+      "Moisture sensor",
+      "Proximity sensor",
+      "pH sensor"
+    ],
+    "answer": 1,
+    "why": "A proximity sensor detects the nearby object. Soil water content and acidity cannot reliably indicate the container’s arrival.",
+    "tip": ""
+  },
+  {
+    "section": "6.1 · Automated systems",
+    "lesson": "6.1",
+    "prompt": "A distance sensor above a bin reports the gap to the top of the contents. The controller stops the belt if the gap is less than 8 cm. The readings are 12, 9, 8 and 7 cm. Which reading first stops the belt?",
+    "marks": 1,
+    "options": [
+      "12 cm",
+      "9 cm",
+      "8 cm",
+      "7 cm"
+    ],
+    "answer": 3,
+    "why": "At 8 cm the gap equals the limit. Only 7 cm satisfies the strict less-than test.",
+    "tip": ""
+  },
+  {
+    "section": "6.1 · Automated systems",
+    "lesson": "6.1",
+    "prompt": "After a worker replaces the full bin, the belt restarts automatically when the gap is greater than 40 cm. Explain how the controller and an actuator achieve this.",
+    "marks": 2,
+    "points": [
+      "The controller repeatedly checks the sensor reading and sends a start signal when the measured gap exceeds 40 cm.",
+      "An actuator such as the belt motor responds to the signal by producing movement that drives the belt."
+    ],
+    "tip": "Specify the strict threshold, then link the controller’s signal to a physical action by the actuator."
+  },
+  {
+    "section": "6.2 · Robotics",
+    "lesson": "6.2",
+    "prompt": "Which combination identifies the sorting arm as a robot?",
+    "marks": 1,
+    "options": [
+      "A mechanical frame, electrical components and programmable control",
+      "A metal frame with an unpowered fixed chute",
+      "A screen showing the number of containers"
+    ],
+    "answer": 0,
+    "why": "The arm has a mechanical structure, electronic control and actuators. Its actions can be programmed to carry out a task.",
+    "tip": ""
+  },
+  {
+    "section": "6.2 · Robotics",
+    "lesson": "6.2",
+    "prompt": "The centre replaces manual sorting with the robotic arm. Describe one benefit and one drawback in this setting.",
+    "marks": 2,
+    "points": [
+      "A linked benefit, for example the arm can repeat the sorting movement consistently over long shifts, reducing delays from fatigue.",
+      "A linked drawback, for example a failed gripper can stop the line while a technician repairs it, reducing throughput."
+    ],
+    "tip": "Link each benefit and drawback to a specific consequence on the sorting line."
+  },
+  {
+    "section": "6.3 · Artificial intelligence",
+    "lesson": "6.3",
+    "prompt": "A classifier often misses crushed cans. What best illustrates improving it through machine learning?",
+    "marks": 1,
+    "options": [
+      "Fit a larger motor to the arm.",
+      "Move the bins closer to the conveyor.",
+      "Retrain the model with labelled images of crushed and intact containers."
+    ],
+    "answer": 2,
+    "why": "Learning from a wider range of labelled examples can improve recognition. The revised model should then be checked on separate images.",
+    "tip": ""
+  },
+  {
+    "section": "6.3 · Artificial intelligence",
+    "lesson": "6.3",
+    "prompt": "A separate expert system uses facts about a container and rules supplied by recycling specialists. Which component applies the rules to the facts?",
+    "marks": 1,
+    "options": [
+      "User interface",
+      "Inference engine",
+      "Knowledge base"
+    ],
+    "answer": 1,
+    "why": "The inference engine uses the rule base and facts to draw a conclusion. The knowledge base stores facts, while the interface handles communication.",
+    "tip": ""
+  },
+  {
+    "section": "6.3 · Artificial intelligence",
+    "lesson": "6.3",
+    "prompt": "A container arrives. The classifier identifies it as aluminium. Trace the three stages from detecting the container to physically placing it in the correct bin.",
+    "marks": 3,
+    "points": [
+      "Sensing. The proximity sensor detects the container and triggers image capture by the camera.",
+      "Decision. The trained model classifies the image as aluminium and the controller selects the corresponding bin.",
+      "Action. The controller sends signals to the robot’s motors and gripper so the arm lifts, moves and releases the container into that bin."
+    ],
+    "tip": "Trace the container from input to decision to output. Name a component and its action at each stage."
+  }
+]
+  </script>
+</body>
+</html>

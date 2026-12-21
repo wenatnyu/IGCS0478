@@ -1,17 +1,90 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Topic 9: Databases. IGCSE Computer Science revision, worked examples and practice."><title>Worked examples & practice | Topic 9 | IGCS0478</title><link rel="stylesheet" href="../assets/paper2.css"><script src="../assets/paper2.js" defer></script><link rel="stylesheet" href="../assets/resource-icons.css">
+<html lang="en"><head><script src="../assets/classroom-access.js" data-protected></script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Topic 9: Databases. IGCSE Computer Science revision, worked examples and practice."><title>Worked examples & practice | Topic 9 | IGCS0478</title><link rel="stylesheet" href="../assets/paper2.css"><script src="../assets/study-progress.js" defer></script>
+<script src="../assets/paper2.js" defer></script><link rel="stylesheet" href="../assets/resource-icons.css">
 <link rel="stylesheet" href="../assets/analytics.css">
 <script src="../assets/analytics-config.js" defer></script>
 <script src="../assets/analytics.js" defer></script>
+<link rel="stylesheet" href="../assets/practical-labs.css">
+<script src="../assets/practical-labs.js" defer></script>
+<link rel="stylesheet" href="../assets/chapter-check.css">
+<script>
+  // Keep the full paper out of view until the saved retry set has been selected.
+  if (new URLSearchParams(location.search).get('retry') === '1') {
+    document.documentElement.classList.add('loading-retry');
+    document.addEventListener('DOMContentLoaded', () => document.documentElement.classList.remove('loading-retry'));
+  }
+</script>
+<script src="../assets/chapter-check.js" defer></script>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/course-directory.js" defer></script><script src="../assets/site.js" defer></script>
 </head>
-<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="home" href="../index.html">IGCS0478 · All topics</a><p class="eyebrow">Paper 2 · Topic 9</p>
+<body data-topic="9"><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="home" href="../index.html">IGCS0478 · All topics</a><p class="eyebrow">Paper 2 · Topic 9</p>
 <h1>Databases</h1>
 <p>Design a single-table database and use SQL to select, sort and summarise data.</p>
 </div>
 </header>
 <nav class="wrap tabs" aria-label="Topic navigation"><a data-icon="chapter" href="topic-9-overview.html">Overview</a><a data-icon="slides" href="lesson.html">Classroom</a><a data-icon="notes" href="review.html">Revision</a><a data-icon="vocabulary" href="keywords.html">Key terms</a><a data-icon="practice" href="practice.html" aria-current="page">Practice</a></nav>
-<main id="main" class="wrap"><h2>Worked examples & practice</h2>
-<article><h3>A single-table database: BOOK</h3>
+<main id="main" class="wrap"><h2>Worked examples &amp; practice</h2>
+<section id="retry-intro" class="panel" hidden aria-labelledby="retry-title">
+<h2 id="retry-title" tabindex="-1">Retry mistakes</h2>
+<p id="retry-summary" role="status"></p>
+<nav class="study-tools" aria-label="Retry navigation">
+<a href="practice.html#quiz" data-icon="practice">Full practice</a>
+<a href="../study.html?topic=9" data-icon="vocabulary">Flashcards</a>
+<a href="../study.html?topic=9&amp;mode=mistakes" data-icon="list">My mistakes</a>
+<span class="storage-note"></span>
+</nav>
+</section>
+<nav class="controls" aria-label="Practice shortcuts"><a class="button" href="#quiz">Quick check · 12</a><a href="#challenge">Written practice · 8 marks</a><a class="button" href="practice.html#prediction">Predict a query</a><a data-icon="vocabulary" href="resources.html#flashcards">Flashcard PDFs &amp; Quizlet</a><a data-icon="download" href="resources.html#classroom">Student downloads</a></nav><!-- activity --><section class="panel lab prediction" id="prediction">
+<p class="source">9 · Query practice</p><h2>Which routes are available?</h2>
+<p>Predict each result using the six rows. Check your reasoning, then change a query to test it. The STOCK exercise uses a different dataset.</p>
+<div id="trip-data"><div class="table-wrap "><table><caption>TRIP · 1 means the route is open.</caption><thead><tr><th scope="col">TripID</th><th scope="col">Stop</th><th scope="col">Fare</th><th scope="col">Open</th></tr></thead><tbody><tr><td>R01</td><td>Hill</td><td>12</td><td>1</td></tr>
+<tr><td>R02</td><td>Lake</td><td>6</td><td>1</td></tr>
+<tr><td>R03</td><td>Bay</td><td>16</td><td>0</td></tr>
+<tr><td>R04</td><td>Park</td><td>8</td><td>1</td></tr>
+<tr><td>R05</td><td>Pier</td><td>15</td><td>1</td></tr>
+<tr><td>R06</td><td>Mill</td><td>5</td><td>0</td></tr></tbody></table></div></div><form class="task" data-predict>
+<h3>1 · Change the brackets</h3>
+<pre><code>SELECT TripID FROM TRIP
+WHERE Open = 1 AND (Fare &lt; 8 OR Fare &gt; 12)
+ORDER BY TripID ASCENDING;</code></pre><pre><code>SELECT TripID FROM TRIP
+WHERE Open = 1 AND Fare &lt; 8 OR Fare &gt; 12
+ORDER BY TripID ASCENDING;</code></pre>
+<div class="pair"><label>IDs returned with brackets<select required data-right="2"><option value="">Select a prediction</option><option value="0">R02, R03, R05</option><option value="1">R01, R04</option><option value="2">R02, R05</option><option value="3">R02, R03, R05, R06</option></select></label><label>IDs returned without brackets<select required data-right="0"><option value="">Select a prediction</option><option value="0">R02, R03, R05</option><option value="1">R01, R04</option><option value="2">R02, R05</option><option value="3">R02, R03, R05, R06</option></select></label></div>
+<div class="controls"><button type="submit" class="primary">Check prediction</button><button type="reset">Reset</button></div>
+<div class="feedback" role="status"></div>
+<details><summary>See the working</summary><p>With brackets, both types of fare require an open route. Only R02 and R05 qualify. Without brackets, AND is evaluated first. R03 qualifies because its fare exceeds 12 even though the route is closed. Fares of exactly 8 and 12 fail both strict comparisons.</p></details>
+</form><form class="task" data-predict>
+<h3>2 · Count rows or add values?</h3>
+<pre><code>SELECT COUNT(*), SUM(Fare)
+FROM TRIP WHERE Open = 1;</code></pre>
+<div class="pair"><label>COUNT(*)<br><input type="number" required step="any" data-right="4"></label><label>SUM(Fare)<br><input type="number" required step="any" data-right="41"></label></div>
+<div class="controls"><button type="submit" class="primary">Check prediction</button><button type="reset">Reset</button></div>
+<div class="feedback" role="status"></div>
+<details><summary>See the working</summary><p>R01, R02, R04 and R05 are open. COUNT(*) returns <strong>4</strong> records. SUM(Fare) returns 12 + 6 + 8 + 15 = <strong>41</strong>.</p></details>
+</form><section class="task" id="query-lab">
+<h3>3 · Test your own SELECT</h3>
+<p>Run one read-only SELECT on TRIP. Use a space before AND or OR, as in <code>Open = 1 AND Fare &gt; 5</code>.</p>
+<div class="controls">
+<button type="button" data-load="0">Grouped filters</button>
+<button type="button" data-load="1">Without brackets</button>
+<button type="button" data-load="2">Totals</button>
+<button type="button" data-load="3">Sort fares</button>
+</div>
+<form id="run-sql">
+<label for="sql-text">Your query</label>
+<textarea id="sql-text" rows="4" maxlength="1000" spellcheck="false" required>SELECT TripID FROM TRIP
+WHERE Open = 1 AND (Fare &lt; 8 OR Fare &gt; 12)
+ORDER BY TripID ASCENDING;</textarea>
+<button class="primary" type="submit">Run query</button>
+<div class="feedback" role="status" id="sql-info"></div>
+<div id="sql-result" class="table-wrap"></div>
+</form>
+<script src="trip-query.js" defer></script>
+</section>
+<p class="note"><a href="resources.html#classroom">Download the STOCK practice files</a> and use a new SQLite database. The worked BOOK example below is a separate exercise.</p></section><!-- /activity -->
+
+<article id="book-example"><h3>A single-table database: BOOK</h3>
 <div class="table-wrap"><table><thead><tr><th scope="col">BookID</th><th scope="col">Title</th><th scope="col">Price</th><th scope="col">InStock</th></tr>
 </thead><tbody><tr><td>B01</td><td>Algorithms</td><td>12</td><td>TRUE</td></tr>
 <tr><td>B02</td><td>Programming</td><td>18</td><td>FALSE</td></tr>
@@ -40,29 +113,205 @@ SELECT COUNT(*) FROM BOOK WHERE InStock = TRUE;</code></pre>
 WHERE InStock = TRUE AND (Price &lt; 10 OR Price &gt; 14);</code></pre>
 <p>Matching IDs are <strong>B03 and B04</strong>; without ORDER BY, a particular row order is not guaranteed. Parentheses make the alternatives apply together with the stock condition.</p>
 </article>
-<section class="panel"><h3>Quick check</h3>
-<p>Choose one answer for every question, then check your answers. You can revise and try again.</p>
-<form id="quiz"><fieldset data-answer="2"><legend>1. Which is the best primary key for students?</legend><div class="quiz-options"><label><input type="radio" name="q0" value="0">FirstName</label><label><input type="radio" name="q0" value="1">DateOfBirth</label><label><input type="radio" name="q0" value="2">Unique StudentID</label></div>
+<section class="panel chapter-check" aria-labelledby="check-title">
+<form id="quiz" autocomplete="off" aria-labelledby="check-title">
+<h2 id="check-title">Quick check · 12 marks</h2>
+<nav class="study-tools" aria-label="Quick check study tools">
+<a href="../study.html?topic=9" data-icon="vocabulary">Flashcards</a>
+<a href="../study.html?topic=9&amp;mode=mistakes" data-icon="list">My mistakes</a>
+<a class="retry-link" href="practice.html?retry=1" hidden>Retry mistakes</a>
+<span class="storage-note"></span>
+</nav>
+<p class="quick-help">Choose one answer per question. Check your work, then use the numbered links to revisit any gaps. Lesson links open a new tab.</p>
+<nav class="question-jumps" aria-label="Jump to a question">
+<a href="#quiz-q1" aria-label="Question 1">1</a><a href="#quiz-q2" aria-label="Question 2">2</a><a href="#quiz-q3" aria-label="Question 3">3</a><a href="#quiz-q4" aria-label="Question 4">4</a><a href="#quiz-q5" aria-label="Question 5">5</a><a href="#quiz-q6" aria-label="Question 6">6</a><a href="#quiz-q7" aria-label="Question 7">7</a><a href="#quiz-q8" aria-label="Question 8">8</a><a href="#quiz-q9" aria-label="Question 9">9</a><a href="#quiz-q10" aria-label="Question 10">10</a><a href="#quiz-q11" aria-label="Question 11">11</a><a href="#quiz-q12" aria-label="Question 12">12</a>
+</nav>
+<div class="controls"><span id="answer-count" role="status"></span><a href="#quiz-actions">Go to marking ↓</a><a href="#challenge">Written practice</a></div>
+<noscript>Use the lesson links to review each answer. Enable JavaScript for automatic marking.</noscript>
+<h3>A · Core ideas</h3>
+<fieldset id="quiz-q1" tabindex="-1" data-answer="2"><legend>1. Which is the best primary key for students?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q0" value="0"><span>FirstName</span></label>
+<label><input type="radio" name="q0" value="1"><span>DateOfBirth</span></label>
+<label><input type="radio" name="q0" value="2"><span>Unique StudentID</span></label>
+</div>
 <p class="feedback" hidden data-explanation="Names and dates of birth can repeat. A key must identify one record."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-5">Slide 5 · Primary keys <span aria-hidden="true">↗</span></a>
 </fieldset>
-<fieldset data-answer="1"><legend>2. Which clause filters records?</legend><div class="quiz-options"><label><input type="radio" name="q1" value="0">SELECT</label><label><input type="radio" name="q1" value="1">WHERE</label><label><input type="radio" name="q1" value="2">ORDER BY</label></div>
+<fieldset id="quiz-q2" tabindex="-1" data-answer="1"><legend>2. Which clause filters records?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q1" value="0"><span>SELECT</span></label>
+<label><input type="radio" name="q1" value="1"><span>WHERE</span></label>
+<label><input type="radio" name="q1" value="2"><span>ORDER BY</span></label>
+</div>
 <p class="feedback" hidden data-explanation="WHERE tests a condition for each record."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-8">Slide 8 · SELECT, FROM and WHERE <span aria-hidden="true">↗</span></a>
 </fieldset>
-<fieldset data-answer="0"><legend>3. A phone number starts with 0. Which data type is most suitable?</legend><div class="quiz-options"><label><input type="radio" name="q2" value="0">Text</label><label><input type="radio" name="q2" value="1">Integer</label><label><input type="radio" name="q2" value="2">Boolean</label></div>
-<p class="feedback" hidden data-explanation="Phone numbers are identifiers, not quantities; text preserves leading zeros."></p>
+<fieldset id="quiz-q3" tabindex="-1" data-answer="0"><legend>3. A phone number starts with 0. Which data type is most suitable?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q2" value="0"><span>Text</span></label>
+<label><input type="radio" name="q2" value="1"><span>Integer</span></label>
+<label><input type="radio" name="q2" value="2"><span>Boolean</span></label>
+</div>
+<p class="feedback" hidden data-explanation="Text preserves leading zeros and other symbols in an identifier such as a phone number."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-4">Slide 4 · Six database data types <span aria-hidden="true">↗</span></a>
 </fieldset>
-<fieldset data-answer="1"><legend>4. What does SELECT COUNT(*) FROM BOOK WHERE Price &gt; 10 return?</legend><div class="quiz-options"><label><input type="radio" name="q3" value="0">The sum of prices above 10</label><label><input type="radio" name="q3" value="1">The number of matching records</label><label><input type="radio" name="q3" value="2">All book titles</label></div>
+<fieldset id="quiz-q4" tabindex="-1" data-answer="1"><legend>4. What does SELECT COUNT(*) FROM BOOK WHERE Price &gt; 10 return?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q3" value="0"><span>The sum of prices above 10</span></label>
+<label><input type="radio" name="q3" value="1"><span>The number of matching records</span></label>
+<label><input type="radio" name="q3" value="2"><span>All book titles</span></label>
+</div>
 <p class="feedback" hidden data-explanation="COUNT(*) counts the rows that pass the WHERE condition."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-15">Slide 15 · COUNT and SUM <span aria-hidden="true">↗</span></a>
 </fieldset>
-<div class="controls"><button data-icon="answers" class="primary" type="submit">Check answers</button><button data-icon="reset" type="reset">Reset</button></div>
+<h3>B · Apply the rules</h3>
+<fieldset id="quiz-q5" tabindex="-1" data-answer="0"><legend>5. A library table stores one row for each copy of a book. Which item is a record?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q4" value="0"><span>All the details in one row</span></label>
+<label><input type="radio" name="q4" value="1"><span>All values in the Title column</span></label>
+<label><input type="radio" name="q4" value="2"><span>The name of the table</span></label>
+</div>
+<p class="feedback" hidden data-explanation="A record groups the fields describing one copy. A column holds the same field for many copies."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-1">Slide 1 · Fields, records and tables <span aria-hidden="true">↗</span></a>
+</fieldset>
+<fieldset id="quiz-q6" tabindex="-1" data-answer="2"><legend>6. Each order is either paid or unpaid. Which type best represents the Paid field?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q5" value="0"><span>Date/time</span></label>
+<label><input type="radio" name="q5" value="1"><span>Real</span></label>
+<label><input type="radio" name="q5" value="2"><span>Boolean</span></label>
+</div>
+<p class="feedback" hidden data-explanation="Paid can be represented by TRUE or FALSE. A date would answer a different question about when payment occurred."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-4">Slide 4 · Six database data types <span aria-hidden="true">↗</span></a>
+</fieldset>
+<fieldset id="quiz-q7" tabindex="-1" data-answer="1"><legend>7. A parcel database accepts every integer Weight from 1 to 50. A clerk types 25 instead of 35. What does this rule do?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q6" value="0"><span>Rejects 25 as a copying error</span></label>
+<label><input type="radio" name="q6" value="1"><span>Accepts 25 because it is in range</span></label>
+<label><input type="radio" name="q6" value="2"><span>Converts 25 to 35 automatically</span></label>
+</div>
+<p class="feedback" hidden data-explanation="The rule checks the range. Compare the entered weight with the source to detect this copying error."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-7">Slide 7 · Validation in a database <span aria-hidden="true">↗</span></a>
+</fieldset>
+<fieldset id="quiz-q8" tabindex="-1" data-answer="2"><legend>8. Which query displays just the names of members in Year 10 from the MEMBER table?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q7" value="0"><span>SELECT * FROM MEMBER WHERE YearGroup = 10</span></label>
+<label><input type="radio" name="q7" value="1"><span>SELECT Name FROM MEMBER ORDER BY YearGroup ASCENDING</span></label>
+<label><input type="radio" name="q7" value="2"><span>SELECT Name FROM MEMBER WHERE YearGroup = 10</span></label>
+</div>
+<p class="feedback" hidden data-explanation="SELECT chooses the displayed fields. WHERE limits the rows to Year 10. An asterisk would also display the other fields."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-8">Slide 8 · SELECT, FROM and WHERE <span aria-hidden="true">↗</span></a>
+</fieldset>
+<h3>C · Check the details</h3>
+<fieldset id="quiz-q9" tabindex="-1" data-answer="0"><legend>9. Tickets A, B and C cost 8, 12 and 10 respectively. Which order does ORDER BY Price DESCENDING produce?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q8" value="0"><span>B, C, A</span></label>
+<label><input type="radio" name="q8" value="1"><span>A, C, B</span></label>
+<label><input type="radio" name="q8" value="2"><span>A, B, C</span></label>
+</div>
+<p class="feedback" hidden data-explanation="Descending price puts 12 first, followed by 10 and 8. Ordering by ticket ID would produce a different result."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-12">Slide 12 · ORDER BY: the result <span aria-hidden="true">↗</span></a>
+</fieldset>
+<fieldset id="quiz-q10" tabindex="-1" data-answer="1"><legend>10. A row has Open = FALSE and Fee = 18. Which condition includes this row?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q9" value="0"><span>Open = TRUE AND (Fee &lt; 5 OR Fee &gt; 15)</span></label>
+<label><input type="radio" name="q9" value="1"><span>Open = TRUE OR Fee &gt; 15</span></label>
+<label><input type="radio" name="q9" value="2"><span>Open = TRUE AND Fee &gt; 15</span></label>
+</div>
+<p class="feedback" hidden data-explanation="Fee &gt; 15 is true. An OR accepts that result even when Open = TRUE fails. Each AND condition requires the site to be open."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-13">Slide 13 · AND, OR and parentheses <span aria-hidden="true">↗</span></a>
+</fieldset>
+<fieldset id="quiz-q11" tabindex="-1" data-answer="2"><legend>11. A table contains prices 4, 4, 7 and 10. What does SELECT SUM(Price) FROM ITEM WHERE Price &lt; 10 return?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q10" value="0"><span>3</span></label>
+<label><input type="radio" name="q10" value="1"><span>25</span></label>
+<label><input type="radio" name="q10" value="2"><span>15</span></label>
+</div>
+<p class="feedback" hidden data-explanation="The filter excludes 10. SUM adds both 4s and the 7. COUNT(*) would give 3."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-16">Slide 16 · Aggregate results <span aria-hidden="true">↗</span></a>
+</fieldset>
+<fieldset id="quiz-q12" tabindex="-1" data-answer="0"><legend>12. A pupil needs all records with Status equal to the text value Ready. Which condition uses the correct syntax?</legend>
+<div class="quiz-options">
+<label><input type="radio" name="q11" value="0"><span>WHERE Status = &#x27;Ready&#x27;</span></label>
+<label><input type="radio" name="q11" value="1"><span>WHERE Status = Ready</span></label>
+<label><input type="radio" name="q11" value="2"><span>WHERE &#x27;Status&#x27; = &#x27;Ready&#x27;</span></label>
+</div>
+<p class="feedback" hidden data-explanation="Leave the field name unquoted and put single quotes around the text value. Quoting both compares two literal strings."></p>
+<a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-19">Slide 19 · Common SQL errors <span aria-hidden="true">↗</span></a>
+</fieldset>
+<div class="controls" id="quiz-actions">
+<button data-icon="answers" class="primary" type="submit">Check answers</button>
+<button data-icon="reset" type="reset">Reset questions</button>
+<a href="#quiz">Back to questions ↑</a></div>
 <p id="quiz-score" class="status" aria-live="polite"></p>
+<nav class="question-jumps" id="quiz-review" aria-label="Questions to revisit" hidden></nav>
+<div class="study-actions">
+<span class="retry-done" role="status" hidden>All caught up. <a href="practice.html#quiz">Full practice</a></span>
+<a href="#challenge">Continue to written practice →</a>
+<a class="retry-link" href="practice.html?retry=1" hidden>Retry mistakes</a>
+<a href="../study.html?topic=9&amp;mode=mistakes">My mistakes</a>
+</div>
 </form>
 </section>
-<section class="panel"><h3>Write your own query</h3>
-<p>Using BOOK above, display titles of in-stock books costing less than 15, sorted alphabetically.</p>
-<details><summary>Reveal solution guidance</summary><p>SELECT Title FROM BOOK WHERE InStock = TRUE AND Price < 15 ORDER BY Title ASCENDING; The output is Algorithms followed by Logic.</p>
+<section id="challenge" class="panel chapter-check" aria-labelledby="writing-title">
+<h2 id="writing-title">Written practice · 8 marks</h2>
+<nav class="study-tools" aria-label="Written practice study tools">
+<a href="../study.html?topic=9" data-icon="vocabulary">Flashcards</a>
+<a href="../study.html?topic=9&amp;mode=mistakes" data-icon="list">My mistakes</a>
+<a class="retry-link" href="practice.html?retry=1" hidden>Retry mistakes</a>
+<span class="storage-note"></span>
+</nav>
+<p>Answer here or on paper. Open the guidance, tick each point you earned and record your score. Leave all boxes empty to record zero. Equivalent correct answers count.</p>
+<form id="written-work" autocomplete="off" aria-labelledby="writing-title">
+<div class="written-question" id="written-q1" tabindex="-1">
+<h3><label for="written-1">1. Write your own query</label></h3>
+<p id="prompt-1">The BOOK table contains Title, Price and InStock. Write a query to display only the titles of in-stock books costing less than 15, sorted alphabetically.</p>
+<textarea rows="5" id="written-1" aria-describedby="prompt-1" spellcheck="false"></textarea>
+<details><summary>Reveal solution guidance · 4 marks</summary>
+<pre><code>SELECT Title FROM BOOK
+WHERE InStock = TRUE AND Price &lt; 15
+ORDER BY Title ASCENDING</code></pre><p>For the <a href="practice.html#book-example" target="_blank" rel="noopener">BOOK example ↗</a>, the results are Algorithms and Logic in that order.</p>
+<p class="review-tip">Test a book priced exactly 15 and an out-of-stock book priced 10. Both must be excluded. Then check the selected field and the sort order.</p>
+<fieldset><legend>My marking checklist</legend>
+<label><input type="checkbox"> <span>Select only Title from BOOK.</span></label>
+<label><input type="checkbox"> <span>Require InStock = TRUE.</span></label>
+<label><input type="checkbox"> <span>Combine that test with Price &lt; 15 using AND.</span></label>
+<label><input type="checkbox"> <span>Sort by Title in ascending order.</span></label>
+</fieldset>
+<div class="record-row">
+<button type="button" class="primary record-score">Record 0 / 4</button>
+<span class="record-note" role="status"></span>
+</div>
 </details>
-</section>
+<div class="written-foot"><a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-11">Slide 11 · Filtering and sorting <span aria-hidden="true">↗</span></a><span class="task-result">0 / 4</span></div>
+</div>
+<div class="written-question" id="written-q2" tabindex="-1">
+<h3><label for="written-2">2. Compare two aggregates</label></h3>
+<p id="prompt-2">A TOUR table stores bookings as (Seats, Paid). Its four rows are (3, TRUE), (4, FALSE), (2, TRUE), (3, TRUE). Write two queries for paid bookings only. Return the number of bookings and the total seats booked. Predict each result.</p>
+<textarea rows="5" id="written-2" aria-describedby="prompt-2" spellcheck="false"></textarea>
+<details><summary>Reveal solution guidance · 4 marks</summary>
+<pre><code>SELECT COUNT(*) FROM TOUR WHERE Paid = TRUE
+SELECT SUM(Seats) FROM TOUR WHERE Paid = TRUE</code></pre><p>Three bookings are paid. Their seats add up to 3 + 2 + 3 = 8.</p>
+<p class="review-tip">Cross out the unpaid row first. Count the three remaining rows, then add their seat values. A result of 12 seats includes the unpaid booking.</p>
+<fieldset><legend>My marking checklist</legend>
+<label><input type="checkbox"> <span>Use COUNT(*) on TOUR to count bookings.</span></label>
+<label><input type="checkbox"> <span>Use SUM(Seats) on TOUR to add seat values.</span></label>
+<label><input type="checkbox"> <span>Limit both queries to paid bookings.</span></label>
+<label><input type="checkbox"> <span>Predict 3 bookings and 8 seats.</span></label>
+</fieldset>
+<div class="record-row">
+<button type="button" class="primary record-score">Record 0 / 4</button>
+<span class="record-note" role="status"></span>
+</div>
+</details>
+<div class="written-foot"><a class="lesson-hint" target="_blank" rel="noopener" href="lesson.html#step-15">Slide 15 · COUNT and SUM <span aria-hidden="true">↗</span></a><span class="task-result">0 / 4</span></div>
+</div>
+<p class="retry-done" role="status" hidden>All caught up. <a href="practice.html#quiz">Full practice</a></p>
+<div class="controls"><button type="reset">Reset written work</button>
+<span class="status" id="written-score" role="status">Self-assessed · 0 / 8</span><a href="#quiz">Quick check ↑</a>
+<a class="retry-link" href="practice.html?retry=1" hidden>Retry mistakes</a>
+<a href="../study.html?topic=9&amp;mode=mistakes">My mistakes</a></div>
+</form></section>
 </main><footer class="wrap"><nav class="pagination" aria-label="Adjacent topics"><a href="../topic-8-programming/topic-8-overview.html">← Topic 8</a><a data-icon="chapter" href="../topic-10-boolean-logic/topic-10-overview.html">Topic 10 →</a></nav>
 <p>IGCS0478 · Study resources for the 2026–2028 syllabus. Practice questions are original study exercises.</p>
 </footer>

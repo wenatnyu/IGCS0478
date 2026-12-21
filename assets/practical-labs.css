@@ -1,0 +1,39 @@
+/* Classroom exercises for Paper 2. The regular practice pages still provide worked examples. */
+.lab { scroll-margin-top: 12px; --ink: #334f9e; --pale: #f0f3fd; }
+.lab.files { --ink: #146765; --pale: #edf8f7; }
+.lab.prediction { --ink: #854125; --pale: #fff5ed; }
+.lab.circuits { --ink: #763b81; --pale: #f7f2fb; }
+.lab h2 { margin: 0 0 12px; color: var(--ink); }
+.lab h3 { margin: 0 0 12px; }
+.lab p { margin: 8px 0 12px; }
+.lab .source { text-transform: uppercase; color: var(--ink); font-size: .8rem; font-weight: bold; letter-spacing: .11em; }
+.lab fieldset { border: 0; padding: 0; margin: 0; }
+.lab .task { padding-top: 24px; margin-top: 24px; border-top: 1px solid #dce1ee; }
+.lab .task + .task { margin-top: 32px; }
+.lab .entry { padding: 13px 16px; border-radius: 9px; color: var(--ink); background: var(--pale); }
+.lab pre { margin: 12px 0; line-height: 1.55; font-size: .89rem; padding: 14px 18px; }
+.lab .diagram { display:block; width:min(100%,510px); color:var(--ink); margin:12px auto; }
+.lab :is(button, select, input, textarea) { font: inherit; font-size: .94rem; border:1px solid #b8bfd4; padding:9px 13px; border-radius:7px; background:white; color:inherit; max-width:100%; }
+.lab .primary { background: var(--ink); border-color:var(--ink); color:white; }
+.lab label { display: block; font-weight: 600; }
+.lab select { display: block; margin-top: 6px; font-weight: normal; }
+.lab .pair { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); gap: 16px; }
+.lab th { background:var(--pale);color:var(--ink); }
+.lab th,.lab td { padding: 6px 11px; }
+.lab .bits :is(td,th) { text-align:center; }
+.lab td select { min-width: 58px; margin: auto; line-height: 1.2; font-weight: bold; padding: 5px; }
+.lab details { margin-top: 15px; }
+.lab summary { color:var(--ink); }
+.lab .feedback:empty { display:none; }
+.lab .feedback { font-weight:600; }
+.lab [aria-invalid=true] { border-color:#aa3030; background:#fff6f6; }
+.lab textarea { display:block; width:100%; font: .93rem/1.5 ui-monospace,monospace; margin:12px 0; resize:vertical; }
+.lab .controls { margin: 14px 0; }
+.lab a {color:var(--ink)}
+@media(max-width:600px) {
+  .lab :is(pre,textarea) { font-size: .84rem; }
+  .lab :is(td,th) { padding: 6px 5px; font-size:.91rem; }
+  .lab .task { margin-top: 20px; padding-top: 20px; }
+  .lab td select { min-width:45px; }
+  .lab .bits th,.lab .bits td { padding: 5px 2px; }
+}

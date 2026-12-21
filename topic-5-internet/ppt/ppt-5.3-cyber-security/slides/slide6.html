@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=1280, height=720">
     <title>数据拦截 - 防护措施</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -46,6 +45,7 @@
         }
         
         .image-card img {
+            display: block;
             width: 100%;
             height: 100%;
             object-fit: contain;
@@ -154,7 +154,7 @@
     <div class="slide-container">
         <div class="left-section">
             <div class="image-card">
-                <img src="images/data_interception_1.jpg" alt="Data Interception Protection">
+                <img src="images/data_interception_1.jpg" alt="Diagram of packet capture and analysis">
             </div>
         </div>
         <div class="right-section">
@@ -165,22 +165,22 @@
                 <div class="list-item">
                     <div class="bullet"></div>
                     <div class="item-text">
-                        <div class="item-cn">使用WEP加密保护无线网络</div>
-                        <div class="item-en">Use WEP encryption to protect wireless networks</div>
+                        <div class="item-cn">优先使用 WPA3，避免已过时的 WEP。</div>
+                        <div class="item-en">Use WPA3 for Wi-Fi where supported. Avoid obsolete WEP.</div>
                     </div>
                 </div>
                 <div class="list-item">
                     <div class="bullet"></div>
                     <div class="item-text">
-                        <div class="item-cn">配置防火墙过滤数据流量</div>
-                        <div class="item-en">Configure firewall to filter data traffic</div>
+                        <div class="item-cn">HTTPS 加密浏览器与网站之间的数据。</div>
+                        <div class="item-en">HTTPS encrypts data between the browser and the website.</div>
                     </div>
                 </div>
                 <div class="list-item">
                     <div class="bullet"></div>
                     <div class="item-text">
-                        <div class="item-cn">设置复杂密码增强安全性</div>
-                        <div class="item-en">Set complex passwords to enhance security</div>
+                        <div class="item-cn">防火墙按规则过滤流量，本身不加密数据。</div>
+                        <div class="item-en">Firewall rules filter traffic. Filtering alone does not encrypt it.</div>
                     </div>
                 </div>
             </div>

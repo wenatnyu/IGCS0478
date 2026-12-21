@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page 15: Improving Efficiency: Pipeline Processing</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap');
 
     body, html {
       margin: 0;
@@ -30,6 +29,7 @@
     }
 
     .left-panel {
+      order: -1;
       flex: 0 0 48%;
       display: flex;
       justify-content: center;
@@ -49,7 +49,7 @@
 
     .right-panel {
       flex: 1;
-      padding: 50px 40px;
+      padding: 24px 36px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -68,61 +68,28 @@
       font-weight: 400;
       color: #6B7280;
       margin-top: 8px;
-      margin-bottom: 30px;
+      margin-bottom: 8px;
     }
     
-    .model-container {
-        margin-bottom: 25px;
-    }
+    .cycle-map {width: 100%; table-layout: fixed; border-spacing: 3px; text-align: center; font-size: 15px; font-variant-numeric: tabular-nums}
+    .cycle-map th {padding: 4px 0; color: #415778; font-size: 14px}
+    .cycle-map th[colspan] {text-align: left; padding-top: 8px}
+    .cycle-map td {height: 28px; background: #f3f6fa; border-radius: 4px; font-weight: 600}
+    .cycle-map .f-stage {color: #204599; background: #dfeaff}
+    .cycle-map .d-stage {color: #136150; background: #d3f3e9}
+    .cycle-map .e-stage {color: #963c22; background: #ffeadf}
+    .cycle-key {color: #475875; font-size: 14px; margin: 8px 3px 0}
 
-    .model-title {
-        font-size: 16px;
-        color: #4B5563;
-        margin-bottom: 10px;
-        font-weight: 500;
-    }
-    
-    .model-diagram {
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-    }
-    
-    .model-row {
-        display: flex;
-        flex-direction: row;
-    }
-    
-    .stage-box {
-        width: 38px;
-        height: 28px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        color: white;
-        font-size: 13px;
-        font-weight: 500;
-        margin-right: 4px;
-        border-radius: 4px;
-    }
-    
-    .f-stage { background-color: #3B82F6; }
-    .d-stage { background-color: #10B981; }
-    .e-stage { background-color: #EF4444; }
-
-    .pipeline-model .model-row:nth-child(2) { margin-left: 42px; }
-    .pipeline-model .model-row:nth-child(3) { margin-left: 84px; }
-    
     .content-list {
       list-style: none;
       padding: 0;
-      margin-top: 20px;
+      margin: 12px 0 0;
     }
 
     .content-list li {
       display: flex;
       align-items: flex-start;
-      margin-bottom: 16px;
+      margin-bottom: 8px;
     }
     
     .bullet {
@@ -142,7 +109,7 @@
 
     .list-text p {
       margin: 0;
-      line-height: 1.6;
+      line-height: 1.34;
     }
 
     .list-text .cn {
@@ -153,7 +120,7 @@
 
     .list-text .en {
       font-size: 13px;
-      color: #9CA3AF;
+      color: #586983;
       font-weight: 400;
     }
   </style>
@@ -163,88 +130,80 @@
 </head>
 <body>
   <div class="slide">
-    <div class="left-panel">
-      <img src="images/processor_pipeline_instruction_cycle_diagram.jpg" alt="Processor Pipeline Instruction Cycle Diagram">
-    </div>
     <div class="right-panel">
       <h1 class="title">提高效率：流水线处理</h1>
       <p class="subtitle">Improving Efficiency: Pipeline Processing</p>
 
-      <div class="model-container">
-        <p class="model-title">传统序列模型 / Sequential Model</p>
-        <div class="model-diagram">
-            <div class="model-row">
-                <div class="stage-box f-stage">F1</div>
-                <div class="stage-box d-stage">D1</div>
-                <div class="stage-box e-stage">E1</div>
-                <div class="stage-box f-stage">F2</div>
-                <div class="stage-box d-stage">D2</div>
-                <div class="stage-box e-stage">E2</div>
-                <div class="stage-box f-stage">F3</div>
-                <div class="stage-box d-stage">D3</div>
-                <div class="stage-box e-stage">E3</div>
-            </div>
-        </div>
-      </div>
-
-      <div class="model-container">
-        <p class="model-title">流水线模型 / Pipeline Model</p>
-        <div class="model-diagram pipeline-model">
-            <div class="model-row">
-                <div class="stage-box f-stage">F1</div>
-                <div class="stage-box d-stage">D1</div>
-                <div class="stage-box e-stage">E1</div>
-            </div>
-            <div class="model-row">
-                <div class="stage-box f-stage">F2</div>
-                <div class="stage-box d-stage">D2</div>
-                <div class="stage-box e-stage">E2</div>
-            </div>
-            <div class="model-row">
-                <div class="stage-box f-stage">F3</div>
-                <div class="stage-box d-stage">D3</div>
-                <div class="stage-box e-stage">E3</div>
-            </div>
-        </div>
-      </div>
+      <table class="cycle-map" data-figure="Three-stage model · 三级流水线">
+        <thead>
+          <tr><th colspan="9">时钟周期 / Clock cycles →</th></tr>
+          <tr><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th></tr>
+        </thead>
+        <tbody>
+          <tr><th colspan="9">顺序执行 / Sequential · 9 cycles</th></tr>
+          <tr>
+            <td class="f-stage">F1</td><td class="d-stage">D1</td><td class="e-stage">E1</td>
+            <td class="f-stage">F2</td><td class="d-stage">D2</td><td class="e-stage">E2</td>
+            <td class="f-stage">F3</td><td class="d-stage">D3</td><td class="e-stage">E3</td>
+          </tr>
+          <tr><th colspan="9">流水线 / Pipeline · 5 cycles</th></tr>
+          <tr>
+            <td class="f-stage">F1</td><td class="d-stage">D1</td><td class="e-stage">E1</td>
+            <td></td><td></td><td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <td></td><td class="f-stage">F2</td><td class="d-stage">D2</td><td class="e-stage">E2</td>
+            <td></td><td></td><td></td><td></td><td></td>
+          </tr>
+          <tr>
+            <td></td><td></td><td class="f-stage">F3</td><td class="d-stage">D3</td><td class="e-stage">E3</td>
+            <td></td><td></td><td></td><td></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="cycle-key">F 取指 Fetch　 D 译码 Decode　 E 执行 Execute</p>
+      <p class="cycle-key">数字表示指令序号。每阶段占一个周期。 / One cycle per stage, no stalls.</p>
 
       <ul class="content-list">
         <li>
           <div class="bullet"></div>
           <div class="list-text">
-            <p class="cn">传统模型的低效率问题</p>
-            <p class="en">Inefficiency of traditional sequential model</p>
+            <p class="cn">顺序执行时，第 2 条指令要等第 1 条执行完才能取指</p>
+            <p class="en">In sequential execution, F2 waits until E1 finishes.</p>
           </div>
         </li>
         <li>
           <div class="bullet"></div>
           <div class="list-text">
-            <p class="cn">流水线技术像装配线一样工作</p>
-            <p class="en">Pipelining works like an assembly line</p>
+            <p class="cn">流水线像装配线，各阶段处理不同指令</p>
+            <p class="en">Stages work on different instructions, like an assembly line.</p>
           </div>
         </li>
         <li>
           <div class="bullet"></div>
           <div class="list-text">
-            <p class="cn">同时进行取指、译码、执行</p>
-            <p class="en">Simultaneous fetch, decode, execute operations</p>
+            <p class="cn">第 3 周期同时进行 E1、D2 和 F3</p>
+            <p class="en">Cycle 3 executes instruction 1, decodes 2 and fetches 3.</p>
           </div>
         </li>
         <li>
           <div class="bullet"></div>
           <div class="list-text">
-            <p class="cn">显著提高吞吐量</p>
-            <p class="en">Dramatically increases throughput</p>
+            <p class="cn">重叠执行提高吞吐量，单条指令仍需三个阶段</p>
+            <p class="en">Throughput increases. Each instruction still passes through three stages.</p>
           </div>
         </li>
         <li>
           <div class="bullet"></div>
           <div class="list-text">
-            <p class="cn">现代CPU广泛采用这一技术</p>
-            <p class="en">Widely adopted in modern CPUs</p>
+            <p class="cn">另一张示例图把指令处理分成五个阶段</p>
+            <p class="en">The separate diagram shows an alternative design with five stages.</p>
           </div>
         </li>
       </ul>
+    </div>
+    <div class="left-panel">
+      <img src="images/processor_pipeline_instruction_cycle_diagram.jpg" alt="Example of a five-stage processor pipeline" data-figure="Five-stage example · 五级流水线">
     </div>
   </div>
 </body>

@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>File Size Calculation Principles</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap');
 
     body {
       margin: 0;
@@ -221,21 +220,21 @@
         <h2>📄 文本文件 / Text Files</h2>
         <h3>基本公式 / Basic Formula</h3>
         <div class="formula-box">
-          <p>文件大小 = 字符数 × 每字符字节数</p>
-          <p>File Size = # of Chars × Bytes per Char</p>
+          <p>定长编码的字节数 = 字符数 × 每字符字节数</p>
+          <p>Fixed width in bytes = characters × bytes per character</p>
         </div>
         <div class="explanation">
           <h3>单位转换与提醒 / Notes & Reminders</h3>
           <ul>
             <li><strong>每字符字节数:</strong> 取决于编码 (e.g., ASCII = 1 byte, UTF-8 = 1-4 bytes).</li>
-            <li><strong>计算结果:</strong> 通常为位(bits).</li>
+            <li><strong>计算结果:</strong> 文本公式得字节数 (B)，变长编码需逐字符相加。</li>
             <li><strong>单位换算:</strong>
                <ul style="padding-left: 15px; margin-top: 4px;">
                   <li>1 Byte = 8 bits</li>
                   <li>1 KiB = 1024 Bytes</li>
                </ul>
             </li>
-            <li><strong>重要:</strong> 存储换算请用 1024, 并注意题目要求的最终单位。</li>
+            <li><strong>重要:</strong> KiB、MiB 每级用 1024，kB、MB 每级用 1000。</li>
           </ul>
         </div>
       </div>

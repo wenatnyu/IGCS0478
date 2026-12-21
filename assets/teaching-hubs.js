@@ -7,7 +7,18 @@
   const title = panel.querySelector('#preview-title');
   const status = panel.querySelector('[role="status"]');
   const fullscreen = panel.querySelector('[data-preview-fullscreen]');
+  const openPage = panel.querySelector('[data-preview-open]');
   let opener;
+
+  // Both viewers use replaceState for paging. Keep the real anchor up to date
+  // for keyboard, context-menu and new-tab opens as well as ordinary clicks.
+  function syncPage() {
+    const current = frame.contentDocument?.location;
+    if (panel.hidden || !current || current.origin !== location.origin ||
+        current.pathname !== new URL(frame.src).pathname) return;
+    openPage.href = current.href;
+    status.textContent = '';
+  }
 
   document.querySelectorAll('a[data-presentation]').forEach(link => {
     link.addEventListener('click', event => {
@@ -20,13 +31,23 @@
       frame.title = `${name} — lesson presentation`;
       status.textContent = 'Loading presentation…';
       frame.src = link.dataset.presentation;
-      panel.querySelector('[data-preview-open]').href = link.href;
+      openPage.href = link.href;
       panel.hidden = false;
       title.focus({preventScroll: true});
       panel.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
     });
   });
-  frame.addEventListener('load', () => { status.textContent = ''; });
+  // A lesson is interactive while its thumbnail frames are still loading.
+  frame.addEventListener('presentationchange', syncPage);
+  openPage.addEventListener('click', syncPage);
+  openPage.addEventListener('contextmenu', syncPage);
+  frame.addEventListener('load', () => {
+    const viewer = frame.contentDocument?.defaultView;
+    viewer?.addEventListener('hashchange', syncPage);
+    syncPage();
+    status.textContent = '';
+    if (!panel.hidden && document.activeElement === title) frame.focus({preventScroll: true});
+  });
   panel.querySelector('[data-preview-close]').addEventListener('click', () => {
     panel.hidden = true;
     frame.removeAttribute('src');
